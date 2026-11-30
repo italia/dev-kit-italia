@@ -1,5 +1,15 @@
 # @italia/toggle
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/checkbox@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes
