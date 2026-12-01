@@ -38,14 +38,14 @@ it-chip:not(:defined) {
   width: fit-content;
   height: 34px;
   align-items: center;
-  padding: var(--it-spacing-3xs) var(--it-spacing-xs);
+  padding: var(--#{$prefix}spacing-3xs) var(--#{$prefix}spacing-xs);
   font-size: var(--it-chip-fouc-font-size);
-  gap: var(--it-spacing-xxs);
+  gap: var(--#{$prefix}spacing-xxs);
 
   ::after {
     order: 1;
     font-size: var(--it-chip-fouc-font-size);
-    font-weight: var(--it-font-weight-semibold);
+    font-weight: var(--#{$prefix}font-weight-solid);
     line-height: var(--#{$prefix}font-leading-5);
   }
 
