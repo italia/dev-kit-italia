@@ -37,7 +37,7 @@ utilities.$utilities: (
 /* END copied from bsi reboot */
 
 .notification {
-  z-index: var(--#{$prefix}notification-z-index, 2);
+  z-index: 2;
 }
 
 ::slotted(p) {
