@@ -29,17 +29,17 @@
   display: flex;
   flex-direction: column-reverse;
   align-items: stretch;
-  gap: var(--it-spacing-xs, 0.75rem);
+  gap: var(--#{$prefix}spacing-xs);
 }
 
 .collapse-header {
   display: flex;
   width: 100%;
   align-items: center;
-  padding-top: var(--it-spacing-sm, 1rem);
+  padding-top: var(--#{$prefix}spacing-s);
   border-top: 1px solid var(--it-border-color, #e6e9f2);
   margin-top: 0;
-  gap: var(--it-spacing-sm, 1rem);
+  gap: var(--#{$prefix}spacing-s);
 }
 
 .collapse-content {
@@ -54,7 +54,7 @@
 }
 
 .collapse-body ::slotted(p:last-child) {
-  margin-bottom: var(--it-spacing-sm, 1rem);
+  margin-bottom: var(--#{$prefix}spacing-s);
 }
 
 .callout-more-toggle {
@@ -68,7 +68,7 @@
   cursor: pointer;
   font: inherit;
   font-weight: 400;
-  gap: var(--it-spacing-xxs, 0.5rem);
+  gap: var(--#{$prefix}spacing-xxs);
 }
 
 .callout-more-toggle:hover,
@@ -132,7 +132,7 @@
   margin-left: auto;
   color: var(--#{$prefix}primary, #0066cc);
   font-weight: 400;
-  gap: var(--it-spacing-xxs, 0.5rem);
+  gap: var(--#{$prefix}spacing-xxs);
   text-decoration: none;
 }
 
