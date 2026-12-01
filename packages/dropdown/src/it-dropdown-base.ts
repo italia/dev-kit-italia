@@ -3,6 +3,7 @@ import { BaseComponent, AriaKeyboardListController } from '@italia/globals';
 import { html, LitElement, nothing } from 'lit';
 import { /* customElement, */ property, query, state } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { live } from 'lit/directives/live.js';
 import { ItButton } from '@italia/button';
 import styles from './dropdown.scss';
 import { type ItDropdownItem } from './it-dropdown-item.js';
@@ -37,6 +38,11 @@ export class ItDropdownBase extends BaseComponent {
 
   @property({ type: String, attribute: 'it-aria-label' }) itAriaLabel: string = '';
 
+  /** With the default `it-role="list"`, wraps the menu in `role="group"` named by the
+   * trigger even when the `header` slot is empty, e.g. for a long list of links. With
+   * a filled `header` slot the group is always there. Ignored with the other roles. */
+  @property({ type: Boolean, attribute: 'it-menu-group', reflect: true }) itMenuGroup = false;
+
   /** Distance in px between the trigger and the panel. 12 is where the caret's
    * point meets the trigger, as in Bootstrap Italia; use 0 for a panel flush
    * against the navbar. */
@@ -51,6 +57,8 @@ export class ItDropdownBase extends BaseComponent {
   @property({ type: Boolean, attribute: 'center-arrow', reflect: true }) centerArrow: boolean = false;
 
   @state() protected _popoverOpen = false;
+
+  @state() private _headerFilled = false;
 
   protected _buttonId = this.generateId('it-dropdown');
 
@@ -212,6 +220,25 @@ export class ItDropdownBase extends BaseComponent {
     this._setChildrenProperties();
   }
 
+  private _onHeaderSlotChange = (event: Event) => {
+    this._headerFilled = (event.target as HTMLSlotElement).assignedElements({ flatten: true }).length > 0;
+  };
+
+  /** A list of links is not an application menu: `aria-haspopup` is only set for the
+   * `menu`, `listbox` and `tree` roles. `false` instead of no attribute, because
+   * it-popover adds `true` to a trigger without one; `live()` sets it again if it-popover
+   * has removed it (disabled trigger). */
+  protected get _triggerHasPopup(): string {
+    return this.itRole === 'list' ? 'false' : this.itRole;
+  }
+
+  /** With `it-role="list"` the menu is a group named by the trigger only when it has a
+   * header or `it-menu-group` is set: for a short list the list is enough and the name
+   * would repeat the trigger. The other roles keep the trigger as name of the menu. */
+  protected get _menuIsGroup(): boolean {
+    return this.itRole === 'list' && (this.itMenuGroup || this._headerFilled);
+  }
+
   private _onDocumentClick = (event: MouseEvent) => {
     // Use composedPath() instead of event.target: when this dropdown is nested inside
     // another shadow DOM host (e.g. it-toolbar-item), the target seen at the document
@@ -251,7 +278,7 @@ export class ItDropdownBase extends BaseComponent {
           it-aria-label=${ifDefined(this.itAriaLabel ? this.itAriaLabel : undefined)}
           exportparts="focusable, button, icon, it-icon"
           part="dropdown-button"
-          it-aria-haspopup="${this.itRole === 'list' ? 'true' : this.itRole}"
+          it-aria-haspopup=${live(this._triggerHasPopup)}
           it-aria-controls=${this._popoverOpen ? this._menuId : nothing}
         >
           ${
@@ -290,10 +317,11 @@ export class ItDropdownBase extends BaseComponent {
             dark: this.dark,
             'full-width': this.fullWidth,
           })}"
-          aria-labelledby=${this._buttonId}
+          role=${ifDefined(this._menuIsGroup ? 'group' : undefined)}
+          aria-labelledby=${ifDefined(this.itRole !== 'list' || this._menuIsGroup ? this._buttonId : undefined)}
         >
           <div class="link-list-wrapper">
-            <slot name="header"></slot>
+            <slot name="header" @slotchange=${this._onHeaderSlotChange}></slot>
             <ul
               id=${this._menuId}
               class="link-list"
