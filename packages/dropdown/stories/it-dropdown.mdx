@@ -43,6 +43,15 @@ Per impostazione predefinita, il componente `<it-dropdown>` usa la semantica di 
 
 Il componente imposta in modo esplicito `role="list"` sull'elemento `<ul>`, così la semantica di lista è garantita su **Safari e VoiceOver (macOS/iOS)** anche quando il dropdown non si trova dentro un elemento `<nav>`.
 
+Con la lista di link il pulsante di attivazione non annuncia un menu: `aria-haspopup` vale `false`. L'attributo annuncia ai lettori di schermo un menu applicativo e il componente lo imposta solo con `it-role="menu"`, `listbox` o `tree`. Su una lista di link sarebbe fuorviante: VoiceOver non annuncerebbe più se il menu è aperto o chiuso, e JAWS si aspetterebbe la navigazione di un menu applicativo.
+
+Il contenitore del menu diventa un gruppo (`role="group"`) con il nome del pulsante, che i lettori di schermo annunciano entrando nel menu, solo quando serve:
+
+- se lo slot `header` contiene un'intestazione, il gruppo viene aggiunto in automatico, e tolto se l'intestazione viene rimossa;
+- per forzarlo senza intestazione aggiungi l'attributo booleano `it-menu-group`.
+
+In una lista breve il gruppo non serve: il confine del menu è già dato dalla lista e il nome ripeterebbe quello del pulsante. Bootstrap Italia indica di omettere il gruppo solo per un pulsante che apre una sola lista breve di link (3–4 voci) e di tenerlo in tutti gli altri casi: con più di 3–4 link usa `it-menu-group`.
+
 Lo standard [WAI ARIA](https://www.w3.org/TR/wai-aria/) definisce il [`role="menu"`](https://www.w3.org/TR/wai-aria/#menu) per i **menu applicativi**, ovvero menu che espongono comandi o azioni (come "Copia", "Taglia", "Incolla") in modo analogo ai menu di un'applicazione desktop. Puoi usarlo impostando l'attributo `it-role="menu"`, che assegna automaticamente il ruolo corretto anche agli elementi interni.
 
 <it-callout variant="warning" heading-level="h3">
