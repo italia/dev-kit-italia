@@ -31,8 +31,4 @@ it-rating:not(:defined) {
     font-size: var(--#{$prefix}label-font-size-s, 14px);
     font-weight: var(--#{$prefix}font-weight-solid, 600);
   }
-
-  &[disabled] it-rating:not(:defined)::before {
-    border-color: var(--#{$prefix}color-border-disabled);
-  }
 }
