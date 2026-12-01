@@ -26,6 +26,7 @@ type DropdownProps = {
   offset: number | null;
   'no-flip'?: boolean;
   'it-aria-label'?: string;
+  'it-menu-group'?: boolean;
 };
 type Story = StoryObj<DropdownProps>;
 
@@ -47,6 +48,7 @@ const meta = {
     offset: undefined,
     'no-flip': false,
     'it-aria-label': undefined,
+    'it-menu-group': false,
   },
   argTypes: {
     label: {
@@ -118,6 +120,12 @@ const meta = {
         "Valore per l'attributo `aria-label` del pulsante (obbligatorio per accessibilità se `label` è vuoto)",
       type: 'string',
     },
+    'it-menu-group': {
+      control: 'boolean',
+      description:
+        'Con `it-role="list"` (predefinito) dà al menu `role="group"` con il nome del pulsante anche senza intestazione, ad esempio per una lista lunga di link. Con lo slot `header` pieno il gruppo c\'è sempre.',
+      table: { defaultValue: { summary: 'false' } },
+    },
   },
 } satisfies Meta<DropdownProps>;
 
@@ -146,6 +154,7 @@ export const Base: Story = {
       offset=${ifDefined(args.offset)}
       ?no-flip=${args['no-flip']}
       it-aria-label=${ifDefined(args['it-aria-label'])}
+      ?it-menu-group=${args['it-menu-group']}
     >
       <it-dropdown-item href="#">Azione 1</it-dropdown-item>
       <it-dropdown-item href="#">Azione 2</it-dropdown-item>
