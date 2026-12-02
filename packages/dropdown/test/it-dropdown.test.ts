@@ -295,6 +295,37 @@ describe('<it-dropdown>', () => {
       expect(menu.classList.contains('full-width')).to.be.true;
     });
 
+    it('does not set aria-orientation on the list role, also with full-width', async () => {
+      const el = await fixture<ItDropdown>(
+        html`<it-dropdown label="Apri menu" full-width>
+          <it-dropdown-item href="#">Azione 1</it-dropdown-item>
+          <it-dropdown-item href="#">Azione 2</it-dropdown-item>
+        </it-dropdown>`,
+      );
+      await settle(el);
+
+      const list = el.shadowRoot!.querySelector('ul')!;
+      expect(list.getAttribute('role')).to.equal('list');
+      expect(list.hasAttribute('aria-orientation')).to.be.false;
+      await expect(el).to.be.accessible();
+    });
+
+    it('sets aria-orientation horizontal on a menu only with full-width', async () => {
+      const el = await fixture<ItDropdown>(
+        html`<it-dropdown label="Modifica" it-role="menu">
+          <it-dropdown-item>Copia</it-dropdown-item>
+          <it-dropdown-item>Incolla</it-dropdown-item>
+        </it-dropdown>`,
+      );
+      await settle(el);
+      const list = el.shadowRoot!.querySelector('ul')!;
+      expect(list.hasAttribute('aria-orientation')).to.be.false;
+
+      el.fullWidth = true;
+      await settle(el);
+      expect(list.getAttribute('aria-orientation')).to.equal('horizontal');
+    });
+
     it('applies show class when popover is open', async () => {
       const el = await fixture<ItDropdown>(html`<it-dropdown></it-dropdown>`);
       await el.updateComplete;
