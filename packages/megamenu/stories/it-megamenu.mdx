@@ -50,6 +50,7 @@ Il megamenu è un componente della navigazione principale del sito che richiede 
 
 - applica correttamente gli attributi ARIA, come mostrato negli esempi;
 - usa le icone in modo appropriato (ad esempio la freccia) per distinguere i link anche quando il colore non è percepibile, soprattutto in presenza di testo descrittivo o non cliccabile;
+- il pulsante non annuncia un menu applicativo: `aria-haspopup` vale `false`, perché il pannello è una regione di navigazione con il nome del pulsante e non un menu. Con `it-role="menu"`, `listbox` o `tree` l'attributo segue il ruolo, come in `<it-dropdown>`. L'attributo `it-menu-group` di `<it-dropdown>` qui non ha effetto: la regione ha sempre il nome del pulsante;
 - distingui le etichette dei link in modo chiaro, differenziandole per ogni voce di navigazione. In caso di più link **“Esplora tutti”**, puoi aggiungere una specifica come **“i contenuti della sezione X”** oppure usare `<span class="visually-hidden"> i contenuti della sezione X</span>` per comunicare la distinzione almeno alle tecnologie assistive.
 
 ## Megamenu completo
