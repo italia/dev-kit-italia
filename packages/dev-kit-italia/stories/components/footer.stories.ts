@@ -133,11 +133,11 @@ const defaultContent = html`
                 <it-input
                   slotted
                   type="text"
-                  id="exampleFormGroup"
+                  id="exampleFormGroup1"
                   size="sm"
                   placeholder="Inserisci la tua email"
                   label-hidden
-                  ><span slot="label">Inserisci la tua emial</span>
+                  ><span slot="label">Inserisci la tua email</span>
                   <it-button type="submit" variant="primary" slot="append">Iscriviti</it-button>
                 </it-input>
               </div>
@@ -228,13 +228,13 @@ const smallContent = html` <footer class="it-footer">
             <div class="form-group d-flex gap-1">
                <it-input
                   type="text"
-                  id="exampleFormGroup"
+                  id="exampleFormGroup2"
                   size="sm"
                   placeholder="Inserisci la tua email"
                   slotted
                   label-hidden
                 ><span slot="label">Inserisci la tua email</span>
-                  <it-button type="submit" variant="primary" slot="append">Iscriviti</button>
+                  <it-button type="submit" variant="primary" slot="append">Iscriviti</it-button>
                 </it-input>
 
             </div>
