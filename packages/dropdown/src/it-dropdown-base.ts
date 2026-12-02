@@ -239,6 +239,12 @@ export class ItDropdownBase extends BaseComponent {
     return this.itRole === 'list' && (this.itMenuGroup || this._headerFilled);
   }
 
+  /** `aria-orientation` is not allowed on the `list` role (axe `aria-allowed-attr`):
+   * set it only for the `menu`, `listbox` and `tree` roles, horizontal with `full-width`. */
+  protected get _listOrientation(): 'horizontal' | undefined {
+    return this.fullWidth && this.itRole !== 'list' ? 'horizontal' : undefined;
+  }
+
   private _onDocumentClick = (event: MouseEvent) => {
     // Use composedPath() instead of event.target: when this dropdown is nested inside
     // another shadow DOM host (e.g. it-toolbar-item), the target seen at the document
@@ -327,7 +333,7 @@ export class ItDropdownBase extends BaseComponent {
               class="link-list"
               role=${this.itRole}
               @keydown=${{ handleEvent: this._onKeyDown, capture: true }}
-              aria-orientation=${ifDefined(this.fullWidth ? 'horizontal' : undefined)}
+              aria-orientation=${ifDefined(this._listOrientation)}
             >
               <slot @slotchange=${this._setChildrenProperties}></slot>
             </ul>
