@@ -49,9 +49,9 @@ Per garantire l'accessibilità dei componenti:
 - usa l'attributo `support-text` di `<it-upload>` per informare l'utente sui requisiti del campo (formati accettati, dimensione massima) prima dell'interazione;
 - per `<it-upload-drag-drop>`, completa sempre il ciclo di caricamento via JavaScript (progresso, successo o errore): lo stato viene comunicato esplicitamente anche agli utenti di lettori di schermo.
 
-## Variante Lista file
+## Upload Lista file
 
-La variante `<it-upload>` mostra una lista verticale dei file caricati ed è ideale per form che richiedono uno o più allegati.
+Il componente `<it-upload>` mostra una lista verticale dei file caricati ed è ideale per form che richiedono uno o più allegati.
 
 Modifica gli attributi nella tabella per personalizzare in tempo reale l'aspetto e il comportamento del componente. Per vedere come cambia il codice, clicca su **Show code**.
 
@@ -78,7 +78,7 @@ Per il caricamento di file immagini, aggiungi l'attributo `image-preview` per mo
 Il componente adatta la visualizzazione anche alle immagini con proporzioni diverse da quelle quadrate. Ti consigliamo comunque di caricare immagini di dimensioni e peso contenuti.
 
 
-## Variante Gallery
+### Variante Gallery
 
 La variante `variant="gallery"` è ideale per gestire il caricamento di più file immagini. Le immagini vengono mostrate sotto forma di griglia, come in una galleria fotografica.
 
@@ -86,9 +86,9 @@ Il componente adatta la visualizzazione anche alle immagini con proporzioni dive
 
 <Canvas of={Stories.UploadGallery} />
 
-## Variante Avatar
+## Upload Avatar
 
-La variante `<it-upload-avatar>` combina la visualizzazione di un avatar con un input di tipo file, per permettere all'utente di caricare una nuova immagine del profilo. Permette il caricamento di un unico file immagine.
+Il componente `<it-upload-avatar>` combina la visualizzazione di un avatar con un input di tipo file, per permettere all'utente di caricare una nuova immagine del profilo. Permette il caricamento di un unico file immagine.
 
 Modifica gli attributi nella tabella per personalizzare in tempo reale l'aspetto e il comportamento del componente. Per vedere come cambia il codice, clicca su **Show code**.
 
@@ -101,9 +101,9 @@ Su mobile, il componente cambia design e comportamento: ti consigliamo di ridurr
 
 <Canvas of={Stories.UploadConAvatar} />
 
-## Variante Drag & Drop
+## Upload Drag & Drop
 
-La variante `<it-upload-drag-drop>` predispone anche un'area di trascinamento per il caricamento del file, oltre a un link-pulsante per la selezione manuale.
+Il componente `<it-upload-drag-drop>` predispone anche un'area di trascinamento per il caricamento del file, oltre a un link-pulsante per la selezione manuale.
 
 Modifica gli attributi nella tabella per personalizzare in tempo reale l'aspetto e il comportamento del componente. Per vedere come cambia il codice, clicca su **Show code**.
 
