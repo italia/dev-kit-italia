@@ -1,14 +1,14 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 
-<Meta title="Verificare l'accessibilità" />
+<Meta title="Accessibilità" />
 
-# Verificare l'accessibilità
+# Accessibilità
 
-Il Dev Kit Italia segue le **buone pratiche WAI-ARIA** e **WCAG 2.2**, ma l'accessibilità delle soluzioni che sviluppi dipende anche da come implementi i componenti e dal loro comportamento nel contesto d'uso.
+Il Dev Kit Italia è stato sviluppato secondo le **buone pratiche WAI-ARIA** e **WCAG 2.2**, ma l'accessibilità delle soluzioni che sviluppi dipende anche da come implementi i componenti e dal loro comportamento nel contesto d'uso.
 
-Per verificare l'accessibilità in modo affidabile, **combina sempre test automatici con verifiche manuali**, coinvolgendo esperti di accessibilità e utenti reali. Alcuni tool automatici, infatti, non riescono a leggere i contenuti dei componenti nello [Shadow DOM](/?path=/docs/specifiche-tecniche--documentazione#shadow-dom-vs-light-dom) e possono restituire risultati scorretti.
+Per verificare l'accessibilità in modo affidabile, **combina sempre test automatici con verifiche manuali**, coinvolgendo esperti di accessibilità e utenti reali. Dev Kit Italia adotta un [approccio HTML-first con slot](/?path=/docs/specifiche-tecniche--documentazione#approccio-html-first) e alcuni tool automatici non riescono a leggere i contenuti dei componenti nello [Shadow DOM](/?path=/docs/specifiche-tecniche--documentazione#shadow-dom-vs-light-dom) e possono restituire risultati scorretti.
 
-  <a href="https://designers.italia.it/design-system/fondamenti/accessibilita/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>Approfondisci sul design system<it-icon name="it-arrow-right" size="sm" color="primary" aria-hidden="true"></it-icon></a>
+  [Approfondisci sul design system](https://designers.italia.it/design-system/fondamenti/accessibilita)
 
 <div className="row">
   <it-callout variant="primary" highlight="" heading-level="h2">
@@ -27,7 +27,7 @@ I principali tool di verifica automatica hanno comportamenti molto diversi tra l
 
 Tra quelli testati, **axe-core** è il tool più affidabile: classifica correttamente sia i casi implementati bene sia gli errori reali. Per una copertura più ampia durante lo sviluppo, combinalo con **pa11y con axe runner** e/o **Siteimprove**.
 
- Questa tabella riassume alcuni dei comportamenti osservati sulla <a href="https://italia.github.io/design-jekyll-devkit-theme/test-a11y/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}> pagina di test<span className="visually-hidden"> (link esterno, si apre in una nuova scheda)</span><it-icon name="it-external-link" size="sm" color="primary" aria-hidden="true" style={{ transform: 'translateY(-2px)' }}></it-icon></a>.
+ Questa tabella riassume alcuni dei comportamenti osservati sulla [pagina di test](https://italia.github.io/design-jekyll-devkit-theme/test-a11y/).
 
 <table>
   <thead>
@@ -277,18 +277,18 @@ Mobile:
 
 ## Riferimenti
 
-- <a href="https://designers.italia.it/design-system/fondamenti/accessibilita/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>Fondamento Accessibilità - Design system Italia<it-icon name="it-arrow-right" size="sm" color="primary" aria-hidden="true"></it-icon></a>
-- <a href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>axe-core<span className="visually-hidden"> (link esterno, si apre in una nuova scheda)</span><it-icon name="it-external-link" size="sm" color="primary" aria-hidden="true" style={{ transform: 'translateY(-2px)' }}></it-icon></a>
-- <a href="https://pa11y.org/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>pa11y<span className="visually-hidden"> (link esterno, si apre in una nuova scheda)</span><it-icon name="it-external-link" size="sm" color="primary" aria-hidden="true" style={{ transform: 'translateY(-2px)' }}></it-icon></a>
-- <a href="https://open-wc.org/docs/testing/testing-package/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>Open Web Components - testing<span className="visually-hidden"> (link esterno, si apre in una nuova scheda)</span><it-icon name="it-external-link" size="sm" color="primary" aria-hidden="true" style={{ transform: 'translateY(-2px)' }}></it-icon></a>
-- <a href="https://github.com/leobalter/cross-root-aria-delegation" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>Cross-root ARIA Delegation - proposta W3C<span className="visually-hidden"> (link esterno, si apre in una nuova scheda)</span><it-icon name="it-external-link" size="sm" color="primary" aria-hidden="true" style={{ transform: 'translateY(-2px)' }}></it-icon></a>
-- <a href="https://nolanlawson.com/2022/11/28/shadow-dom-and-accessibility-the-trouble-with-aria/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>Shadow DOM and accessibility: the trouble with ARIA - Nolan Lawson<span className="visually-hidden"> (link esterno, si apre in una nuova scheda)</span><it-icon name="it-external-link" size="sm" color="primary" aria-hidden="true" style={{ transform: 'translateY(-2px)' }}></it-icon></a>
-- <a href="https://alice.pages.igalia.com/blog/how-shadow-dom-and-accessibility-are-in-conflict/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>How Shadow DOM and accessibility are in conflict - Alice Boxhall (Igalia)<span className="visually-hidden"> (link esterno, si apre in una nuova scheda)</span><it-icon name="it-external-link" size="sm" color="primary" aria-hidden="true" style={{ transform: 'translateY(-2px)' }}></it-icon></a>
-- <a href="https://dev.to/westbrook/testing-accessibility-with-shadow-roots-55cm" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>Testing Accessibility with Shadow Roots - Westbrook Johnson (Adobe Spectrum)<span className="visually-hidden"> (link esterno, si apre in una nuova scheda)</span><it-icon name="it-external-link" size="sm" color="primary" aria-hidden="true" style={{ transform: 'translateY(-2px)' }}></it-icon></a>
-- <a href="https://open-wc.org/blog/testing-web-components-with-web-test-runner/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>Testing Web Components with @web/test-runner - Open Web Components<span className="visually-hidden"> (link esterno, si apre in una nuova scheda)</span><it-icon name="it-external-link" size="sm" color="primary" aria-hidden="true" style={{ transform: 'translateY(-2px)' }}></it-icon></a>
+- [Fondamento Accessibilità - Design system Italia](https://designers.italia.it/design-system/fondamenti/accessibilita/)
+- [axe-core](https://github.com/dequelabs/axe-core)
+- [pa11y](https://pa11y.org/)
+- [Open Web Components - testing](https://open-wc.org/docs/testing/testing-package/nItems)
+- [Cross-root ARIA Delegation - proposta W3C](https://github.com/leobalter/cross-root-aria-delegation)
+- [Shadow DOM and accessibility: the trouble with ARIA - Nolan Lawson](https://nolanlawson.com/2022/11/28/shadow-dom-and-accessibility-the-trouble-with-aria/)
+- [How Shadow DOM and accessibility are in conflict - Alice Boxhall (Igalia)](https://alice.pages.igalia.com/blog/how-shadow-dom-and-accessibility-are-in-conflict/)
+- [Testing Accessibility with Shadow Roots - Westbrook Johnson (Adobe Spectrum)](https://dev.to/westbrook/testing-accessibility-with-shadow-roots-55cm)
+- [Testing Web Components with @web/test-runner - Open Web Components](https://open-wc.org/blog/testing-web-components-with-web-test-runner/)
 
 ---
 
 ## Feedback e contributi
 
-<a href="https://github.com/italia/dev-kit-italia/issues" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>Apri una segnalazione sul repository GitHub italia/dev-kit-italia<it-icon name="it-arrow-right" size="sm" color="primary" aria-hidden="true"></it-icon></a>
+[Apri una segnalazione sul repository GitHub italia/dev-kit-italia](https://github.com/italia/dev-kit-italia/issues)
