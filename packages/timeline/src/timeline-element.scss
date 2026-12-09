@@ -28,7 +28,7 @@
   position: relative;
   z-index: 1;
   min-height: 80px; // $v-gap * 10; no BSI semantic variable for element min-height
-  padding: 18px 18px 18px 40px;
+  padding: var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-xl);
 
   @include media-breakpoint-down(lg) {
     margin-top: $v-gap * 4;
@@ -148,7 +148,7 @@
 }
 
 // Push slotted card below the absolutely-positioned pin (pin bottom = 24px from
-// element top; padding-top = 18px → without margin the card overlaps pin by 6px)
+// element top; padding-top = 16px → without margin the card overlaps pin by 8px)
 ::slotted(it-card) {
   margin-top: $v-gap * 2;
   margin-bottom: $v-gap * 2;
@@ -168,7 +168,10 @@
 // across the shadow boundary into the element's own shadow root.
 @include media-breakpoint-up(lg) {
   .timeline-element {
-    padding: var(--it-timeline-content-padding, 18px 18px 18px 40px);
+    padding: var(
+      --it-timeline-content-padding,
+      var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-xl)
+    );
   }
 
   .it-pin-wrapper {
