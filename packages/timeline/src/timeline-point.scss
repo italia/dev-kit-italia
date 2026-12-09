@@ -25,7 +25,7 @@
   flex-wrap: var(--it-timeline-point-content-flex-wrap, nowrap);
   align-items: center;
   margin-bottom: var(--it-timeline-point-margin-bottom, $v-gap * 3);
-  font-family: $font-family-sans-serif;
+  font-family: var(--#{$prefix}font-sans);
   font-size: var(--#{$prefix}body-font-size);
   line-height: var(--#{$prefix}body-leading);
   list-style: none; // Safari strips list semantics on list-style:none; role="list" on the <ol>/<ul> restores them
