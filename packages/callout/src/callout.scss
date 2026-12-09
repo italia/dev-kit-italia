@@ -10,7 +10,7 @@
 :host {
   display: block;
   --#{$prefix}callout-text-size: 16px;
-  --#{$prefix}callout-font-family: #{$font-family-serif};
+  --#{$prefix}callout-font-family: var(--#{$prefix}font-serif);
 }
 
 /* Anti-FOUC: nascondi il contenuto finché il componente non è definito */
