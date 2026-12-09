@@ -266,8 +266,8 @@ $_arrow-icon-size: calc(#{$v-gap} * 2);
 
   button {
     display: inline-block;
-    width: $crs-dots-dimension;
-    height: $crs-dots-dimension;
+    width: var(--#{$prefix}carousel-pagination-dot-size);
+    height: var(--#{$prefix}carousel-pagination-dot-size);
     padding: 0;
     border: none;
     border-radius: 50px !important;
