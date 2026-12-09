@@ -73,7 +73,7 @@ utilities.$utilities: (
 // Modal container
 .modal {
   position: fixed;
-  z-index: $zindex-modal;
+  z-index: var(--#{$prefix}modal-zindex);
   top: 0;
   left: 0;
   display: flex;
