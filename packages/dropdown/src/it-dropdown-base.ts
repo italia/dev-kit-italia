@@ -7,6 +7,10 @@ import { ItButton } from '@italia/button';
 import styles from './dropdown.scss';
 import { type ItDropdownItem } from './it-dropdown-item.js';
 
+// Distance of the notch's centre from the panel's top edge in the side
+// placements of Bootstrap Italia: 1px border + 20px inset + 18px notch / 2.
+const SIDE_NOTCH_CENTER = 30;
+
 type Size = 'sm' | 'lg';
 type Variant = 'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'light';
 
@@ -51,6 +55,20 @@ export class ItDropdownBase extends BaseComponent {
   @property({ type: Boolean, attribute: 'center-arrow', reflect: true }) centerArrow: boolean = false;
 
   @state() protected _popoverOpen = false;
+
+  /**
+   * Side placements aligned to the start: the panel rises until the arrow,
+   * which Floating UI centres on the trigger, sits where Bootstrap Italia draws
+   * the notch of .dropend and .dropstart, 30px from the panel's top edge
+   * (border, --bsi-dropdown-notch-inset and half the notch). The panel rises
+   * 6px next to a 48px button and 18px next to the one-line link trigger.
+   * Other placements keep the panel on the trigger's axis.
+   */
+  protected _crossAxisOffset(): number {
+    if (!/^(left|right)-start$/.test(this.alignment)) return 0;
+    const height = this.renderRoot?.querySelector?.('it-button')?.getBoundingClientRect().height ?? 0;
+    return height ? Math.round(height / 2 - SIDE_NOTCH_CENTER) : 0;
+  }
 
   protected _buttonId = this.generateId('it-dropdown');
 
@@ -233,7 +251,7 @@ export class ItDropdownBase extends BaseComponent {
         part="dropdown-popover"
         ?open=${this._popoverOpen}
         offset=${ifDefined(this.offset ?? undefined)}
-        cross-axis-offset=${this.alignment.startsWith('left') || this.alignment.startsWith('right') ? '10' : '0'}
+        cross-axis-offset=${this._crossAxisOffset()}
         ?no-flip=${this.noFlip}
         ?center-arrow=${this.centerArrow}
         controlled
