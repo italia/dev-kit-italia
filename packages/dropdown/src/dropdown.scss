@@ -88,6 +88,17 @@ it-popover {
   display: inline-flex;
 }
 
+// Link variant of the trigger: no padding, so its height is the text line, and
+// the larger text from lg, like .btn-dropdown in Bootstrap Italia and the link
+// variant in UI Kit Italia (bootstrap-italia#2026).
+it-button[variant='link']::part(link) {
+  padding: 0;
+
+  @include media-breakpoint-up(lg) {
+    font-size: var(--#{$prefix}label-font-size-l);
+  }
+}
+
 it-popover[placement='right-start'],
 it-popover[placement='right'],
 it-popover[placement='right-end'],
