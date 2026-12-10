@@ -4,6 +4,7 @@ import { ItDropdownBase } from '@italia/dropdown/it-dropdown-base.js';
 import { html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { live } from 'lit/directives/live.js';
 import { FooterAlign, FooterPosition } from './types.js';
 
 import styles from './megamenu.scss';
@@ -220,7 +221,7 @@ export class ItMegamenu extends ItDropdownBase {
           it-aria-label=${ifDefined(this.itAriaLabel ? this.itAriaLabel : undefined)}
           exportparts="focusable, button"
           part="dropdown-button"
-          it-aria-haspopup="${this.itRole === 'list' ? 'true' : this.itRole}"
+          it-aria-haspopup=${live(this._triggerHasPopup)}
           it-aria-controls=${this._popoverOpen ? this._menuId : nothing}
         >
           ${
