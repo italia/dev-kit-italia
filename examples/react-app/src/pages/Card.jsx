@@ -1418,7 +1418,7 @@ const Card = () => {
         <div className="container-xl">
           <div className="row">
             <div className="col-12 col-lg-8 mb-4">
-              <div className="p-3 bg-light">
+              <div className="p-3 bg-light border">
                 <div className="it-card-group it-card-group-container-aware">
                   <it-card>
                     <a slot="title" href="#">Card in colonna larga</a>
@@ -1436,7 +1436,7 @@ const Card = () => {
               </div>
             </div>
             <div className="col-12 col-lg-4 mb-4">
-              <div className="p-3 bg-light">
+              <div className="p-3 bg-light border">
                 <div className="it-card-group it-card-group-container-aware">
                   <it-card>
                     <a slot="title" href="#">Card in colonna stretta</a>
