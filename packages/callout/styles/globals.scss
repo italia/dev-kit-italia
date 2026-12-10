@@ -84,7 +84,7 @@ it-callout:not(:defined) {
   }
 
   &[callout-more] {
-    padding: var(--it-spacing-l) !important;
+    padding: var(--#{$prefix}spacing-l) !important;
   }
 
   [slot='title'] {

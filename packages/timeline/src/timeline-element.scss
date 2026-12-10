@@ -56,7 +56,7 @@
     border: $timeline-pin-circle-border;
     border-radius: 50%;
     margin-right: $v-gap * 2;
-    background: var(--#{$prefix}color-white, #fff);
+    background: var(--#{$prefix}color-background-inverse);
     box-shadow: 0 2px 20px 0 rgba(0, 0, 0, 0.1);
 
     svg {
@@ -76,7 +76,7 @@
   .pin-text {
     border-radius: 40px;
     background: var(--#{$prefix}color-background-primary-deep);
-    color: var(--#{$prefix}color-white, #fff);
+    color: var(--#{$prefix}color-text-inverse);
     font-family: var(--#{$prefix}font-mono);
     font-size: var(--#{$prefix}body-font-size);
     font-weight: 600;
@@ -109,7 +109,7 @@
       background: var(--#{$prefix}color-background-primary);
 
       svg {
-        fill: var(--#{$prefix}color-white, #fff);
+        fill: var(--#{$prefix}icon-inverse);
       }
     }
 
@@ -128,7 +128,7 @@
       background: var(--#{$prefix}color-background-primary-deep);
 
       svg {
-        fill: var(--#{$prefix}color-white, #fff);
+        fill: var(--#{$prefix}icon-inverse);
       }
     }
 

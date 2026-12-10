@@ -44,7 +44,7 @@
 
   .dimmer-buttons {
     justify-content: center;
-    gap: var(--it-spacing-2x);
+    gap: var(--#{$prefix}spacing-xxs);
 
     button {
       width: auto;
