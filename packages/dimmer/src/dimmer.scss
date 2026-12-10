@@ -16,14 +16,14 @@
 
 // .dimmer.dimmer-{color} — same element, so the @each must live OUTSIDE .dimmer,
 // or use `&` inside. We keep it flat to avoid nesting confusion.
-// 'primary' overrides BI’s hardcoded solid .dimmer-primary with opacity;
-// 'dark' is the explicit dark variant.
+// 'primary' overrides BI’s solid .dimmer-primary with opacity;
+// 'dark' is the explicit dark variant, on the emphasis background token.
 .dimmer.dimmer-primary {
-  background-color: rgba(var(--#{$prefix}primary-rgb), 0.9);
+  background-color: color-mix(in srgb, var(--#{$prefix}color-background-primary) 90%, transparent);
 }
 
 .dimmer.dimmer-dark {
-  background-color: rgba(var(--#{$prefix}dark-rgb), 0.9);
+  background-color: color-mix(in srgb, var(--#{$prefix}color-background-emphasis) 90%, transparent);
 }
 
 // Nessuna transition CSS — le animazioni di fade-in/out sono gestite via JS

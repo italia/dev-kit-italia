@@ -39,8 +39,8 @@ utilities.$utilities: ('background-color': map.get(utilities.$utilities, 'backgr
 // themselves works too, and keeps `bar` and `donut` in sync.
 //
 // Tokens are the same ones the Progress Bar variants resolve to, so `bar` and `donut` render
-// identically for a given variant. `info` has no dedicated background token: upstream
-// `$info: $secondary`, hence `bg-info` on the bar is also the secondary color.
+// identically for a given variant. `info` has no background token of its own: in Bootstrap
+// Italia it is an alias of secondary, and the bar renders it with `bg-secondary`.
 $donut-color-variants: (
   'default': 'color-background-secondary',
   'info': 'color-background-secondary',
