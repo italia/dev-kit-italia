@@ -287,7 +287,7 @@ it-modal#it-nav-modal {
       --#{$prefix}navbar-background: none;
       // --#{$prefix}navbar-link-padding-x: 0;
       --#{$prefix}navbar-link-active-border-color: var(--#{$prefix}navbar-link-color);
-      --it-ul-spacer-background: var(--#{$prefix}300);
+      --it-ul-spacer-background: var(--#{$prefix}color-background-subtle);
     }
 
     &.navbar-collapsable {

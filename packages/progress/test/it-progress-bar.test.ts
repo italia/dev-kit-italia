@@ -17,4 +17,19 @@ describe('it-progress (bar)', () => {
 
     expect(wrapper.classList.contains('progress-indeterminate')).to.equal(true);
   });
+
+  it('renders the semantic colors with the background utilities', async () => {
+    const el = await fixture<ItProgress>(html`<it-progress type="bar" value="50" color="success"></it-progress>`);
+    const bar = el.shadowRoot?.querySelector('.progress-bar') as HTMLElement;
+
+    expect(bar.classList.contains('bg-success')).to.equal(true);
+  });
+
+  it('renders info with the secondary background, which has the same color', async () => {
+    const el = await fixture<ItProgress>(html`<it-progress type="bar" value="50" color="info"></it-progress>`);
+    const bar = el.shadowRoot?.querySelector('.progress-bar') as HTMLElement;
+
+    expect(bar.classList.contains('bg-secondary')).to.equal(true);
+    expect(bar.classList.contains('bg-info')).to.equal(false);
+  });
 });
