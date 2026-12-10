@@ -186,9 +186,6 @@ export class ItPopover extends BaseComponent {
           // the fixed notch position relied on by standard dropdowns.
           const left = this.centerArrow ? arrowX : arrowLeft + (this.crossAxisOffset ?? 0);
 
-          const isLeftOrRight = ['left', 'right'].includes(placementSide);
-          const additionalOffsetTop = isLeftOrRight ? (this.crossAxisOffset ?? 0) : 0;
-
           // The arrow's border (if any) is set by the consumer's CSS keyed off
           // data-side, above; its size comes from whatever notch-size token the
           // consumer uses (dropdown/megamenu each have their own). Compensate
@@ -211,7 +208,7 @@ export class ItPopover extends BaseComponent {
 
           Object.assign(this._arrowElement!.style, {
             left: arrowX != null ? `${left}px` : '',
-            top: arrowY != null ? `${arrowY + additionalOffsetTop}px` : '',
+            top: arrowY != null ? `${arrowY}px` : '',
             right: '',
             bottom: '',
             [staticSide]: `${staticSideOffset}px`,
