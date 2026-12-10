@@ -20,7 +20,7 @@ it-breadcrumbs:not(:defined) {
     }
 
     &:not(:last-child)::after {
-      padding: 0 0.5rem;
+      padding: 0 var(--#{$prefix}breadcrumb-separator-spacing, var(--#{$prefix}spacing-xxs, 0.5rem));
       color: var(--#{$prefix}breadcrumb-separator-color);
       content: '/';
     }
@@ -35,7 +35,7 @@ it-breadcrumbs:not(:defined) {
     [slot='separator'] {
       display: inline-flex;
       align-items: center;
-      margin-inline: 0.5rem;
+      margin-inline: var(--#{$prefix}breadcrumb-separator-spacing, var(--#{$prefix}spacing-xxs, 0.5rem));
     }
   }
 
@@ -67,7 +67,7 @@ it-breadcrumbs[dark]:not(:defined) {
     [slot='separator'] {
       display: inline-flex;
       align-items: center;
-      margin-inline: 0.5rem;
+      margin-inline: var(--#{$prefix}breadcrumb-separator-spacing, var(--#{$prefix}spacing-xxs, 0.5rem));
     }
   }
 }
