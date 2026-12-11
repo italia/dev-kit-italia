@@ -185,7 +185,7 @@
     }
 
     .pin-text {
-      font-size: $font-size-base; // BSI explicit override at desktop
+      font-size: var(--#{$prefix}font-size-3); // Bootstrap Italia keeps the pin text at 16px on desktop
 
       span::after {
         right: var(--it-timeline-pin-arrow-right, auto);
