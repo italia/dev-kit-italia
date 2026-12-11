@@ -1,5 +1,16 @@
 # @italia/transfer
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [#617](https://github.com/italia/dev-kit-italia/pull/617) [`2665a37`](https://github.com/italia/dev-kit-italia/commit/2665a3762434b116d1beeb34fd4d0c3e9848f24f) Thanks [@Fupete](https://github.com/Fupete)! - Eight styles no longer read Bootstrap Italia Sass variables due to be removed or made private there (`$transfer-*`, `$card-shadow`, `$dropdown-menu-animation-speed`, `$gray-disabled`, `$neutral-2`): the transfer border and header icon now read `--bsi-color-border-subtle`, the others carry the value. No visual change.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes
