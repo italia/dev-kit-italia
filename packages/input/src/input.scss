@@ -59,9 +59,9 @@ utilities.$utilities: (
       (
         'values': (
           'muted': var(--#{$prefix}color-background-muted),
-          'danger': $danger,
-          'warning': $warning,
-          'success': $success,
+          'danger': var(--#{$prefix}color-background-danger),
+          'warning': var(--#{$prefix}color-background-warning),
+          'success': var(--#{$prefix}color-background-success),
         ),
       )
     ),
