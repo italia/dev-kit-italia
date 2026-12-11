@@ -133,11 +133,11 @@ const defaultContent = html`
                 <it-input
                   slotted
                   type="text"
-                  id="exampleFormGroup"
+                  id="exampleFormGroup1"
                   size="sm"
                   placeholder="Inserisci la tua email"
                   label-hidden
-                  ><span slot="label">Inserisci la tua emial</span>
+                  ><span slot="label">Inserisci la tua email</span>
                   <it-button type="submit" variant="primary" slot="append">Iscriviti</it-button>
                 </it-input>
               </div>
@@ -172,7 +172,7 @@ const smallContent = html` <footer class="it-footer">
         <div class="row clearfix">
           <div class="col-sm-12">
             <div class="it-brand-wrapper">
-              <a href="#" >
+              <a href="#">
                 <it-icon name="it-code-circle" size="xl" color="inverse"></it-icon>
                 <div class="it-brand-text">
                   <h2>Nome Ente</h2>
@@ -203,40 +203,47 @@ const smallContent = html` <footer class="it-footer">
           <div class="col-lg-4 col-md-4 mt-2">
             <div class="pb-2">
               <h4>Seguici su</h4>
-                <ul class="list-inline text-left social">
-                  <li class="list-inline-item">
-                    <a class="p-2" href="#"><it-icon color="inverse" size="sm" name="it-designers-italia"></it-icon><span class="visually-hidden">Designers Italia (link esterno)</span></a
-                    >
-                  </li>
-                  <li class="list-inline-item">
-                    <a class="p-2" href="#"><it-icon color="inverse" size="sm" name="it-twitter"></it-icon><span class="visually-hidden">X (link esterno)</span></a
-                    >
-                  </li>
-                  <li class="list-inline-item">
-                    <a class="p-2" href="#"><it-icon color="inverse" size="sm" name="it-medium"></it-icon><span class="visually-hidden">Medium (link esterno)</span></a
-                    >
-                  </li>
-                  <li class="list-inline-item">
-                    <a class="p-2" href="#"><it-icon color="inverse" size="sm" name="it-behance"></it-icon><span class="visually-hidden">Behance (link esterno)</span></a
-                    >
-                  </li>
-                </ul>
+              <ul class="list-inline text-left social">
+                <li class="list-inline-item">
+                  <a class="p-2" href="#"
+                    ><it-icon color="inverse" size="sm" name="it-designers-italia"></it-icon
+                    ><span class="visually-hidden">Designers Italia (link esterno)</span></a
+                  >
+                </li>
+                <li class="list-inline-item">
+                  <a class="p-2" href="#"
+                    ><it-icon color="inverse" size="sm" name="it-twitter"></it-icon
+                    ><span class="visually-hidden">X (link esterno)</span></a
+                  >
+                </li>
+                <li class="list-inline-item">
+                  <a class="p-2" href="#"
+                    ><it-icon color="inverse" size="sm" name="it-medium"></it-icon
+                    ><span class="visually-hidden">Medium (link esterno)</span></a
+                  >
+                </li>
+                <li class="list-inline-item">
+                  <a class="p-2" href="#"
+                    ><it-icon color="inverse" size="sm" name="it-behance"></it-icon
+                    ><span class="visually-hidden">Behance (link esterno)</span></a
+                  >
+                </li>
+              </ul>
             </div>
           </div>
           <div class="col-lg-4 col-md-4 mt-2">
             <h4>Newsletter</h4>
             <div class="form-group d-flex gap-1">
-               <it-input
-                  type="text"
-                  id="exampleFormGroup"
-                  size="sm"
-                  placeholder="Inserisci la tua email"
-                  slotted
-                  label-hidden
+              <it-input
+                type="text"
+                id="exampleFormGroup2"
+                size="sm"
+                placeholder="Inserisci la tua email"
+                slotted
+                label-hidden
                 ><span slot="label">Inserisci la tua email</span>
-                  <it-button type="submit" variant="primary" slot="append">Iscriviti</button>
-                </it-input>
-
+                <it-button type="submit" variant="primary" slot="append">Iscriviti</it-button>
+              </it-input>
             </div>
           </div>
         </div>
