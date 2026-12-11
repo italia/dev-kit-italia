@@ -7,7 +7,7 @@
 @use 'bootstrap-italia/src/scss/components/dropdown' as *;
 
 :host {
-  --#{$prefix}dropdown-animation-speed: #{$dropdown-menu-animation-speed};
+  --#{$prefix}dropdown-animation-speed: 0.3s;
   display: block;
 }
 
@@ -142,12 +142,6 @@ li span,
 
   // Icon left inside list item
   &.icon-left {
-    .icon {
-      left: 0;
-      flex-shrink: 0;
-      margin-right: var(--#{$prefix}spacing-xxs);
-    }
-
     p {
       width: 100%;
     }
@@ -190,7 +184,7 @@ li span,
     justify-content: space-between;
 
     .list-item-title {
-      margin-right: var(--#{$prefix}spacing-xxs);
+      margin-right: var(--#{$prefix}icon-spacing);
     }
   }
 
@@ -246,5 +240,22 @@ li span,
 .list-item > .dropdown-item-link {
   display: flex;
   align-items: center;
-  white-space: normal;
+  // Items keep to one line, as in Bootstrap Italia, so the panel grows with
+  // its longest item. The megamenu, whose items sit in fixed-width columns,
+  // opts into wrapping through this property.
+  white-space: var(--#{$prefix}dropdown-item-white-space, nowrap);
+}
+
+// Icons passed through the prefix/suffix slots: same icon–text distance
+// as Bootstrap Italia (icon-spacing). The suffix icon sits on the right edge;
+// its padding keeps the minimum distance from long labels.
+::slotted([slot='prefix']) {
+  flex-shrink: 0;
+  margin-right: var(--#{$prefix}icon-spacing);
+}
+
+::slotted([slot='suffix']) {
+  flex-shrink: 0;
+  padding-left: var(--#{$prefix}icon-spacing);
+  margin-left: auto;
 }
