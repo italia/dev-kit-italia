@@ -12,6 +12,13 @@
 $prefix: bsi- !default;
 $pagination-color: var(--#{$prefix}color-link);
 
+// Page link transition, written here: Bootstrap Italia 3 pagination sets none.
+$page-link-transition:
+  color 0.15s ease-in-out,
+  background-color 0.15s ease-in-out,
+  border-color 0.15s ease-in-out,
+  box-shadow 0.15s ease-in-out;
+
 // Define CSS custom properties at :host level so they inherit to it-pagination-item
 :host {
   --#{$prefix}pagination-color: #{$pagination-color};
@@ -89,11 +96,11 @@ $pagination-color: var(--#{$prefix}color-link);
     border: var(--#{$prefix}pagination-border-width) solid var(--#{$prefix}pagination-border-color);
     border-radius: var(--#{$prefix}pagination-border-radius);
     color: var(--#{$prefix}pagination-link-color) !important;
+
+    font-size: var(--#{$prefix}pagination-font-size);
     font-weight: var(--#{$prefix}font-weight-solid);
     gap: 0.25rem;
-
-    @include font-size(var(--#{$prefix}pagination-font-size, #{$pagination-font-size}));
-    @include transition($pagination-transition);
+    @include transition($page-link-transition);
   }
 
   // Links in more mode can be hovered
@@ -149,8 +156,8 @@ $pagination-color: var(--#{$prefix}color-link);
   border: var(--#{$prefix}pagination-border-width) solid var(--#{$prefix}pagination-border-color);
   border-radius: var(--#{$prefix}pagination-border-radius);
   color: var(--#{$prefix}pagination-link-color) !important;
+  font-size: var(--#{$prefix}pagination-font-size);
   font-weight: var(--#{$prefix}font-weight-solid);
-  @include font-size(var(--#{$prefix}pagination-font-size, #{$pagination-font-size}));
 }
 
 // END MAIN CLASSES AND STRUCTURE

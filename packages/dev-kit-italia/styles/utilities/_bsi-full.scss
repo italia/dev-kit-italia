@@ -48,12 +48,7 @@
 @forward 'bootstrap-italia/src/scss/components/navbar';
 @forward 'bootstrap-italia/src/scss/components/header';
 @forward 'bootstrap-italia/src/scss/components/headerslim';
-// @forward 'bootstrap-italia/src/scss/components/headerslimtheme';
 @forward 'bootstrap-italia/src/scss/components/headercenter';
-// @forward 'bootstrap-italia/src/scss/components/headercentertheme';
-// @forward 'bootstrap-italia/src/scss/components/headernavbar';
-// @forward 'bootstrap-italia/src/scss/components/headernavbartheme';
-// @forward 'bootstrap-italia/src/scss/components/navigationtheme';
 // ------------------------------
 
 // Components
@@ -74,7 +69,6 @@
 @forward 'bootstrap-italia/src/scss/components/modal';
 @forward 'bootstrap-italia/src/scss/components/accordion';
 @forward 'bootstrap-italia/src/scss/components/carousel';
-// @forward 'bootstrap-italia/src/scss/components/calendar'; Temporarily disabled because not used across the library
 @forward 'bootstrap-italia/src/scss/components/alert';
 @forward 'bootstrap-italia/src/scss/components/button-group';
 @forward 'bootstrap-italia/src/scss/components/buttons';
@@ -91,7 +85,6 @@
 @forward 'bootstrap-italia/src/scss/components/sidebar';
 @forward 'bootstrap-italia/src/scss/components/bottomnav';
 @forward 'bootstrap-italia/src/scss/components/navscroll';
-// @forward 'bootstrap-italia/src/scss/components/navscrolltheme';
 @forward 'bootstrap-italia/src/scss/components/callout';
 @forward 'bootstrap-italia/src/scss/components/toolbar';
 @forward 'bootstrap-italia/src/scss/components/sections';
@@ -126,14 +119,9 @@
 
 // Form
 @forward 'bootstrap-italia/src/scss/forms/forms';
-// @forward 'bootstrap-italia/src/scss/forms/labels';
 @forward 'bootstrap-italia/src/scss/forms/form-control';
 @forward 'bootstrap-italia/src/scss/forms/form-validation';
-// @forward 'bootstrap-italia/src/scss/forms/form-check';
-// @forward 'bootstrap-italia/src/scss/forms/form-range';
-// @forward 'bootstrap-italia/src/scss/forms/floating-labels';
 @forward 'bootstrap-italia/src/scss/forms/input-group';
-// @forward 'bootstrap-italia/src/scss/forms/validation';
 @forward 'bootstrap-italia/src/scss/forms/form-input-file';
 @forward 'bootstrap-italia/src/scss/forms/form-input-number';
 @forward 'bootstrap-italia/src/scss/forms/form-input-upload';

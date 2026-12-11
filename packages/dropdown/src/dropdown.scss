@@ -59,16 +59,6 @@
       border-left-style: solid;
     }
   }
-
-  @if $dropdown-padding-y == 0 {
-    it-dropdown-item:first-child {
-      @include border-top-radius(var(--#{$prefix}dropdown-inner-border-radius));
-    }
-
-    it-dropdown-item:last-child {
-      @include border-bottom-radius(var(--#{$prefix}dropdown-inner-border-radius));
-    }
-  }
 }
 
 .link-list {

@@ -6,10 +6,10 @@
 
 @use 'bootstrap-italia/src/scss/components/grid' as *;
 @use 'bootstrap-italia/src/scss/components/type' as *;
-// BSI timeline variables used below:
-// $timeline-padding, $timeline-content-padding, $timeline-content-padding-reverse
-// $timeline-pin-circle-size, $timeline-pin-circle-border, $timeline-pin-size
-// $timeline-pin-background, $timeline-width, $timeline-border-color
+// Bootstrap Italia declares the --bsi-timeline-* properties on .it-timeline-wrapper.
+// Here that wrapper lives in the <it-timeline> shadow root, whose styles do not
+// declare them, so the values below are written out: tokens where Bootstrap Italia
+// uses one, the same literals otherwise.
 
 *,
 *::before,
@@ -28,7 +28,7 @@
   position: relative;
   z-index: 1;
   min-height: 80px; // $v-gap * 10; no BSI semantic variable for element min-height
-  padding: $timeline-content-padding;
+  padding: var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-xl);
 
   @include media-breakpoint-down(lg) {
     margin-top: $v-gap * 4;
@@ -40,35 +40,35 @@
 .it-pin-wrapper {
   position: absolute;
   z-index: 4;
-  top: -$timeline-pin-circle-size * 0.5;
+  top: -24px; // half the 48px pin circle
   right: auto;
-  left: calc(4px + #{$timeline-padding} / 2);
+  left: calc(4px + var(--#{$prefix}spacing-xs) / 2);
   display: flex;
   align-items: center;
 
   .pin-icon {
     display: flex;
-    width: $timeline-pin-circle-size;
-    height: $timeline-pin-circle-size;
+    width: 48px;
+    height: 48px;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border: $timeline-pin-circle-border;
+    border: var(--#{$prefix}border-broad) solid var(--#{$prefix}color-background-inverse);
     border-radius: 50%;
     margin-right: $v-gap * 2;
     background: var(--#{$prefix}color-white, #fff);
     box-shadow: 0 2px 20px 0 rgba(0, 0, 0, 0.1);
 
     svg {
-      width: $timeline-pin-size;
-      height: $timeline-pin-size;
+      width: 24px;
+      height: 24px;
       fill: var(--#{$prefix}color-background-primary);
     }
 
     // it-icon slotted into pin-icon slot
     ::slotted(*) {
-      width: $timeline-pin-size;
-      height: $timeline-pin-size;
+      width: 24px;
+      height: 24px;
     }
   }
 
@@ -92,11 +92,11 @@
       &::after {
         position: absolute;
         top: 50%;
-        left: -4px; // half $timeline-pin-circle-border ($v-gap) for optical alignment; no BSI variable
+        left: -4px; // half the 8px pin circle border for optical alignment; no BSI variable
         width: 10px; // arrow pseudo size; no BSI variable
         height: 10px; // arrow pseudo size; no BSI variable
         border-radius: 3px; // intentionally smaller than $border-radius (4px) for pin arrow appearance
-        background: $timeline-pin-background;
+        background: var(--#{$prefix}color-background-primary-deep);
         content: '';
         transform: translateY(-50%) rotate(45deg);
       }
@@ -148,7 +148,7 @@
 }
 
 // Push slotted card below the absolutely-positioned pin (pin bottom = 24px from
-// element top; padding-top = 18px → without margin the card overlaps pin by 6px)
+// element top; padding-top = 16px → without margin the card overlaps pin by 8px)
 ::slotted(it-card) {
   margin-top: $v-gap * 2;
   margin-bottom: $v-gap * 2;
@@ -168,12 +168,15 @@
 // across the shadow boundary into the element's own shadow root.
 @include media-breakpoint-up(lg) {
   .timeline-element {
-    padding: var(--it-timeline-content-padding, #{$timeline-content-padding});
+    padding: var(
+      --it-timeline-content-padding,
+      var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-xl)
+    );
   }
 
   .it-pin-wrapper {
     right: var(--it-timeline-pin-right, auto);
-    left: var(--it-timeline-pin-left, calc(#{$timeline-padding} / 2));
+    left: var(--it-timeline-pin-left, calc(var(--#{$prefix}spacing-xs) / 2));
     flex-direction: var(--it-timeline-pin-direction, row);
 
     .pin-icon {

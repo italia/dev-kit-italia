@@ -57,10 +57,10 @@ utilities.$utilities: (
 }
 
 .notification-close {
-  --#{$prefix}icon-default: #{$icon-secondary};
+  --#{$prefix}icon-default: var(--#{$prefix}icon-secondary);
   border: 0;
 
   &:hover {
-    --#{$prefix}icon-default: #{$icon-primary};
+    --#{$prefix}icon-default: var(--#{$prefix}icon-primary);
   }
 }

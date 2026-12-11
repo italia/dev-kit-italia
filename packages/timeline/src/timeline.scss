@@ -58,7 +58,7 @@
 
   @include media-breakpoint-up(lg) {
     &::after {
-      left: calc(50% - #{$timeline-width});
+      left: calc(50% - var(--#{$prefix}border-thick));
     }
   }
 }
@@ -89,7 +89,8 @@
     --it-timeline-pin-icon-ml: #{$v-gap * 2};
     --it-timeline-pin-arrow-left: auto;
     --it-timeline-pin-arrow-right: -4px;
-    --it-timeline-content-padding: #{$timeline-content-padding-reverse};
+    --it-timeline-content-padding: var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-xl) var(--#{$prefix}spacing-s)
+      var(--#{$prefix}spacing-s);
   }
 
   // Even items (2nd, 4th…) = right column: offset 50%, pin on the left near center line
@@ -106,7 +107,8 @@
     --it-timeline-pin-icon-ml: 0;
     --it-timeline-pin-arrow-left: -4px;
     --it-timeline-pin-arrow-right: auto;
-    --it-timeline-content-padding: #{$timeline-content-padding};
+    --it-timeline-content-padding: var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-s)
+      var(--#{$prefix}spacing-xl);
   }
 
   ::slotted(it-timeline-point) {
