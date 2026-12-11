@@ -21,8 +21,10 @@ utilities.$utilities: ('color': map.get(utilities.$utilities, 'color'));
     box-shadow: none !important;
   }
 
+  // In groups the focus ring is drawn on the label: make it full width. The
+  // input keeps the box of the control drawn on the right, where screen
+  // readers draw their focus outline.
   &.form-check-group {
-    input:focus,
     input:focus + label {
       width: 100%;
     }
