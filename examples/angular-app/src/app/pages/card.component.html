@@ -1413,7 +1413,7 @@
   <div class="container-xl">
     <div class="row">
       <div class="col-12 col-lg-8 mb-4">
-        <div class="p-3 bg-light">
+        <div class="p-3 bg-light border">
           <div class="it-card-group it-card-group-container-aware">
             <it-card>
               <a slot="title" href="#">Card in colonna larga</a>
@@ -1431,7 +1431,7 @@
         </div>
       </div>
       <div class="col-12 col-lg-4 mb-4">
-        <div class="p-3 bg-light">
+        <div class="p-3 bg-light border">
           <div class="it-card-group it-card-group-container-aware">
             <it-card>
               <a slot="title" href="#">Card in colonna stretta</a>
