@@ -1,5 +1,17 @@
 # @italia/header
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies [[`2665a37`](https://github.com/italia/dev-kit-italia/commit/2665a3762434b116d1beeb34fd4d0c3e9848f24f)]:
+  - @italia/dropdown@1.0.0-beta.9
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+  - @italia/modal@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

@@ -1,5 +1,61 @@
 # @italia/dev-kit-italia
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [#612](https://github.com/italia/dev-kit-italia/pull/612) [`8082240`](https://github.com/italia/dev-kit-italia/commit/80822408ef3831ee2f3e487e4e35f3440fa40d27) Thanks [@Fupete](https://github.com/Fupete)! - Restore `styles-for-migration.css`, missing from the package since 1.0.0-beta.5: the full Bootstrap Italia stylesheet forwarded `components/card-old`, removed from Bootstrap Italia, and the Sass error did not stop the build. The build now fails on Sass errors.
+
+- [#617](https://github.com/italia/dev-kit-italia/pull/617) [`2665a37`](https://github.com/italia/dev-kit-italia/commit/2665a3762434b116d1beeb34fd4d0c3e9848f24f) Thanks [@Fupete](https://github.com/Fupete)! - Eight styles no longer read Bootstrap Italia Sass variables due to be removed or made private there (`$transfer-*`, `$card-shadow`, `$dropdown-menu-animation-speed`, `$gray-disabled`, `$neutral-2`): the transfer border and header icon now read `--bsi-color-border-subtle`, the others carry the value. No visual change.
+
+- Updated dependencies [[`2665a37`](https://github.com/italia/dev-kit-italia/commit/2665a3762434b116d1beeb34fd4d0c3e9848f24f)]:
+  - @italia/carousel@1.0.0-beta.9
+  - @italia/dropdown@1.0.0-beta.9
+  - @italia/timeline@1.0.0-beta.9
+  - @italia/transfer@1.0.0-beta.9
+  - @italia/accordion@1.0.0-beta.9
+  - @italia/alert@1.0.0-beta.9
+  - @italia/autocomplete@1.0.0-beta.9
+  - @italia/avatar@1.0.0-beta.9
+  - @italia/back@1.0.0-beta.9
+  - @italia/back-to-top@1.0.0-beta.9
+  - @italia/bottom-nav@1.0.0-beta.9
+  - @italia/breadcrumbs@1.0.0-beta.9
+  - @italia/button@1.0.0-beta.9
+  - @italia/callout@1.0.0-beta.9
+  - @italia/card@1.0.0-beta.9
+  - @italia/checkbox@1.0.0-beta.9
+  - @italia/chip@1.0.0-beta.9
+  - @italia/collapse@1.0.0-beta.9
+  - @italia/dimmer@1.0.0-beta.9
+  - @italia/forward@1.0.0-beta.9
+  - @italia/header@1.0.0-beta.9
+  - @italia/hero@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+  - @italia/input@1.0.0-beta.9
+  - @italia/megamenu@1.0.0-beta.9
+  - @italia/modal@1.0.0-beta.9
+  - @italia/navscroll@1.0.0-beta.9
+  - @italia/notification@1.0.0-beta.9
+  - @italia/pagination@1.0.0-beta.9
+  - @italia/popover@1.0.0-beta.9
+  - @italia/progress@1.0.0-beta.9
+  - @italia/radio@1.0.0-beta.9
+  - @italia/rating@1.0.0-beta.9
+  - @italia/section@1.0.0-beta.9
+  - @italia/select@1.0.0-beta.9
+  - @italia/skiplinks@1.0.0-beta.9
+  - @italia/stepper@1.0.0-beta.9
+  - @italia/sticky@1.0.0-beta.9
+  - @italia/tabs@1.0.0-beta.9
+  - @italia/toggle@1.0.0-beta.9
+  - @italia/thumbnav@1.0.0-beta.9
+  - @italia/toolbar@1.0.0-beta.9
+  - @italia/tooltip@1.0.0-beta.9
+  - @italia/upload@1.0.0-beta.9
+  - @italia/video@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes
