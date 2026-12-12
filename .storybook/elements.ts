@@ -41,3 +41,6 @@ import '../packages/tooltip/dist/src';
 import '../packages/transfer/dist/src';
 import '../packages/upload/dist/src';
 import '../packages/video/dist/src';
+
+// Cover animata della pagina Introduzione (componente della documentazione, non della libreria)
+import './dsi-cover.js';

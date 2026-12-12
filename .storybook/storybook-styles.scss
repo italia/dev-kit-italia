@@ -177,6 +177,20 @@
   max-width: 75ch;
 }
 
+// Cover animata della pagina Introduzione (dsi-cover.js): la tipografia della
+// doc qui sopra ridà a ogni elemento la misura del testo, quindi il pulsante di
+// pausa torna alle misure di .btn-xs e resta staccato dalla grafica, come nella
+// doc di Bootstrap Italia.
+.sbdocs-content .dsi-cover-controls {
+  margin-top: var(--#{$prefix}spacing-xs);
+  text-align: end;
+
+  .btn {
+    font-size: var(--#{$prefix}btn-font-size);
+    line-height: var(--#{$prefix}btn-line-height);
+  }
+}
+
 .sbdocs-content li.toc-list-item:not(.sb-story li.toc-list-item) {
   font-size: 0.85rem;
   line-height: 1.2;
