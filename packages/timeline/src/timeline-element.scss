@@ -27,12 +27,12 @@
 .timeline-element {
   position: relative;
   z-index: 1;
-  min-height: 80px; // $v-gap * 10; no BSI semantic variable for element min-height
+  min-height: 80px; // no BSI semantic variable for element min-height
   padding: var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-xl);
 
   @include media-breakpoint-down(lg) {
-    margin-top: $v-gap * 4;
-    margin-bottom: 30px; // not a clean $v-gap multiple; no BSI variable
+    margin-top: var(--#{$prefix}spacing-l);
+    margin-bottom: 30px; // not on the 8px grid; no BSI variable
   }
 }
 
@@ -55,7 +55,7 @@
     justify-content: center;
     border: var(--#{$prefix}border-broad) solid var(--#{$prefix}color-background-inverse);
     border-radius: 50%;
-    margin-right: $v-gap * 2;
+    margin-right: var(--#{$prefix}spacing-s);
     background: var(--#{$prefix}color-background-inverse);
     box-shadow: 0 2px 20px 0 rgba(0, 0, 0, 0.1);
 
@@ -87,7 +87,7 @@
     span {
       position: relative;
       display: block;
-      padding: $v-gap * 0.5 $v-gap * 2;
+      padding: var(--#{$prefix}spacing-3xs) var(--#{$prefix}spacing-s);
 
       &::after {
         position: absolute;
@@ -150,14 +150,14 @@
 // Push slotted card below the absolutely-positioned pin (pin bottom = 24px from
 // element top; padding-top = 16px → without margin the card overlaps pin by 8px)
 ::slotted(it-card) {
-  margin-top: $v-gap * 2;
-  margin-bottom: $v-gap * 2;
+  margin-top: var(--#{$prefix}spacing-s);
+  margin-bottom: var(--#{$prefix}spacing-s);
 }
 
 // Mobile: pin sits in the 32px inter-element margin above; give card more room
 @include media-breakpoint-down(lg) {
   ::slotted(it-card) {
-    margin-top: 36px; // not a clean $v-gap multiple; no BSI variable
+    margin-top: 36px; // not on the 8px grid; no BSI variable
     margin-bottom: 0px;
     margin-left: -22px; // layout offset matching shadow-root pin position; no BSI variable
   }
@@ -180,7 +180,7 @@
     flex-direction: var(--it-timeline-pin-direction, row);
 
     .pin-icon {
-      margin-right: var(--it-timeline-pin-icon-mr, #{$v-gap * 2});
+      margin-right: var(--it-timeline-pin-icon-mr, var(--#{$prefix}spacing-s));
       margin-left: var(--it-timeline-pin-icon-ml, 0);
     }
 
@@ -195,10 +195,14 @@
   }
 }
 
+// "Now" label: offset from the middle and length of its line
+$_now-label-offset: 16px;
+$_now-label-line-width: 16px;
+
 .it-now-label {
   position: absolute;
   z-index: 5;
-  top: calc(50% - #{$v-gap * 2});
+  top: calc(50% - #{$_now-label-offset});
   right: var(--it-timeline-now-label-right);
   left: var(--it-timeline-now-label-left);
   display: flex;
@@ -207,13 +211,13 @@
   color: var(--#{$prefix}color-background-primary);
   font-family: var(--#{$prefix}font-mono);
   font-weight: 600;
-  gap: $v-gap * 2;
+  gap: var(--#{$prefix}spacing-s);
   @include media-breakpoint-down(lg) {
     display: none;
   }
 
   &::after {
-    width: $v-gap * 2;
+    width: $_now-label-line-width;
     height: 1px; // decorative line; no BSI variable
     background-color: var(--#{$prefix}color-background-primary);
     content: '';
