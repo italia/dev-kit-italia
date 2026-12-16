@@ -198,7 +198,7 @@ $it-tab-prefix: 'it-tab';
 .nav-tabs.nav-tabs-cards {
   overflow: visible; // necessario: active tab estende di -1px sotto il border-bottom del parent
   align-items: flex-end;
-  border-bottom: 1px solid var(--#{$prefix}color-border-subtle);
+  border-bottom: 1px solid var(--#{$prefix}tab-border-color-cards);
 }
 
 // Variante: icon-text — gap tra icona e testo nel trigger
