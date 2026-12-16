@@ -66,8 +66,6 @@ $it-tab-prefix: 'it-tab';
   --#{$prefix}tab-border-radius: var(--#{$prefix}radius-smooth);
   --#{$prefix}tab-shadow: 0 12px 25px -20px rgba(0, 0, 0, 0.5);
   --#{$prefix}tab-background-light: var(--#{$prefix}color-background-primary-lighter);
-  --#{$prefix}tab-border-width-cards: 1px;
-  --#{$prefix}tab-border-color-cards: var(--#{$prefix}color-border-subtle);
 
   @include media-breakpoint-up(lg) {
     --#{$prefix}tab-font-size: var(--#{$prefix}label-font-size-l);
@@ -160,15 +158,18 @@ $it-tab-prefix: 'it-tab';
   height: 54px;
 
   border-radius: 4px 4px 0 0;
-  // 1px border su tutti i lati, tutti trasparenti (non-active).
+  // Bordo su tutti i lati, tutti trasparenti (non-active).
   // Override esplicito dei border-width di :host base (che usano flat-tree).
-  border-top-width: 1px;
+  // --#{$prefix}tab-border-width-cards e --#{$prefix}tab-border-color-cards sono
+  // dichiarate da bootstrap-italia su .nav-tabs nella shadow di it-tabs
+  // (part="tablist") e arrivano qui via flat-tree; i fallback valgono fuori da it-tabs.
+  border-top-width: var(--#{$prefix}tab-border-width-cards, 1px);
   border-top-color: transparent;
-  border-right-width: 1px;
+  border-right-width: var(--#{$prefix}tab-border-width-cards, 1px);
   border-right-color: transparent;
-  border-bottom-width: 1px;
+  border-bottom-width: var(--#{$prefix}tab-border-width-cards, 1px);
   border-bottom-color: transparent;
-  border-left-width: 1px;
+  border-left-width: var(--#{$prefix}tab-border-width-cards, 1px);
   border-left-color: transparent;
   background: var(--it-tab_cards-bg, var(--#{$prefix}color-background-inverse));
 }
@@ -185,11 +186,20 @@ $it-tab-prefix: 'it-tab';
   position: relative;
   z-index: 1;
   height: 55px;
-  border-top-color: var(--it-tab_cards-border-color, var(--#{$prefix}color-border-subtle));
-  border-right-color: var(--it-tab_cards-border-color, var(--#{$prefix}color-border-subtle));
+  border-top-color: var(
+    --it-tab_cards-border-color,
+    var(--#{$prefix}tab-border-color-cards, var(--#{$prefix}color-border-subtle))
+  );
+  border-right-color: var(
+    --it-tab_cards-border-color,
+    var(--#{$prefix}tab-border-color-cards, var(--#{$prefix}color-border-subtle))
+  );
   border-bottom-width: 0;
   border-bottom-color: transparent;
-  border-left-color: var(--it-tab_cards-border-color, var(--#{$prefix}color-border-subtle));
+  border-left-color: var(
+    --it-tab_cards-border-color,
+    var(--#{$prefix}tab-border-color-cards, var(--#{$prefix}color-border-subtle))
+  );
   margin-bottom: -1px;
   // Override del --it-tab_active-bg consumato da :host([active]) { background-color: !important }
   --#{$it-tab-prefix}_active-bg: var(--it-tab_cards-bg, var(--#{$prefix}color-background-inverse));
