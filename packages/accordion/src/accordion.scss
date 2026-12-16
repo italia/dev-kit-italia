@@ -65,7 +65,6 @@ it-icon::part(icon) {
   &:focus-visible {
     z-index: 3;
     border-color: var(--#{$prefix}focus-outer-color) !important;
-    box-shadow: var(--#{$prefix}accordion-btn-focus-box-shadow);
     box-shadow:
       0 0 0 var(--#{$prefix}focus-inner-width) var(--#{$prefix}focus-inner-color),
       0 0 0 calc(var(--#{$prefix}focus-inner-width) + var(--#{$prefix}focus-outer-width))
