@@ -7,7 +7,7 @@ type HeaderStoryArgs = {
   closeAriaLabel: string;
   modalAriaLabel: string;
   hideHeaderBrand: boolean;
-  modalHeaderTheme?: 'dark' | 'light';
+  modalHeaderTheme?: 'primary' | 'light';
 };
 const defaultArgs = {
   breakpoint: 991,
@@ -56,7 +56,7 @@ const meta = {
     modalHeaderTheme: {
       name: 'modal-header-theme',
       control: { type: 'select' },
-      options: ['dark', 'light'],
+      options: ['primary', 'light'],
       description:
         "Tema del background dell'header della modale mobile. Se non valorizzato, usa il tema di default usato nell'Header Center.",
       table: { defaultValue: { summary: 'default (auto)' } },
