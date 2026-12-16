@@ -16,7 +16,7 @@
 }
 
 :host([big-text]) {
-  --#{$prefix}callout-text-size: 18px;
+  --#{$prefix}callout-text-font-size: 18px;
 }
 
 .collapse-div {

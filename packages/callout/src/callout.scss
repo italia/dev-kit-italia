@@ -9,7 +9,6 @@
 // Custom styles to handle slotted content
 :host {
   display: block;
-  --#{$prefix}callout-text-size: 16px;
   --#{$prefix}callout-font-family: var(--#{$prefix}font-serif);
 }
 
@@ -18,8 +17,16 @@
   visibility: hidden;
 }
 
-:host([big-text]) {
-  --#{$prefix}callout-text-size: 18px;
+// Text size of the slotted paragraphs, read by styles/globals.scss. Declared on
+// .callout (part="callout"), after the Bootstrap Italia import: the paragraphs
+// inherit through the flat tree from .callout, where Bootstrap Italia sets its
+// own default (--#{$prefix}body-font-size), not from the host.
+.callout {
+  --#{$prefix}callout-text-font-size: 16px;
+}
+
+:host([big-text]) .callout {
+  --#{$prefix}callout-text-font-size: 18px;
 }
 
 // Ensure proper styling for slotted icons (elements in light DOM with slot="icon")

@@ -138,16 +138,17 @@ describe('ItCallout', () => {
       await el.updateComplete;
       expect(el.bigText).to.equal(true);
 
-      // Verifica che la CSS variable sia impostata correttamente
-      const styles = getComputedStyle(el);
-      const textSize = styles.getPropertyValue(`--${CSS_PREFIX}callout-text-size`).trim();
+      // Verifica che la CSS variable sia impostata correttamente sul contenitore .callout
+      const callout = el.shadowRoot!.querySelector('.callout')!;
+      const styles = getComputedStyle(callout);
+      const textSize = styles.getPropertyValue(`--${CSS_PREFIX}callout-text-font-size`).trim();
       expect(textSize).to.equal('18px');
 
       // Se la prop viene tolta, la CSS variable torna al default
       el.bigText = false;
       await el.updateComplete;
-      const updatedStyles = getComputedStyle(el);
-      const defaultTextSize = updatedStyles.getPropertyValue(`--${CSS_PREFIX}callout-text-size`).trim();
+      const updatedStyles = getComputedStyle(callout);
+      const defaultTextSize = updatedStyles.getPropertyValue(`--${CSS_PREFIX}callout-text-font-size`).trim();
       expect(defaultTextSize).to.equal('16px');
     });
 
@@ -347,9 +348,9 @@ describe('ItCallout', () => {
       `);
       await el.updateComplete;
 
-      // Check CSS variable is set on host
-      const styles = getComputedStyle(el);
-      const textSize = styles.getPropertyValue(`--${CSS_PREFIX}callout-text-size`).trim();
+      // Check CSS variable is set on the .callout container
+      const styles = getComputedStyle(el.shadowRoot!.querySelector('.callout')!);
+      const textSize = styles.getPropertyValue(`--${CSS_PREFIX}callout-text-font-size`).trim();
       expect(textSize).to.equal('18px');
     });
 
@@ -376,7 +377,7 @@ describe('ItCallout', () => {
 
       // Verifica che it-callout-more applichi la CSS variable corretta
       const styles = getComputedStyle(calloutMore!);
-      const textSize = styles.getPropertyValue(`--${CSS_PREFIX}callout-text-size`).trim();
+      const textSize = styles.getPropertyValue(`--${CSS_PREFIX}callout-text-font-size`).trim();
       expect(textSize).to.equal('18px');
     });
   });
