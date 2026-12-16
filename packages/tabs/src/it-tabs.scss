@@ -192,7 +192,10 @@ $it-tab-prefix: 'it-tab';
 // Il markup propaga `cards` come attributo su ogni it-tab (_initTabs → tab.cards = this.cards).
 // Gli stili strutturali (height, border-radius, border-width, bg) sono in :host([cards]) di it-tab.scss.
 // Qui solo layout del container + colori dark-mode via flat-tree (--it-tab_cards-*).
-.nav-tabs-cards {
+// .nav-tabs.nav-tabs-cards: stessa specificità della regola di bootstrap-italia che
+// azzera border-bottom-width (lì la linea la disegna ::after, qui spento); senza,
+// la linea sotto la tablist non compare.
+.nav-tabs.nav-tabs-cards {
   overflow: visible; // necessario: active tab estende di -1px sotto il border-bottom del parent
   align-items: flex-end;
   border-bottom: 1px solid var(--#{$prefix}color-border-subtle);
