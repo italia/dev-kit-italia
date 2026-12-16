@@ -145,13 +145,13 @@ describe('Header component', () => {
 
       el.openAriaLabel = 'Apri menu mobile';
       el.closeAriaLabel = 'Chiudi menu mobile';
-      el.modalHeaderTheme = 'dark';
+      el.modalHeaderTheme = 'primary';
       await el.updateComplete;
 
       const modal = el.querySelector('#it-nav-modal') as HTMLElement | null;
       expect(modal).to.exist;
       expect(modal?.getAttribute('close-label')).to.equal('Chiudi menu mobile');
-      expect(modal?.classList.contains('modal-header-theme-dark')).to.be.true;
+      expect(modal?.classList.contains('modal-header-theme-primary')).to.be.true;
 
       const trigger = modal?.querySelector('it-button.custom-navbar-toggler') as HTMLElement | null;
       expect(trigger?.getAttribute('it-aria-label')).to.equal('Apri menu mobile');

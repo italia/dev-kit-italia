@@ -24,7 +24,7 @@ export class ItHeader extends BaseComponent {
   hideHeaderBrand = false;
 
   @property({ type: String, attribute: 'modal-header-theme' })
-  modalHeaderTheme?: 'dark' | 'light';
+  modalHeaderTheme?: 'primary' | 'light';
 
   private mql?: MediaQueryList;
 
@@ -135,9 +135,9 @@ export class ItHeader extends BaseComponent {
   private applyModalHeaderTheme(targetModal: HTMLElement = this.modalEl as HTMLElement) {
     if (!targetModal) return;
 
-    targetModal.classList.remove('modal-header-theme-dark', 'modal-header-theme-light');
-    if (this.modalHeaderTheme === 'dark') {
-      targetModal.classList.add('modal-header-theme-dark');
+    targetModal.classList.remove('modal-header-theme-primary', 'modal-header-theme-light');
+    if (this.modalHeaderTheme === 'primary') {
+      targetModal.classList.add('modal-header-theme-primary');
     } else if (this.modalHeaderTheme === 'light') {
       targetModal.classList.add('modal-header-theme-light');
     }
