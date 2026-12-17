@@ -1,5 +1,15 @@
 # @italia/popover
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [#629](https://github.com/italia/dev-kit-italia/pull/629) [`471681f`](https://github.com/italia/dev-kit-italia/commit/471681f48bb3d68fd881235b8cdbaf6623e820c5) Thanks [@Fupete](https://github.com/Fupete)! - Dropdown, side placements: the arrow points at the middle of the trigger again. With `right-start` and `left-start` the panel rises until the arrow sits 30px from its top edge, where Bootstrap Italia draws the notch of `.dropend` and `.dropstart`: 6px next to a button, 18px next to the one-line `link` trigger. Before, the arrow sat 10px below the middle of a button and further down next to the `link` trigger, because the popover still added a 10px shift that compensated an open animation no longer applied. The other placements keep the panel on the trigger's axis.
+
+- Updated dependencies []:
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

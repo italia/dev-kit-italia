@@ -1,5 +1,17 @@
 # @italia/callout
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [`30c7777`](https://github.com/italia/dev-kit-italia/commit/30c77770df2ca26e7a8b042ba7748d2e09ee9d1b) Thanks [@Fupete](https://github.com/Fupete)! - The callout reads its default font family from `--bsi-font-serif` instead of the Bootstrap Italia `$font-family-serif` Sass variable, so it follows the font token when it is customised. The token has no Georgia, serif fallback: they are used only if Lora is not loaded.
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`3f1f104`](https://github.com/italia/dev-kit-italia/commit/3f1f104d988b909bbb4990a6b999ffbf0455b4c8) Thanks [@Fupete](https://github.com/Fupete)! - The callout and its "approfondimento" block read the Bootstrap Italia tokens (`--bsi-spacing-*`, `--bsi-color-border-secondary`) instead of Design Tokens Italia variables read directly or names that do not exist (`--it-spacing-sm`). No visual change.
+
+- Updated dependencies []:
+  - @italia/collapse@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

@@ -1,5 +1,14 @@
 # @italia/card
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [#624](https://github.com/italia/dev-kit-italia/pull/624) [`504e042`](https://github.com/italia/dev-kit-italia/commit/504e042a1c1ba57246dfbfeb79a2596c07f8e759) Thanks [@Fupete](https://github.com/Fupete)! - The rounded corners of the list group inside the card are written as plain properties, without the Bootstrap Italia border-radius mixins that are about to be removed. No visual change.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes
