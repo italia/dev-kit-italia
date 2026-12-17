@@ -1,5 +1,14 @@
 # Changelog - Toolbar Component
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`dcf42d4`](https://github.com/italia/dev-kit-italia/commit/dcf42d4bf78c773784ed53295aaf5ca5e1e682e5) Thanks [@Fupete](https://github.com/Fupete)! - Removed a commented-out caret block that referenced `--bsi-toolbar-dropdown-caret-color`, which does not exist. No change in the compiled CSS.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

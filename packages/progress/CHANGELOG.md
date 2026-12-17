@@ -1,5 +1,14 @@
 # @italia/progress
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [#631](https://github.com/italia/dev-kit-italia/pull/631) [`0e4e10b`](https://github.com/italia/dev-kit-italia/commit/0e4e10b6c01b3094aa209b199785ba75782473e6) Thanks [@Fupete](https://github.com/Fupete)! - Ready for the Bootstrap Italia color utilities on the tokens (italia/bootstrap-italia#1651): the dimmer variants and the separator of the header modal navigation read the semantic tokens instead of the `--bsi-primary-rgb`, `--bsi-dark-rgb` and `--bsi-300` properties, which Bootstrap Italia removes; `it-progress` with `color="info"` renders the bar with `bg-secondary`, the main name of the `info` alias. No visual change.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

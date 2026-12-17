@@ -1,5 +1,15 @@
 # @italia/tabs
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`2f3df5d`](https://github.com/italia/dev-kit-italia/commit/2f3df5d0269fb73eae53a815ac481df7ec07d296) Thanks [@Fupete](https://github.com/Fupete)! - On mobile the tab icons read `--bsi-icon-size-s` (24px) instead of `--bsi-spacing-lg`, which does not exist. Same size with the default font size.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

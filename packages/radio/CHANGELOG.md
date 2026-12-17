@@ -1,5 +1,14 @@
 # @italia/radio
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`d59645a`](https://github.com/italia/dev-kit-italia/commit/d59645a5f6530cad72ae9034d323a14dafa52328) Thanks [@Fupete](https://github.com/Fupete)! - Removed three radio selectors that could never match. No visual change.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes
