@@ -9,7 +9,7 @@ it-callout p.callout-big-text {
 }
 
 it-callout p {
-  font-size: var(--#{$prefix}callout-text-size);
+  font-size: var(--#{$prefix}callout-text-font-size);
 }
 
 it-callout:not(:defined) {
