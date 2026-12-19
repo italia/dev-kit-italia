@@ -106,13 +106,13 @@ Per realizzare modali accessibili a tutti gli utenti, assicurati di:
 - popolare lo slot `trigger` esclusivamente con elementi interattivi semanticamente corretti, come `<it-button>`, `<button>` o che supportino il ruolo di button.
 - popolare lo slot `header` o uno tra gli attributi `modal-title` e `it-aria-label` per fornire un'etichetta accessibile alla modale. Se non vuoi mostrare il titolo, devi usare l'attributo `it-aria-label`;
 - in caso di contenuti che includono strutture semantiche (come liste, tabelle, paragrafi multipli), non valorizzare l'attributo `modal-description` e/o non inserire contenuto nello slot `description`. ([Approfondisci ruoli, stati e proprietà WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/#wai-ariaroles,states,andproperties));
-- includi sempre un pulsante di chiusura della modale tramite l'attributo `close-button`, o implementalo manualmente nello slot `footer` tramite un pulsante `<it-button>`.
+- mantieni il pulsante di chiusura della modale, mostrato di default, o, se lo nascondi con l'attributo `hide-close-button`, implementalo manualmente nello slot `footer` tramite un pulsante `<it-button>`.
 
 ## Con pulsante di chiusura
 
 Il pulsante di chiusura è posizionato nell'angolo in alto a destra della modale.
 
-Imposta il valore dell'attributo `close-button` su `true` (valore di default) per mostrarlo o su `false` per nasconderlo.
+È mostrato di default. Aggiungi l'attributo `hide-close-button` per nasconderlo.
 
 Fornisci un'etichetta accessibile al pulsante di chiusura tramite l'attributo `close-label`.
 
@@ -139,7 +139,7 @@ Il componente `<it-modal>` offre alcune varianti predefinite per adattarsi a div
 
 ### Modale con icona
 
-Per dare enfasi visiva, puoi aggiungere un'icona nell'header inserendo un componente `<it-icon>` nello slot `header-icon`. Valorizza l'attributo `variation` con valore `alert` per ottenere il layout corretto.
+Per dare enfasi visiva, puoi aggiungere un'icona nell'header inserendo un componente `<it-icon>` nello slot `header-icon`. Valorizza l'attributo `variant` con valore `alert` per ottenere il layout corretto.
 
 <Canvas of={Stories.ConIcona} />
 
