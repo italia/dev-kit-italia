@@ -9,7 +9,29 @@ Se hai già un progetto basato su **Bootstrap Italia** e vuoi adottare **Dev Kit
 Non devi riscrivere l'intero progetto in un'unica operazione: puoi continuare a utilizzare le classi e i componenti di Bootstrap Italia per le parti non ancora
 migrate e, contemporaneamente, iniziare a usare i Web Components per le parti già convertite.
 
----
+## Da dove parti
+
+Dev Kit Italia usa gli stili di **Bootstrap Italia 3**.
+
+- **Da Bootstrap Italia 3**: puoi cominciare subito a sostituire i componenti.
+- **Da Bootstrap Italia 2**: puoi passare direttamente a Dev Kit Italia o aggiornare prima alla versione 3. Dipende dal progetto e dai tuoi obiettivi.
+
+### Se parti dalla versione 2
+
+Con gli stili di Dev Kit Italia anche il markup che non hai ancora sostituito riceve gli stili della versione 3: alcune classi non ci sono più e l'aspetto di alcuni componenti cambia. La scelta dipende da quanto markup della versione 2 resta nel progetto, e per quanto tempo.
+
+- **Passa direttamente a Dev Kit Italia** se il progetto è piccolo, usa pochi componenti o stai già rifacendo i template. Sostituisci i componenti con i Web Components e aggiorna alla versione 3 solo quello che [resta a classi](#componenti-che-restano-a-classi).
+- **Aggiorna prima a Bootstrap Italia 3** se il progetto è grande, usa molti componenti o deve restare online mentre lo converti un po' alla volta. Il markup non ancora sostituito continua così a funzionare con `styles-for-migration.css`.
+
+In entrambi i casi, per il markup che resta segui la [guida alla migrazione dalla versione 2](https://bootstrap-italia-3.vercel.app/docs/come-iniziare/migrazione-dalla-versione-2/) di Bootstrap Italia.
+
+## I passi in breve
+
+1. Se usi la versione 2, scegli se passare prima alla 3. Vedi [Se parti dalla versione 2](#se-parti-dalla-versione-2).
+2. Installa Dev Kit Italia. Se sostituisci i componenti un po' alla volta, importa `styles-for-migration.css` al posto del CSS di Bootstrap Italia. Vedi [Come abilitare la migrazione graduale](#come-abilitare-la-migrazione-graduale).
+3. Continua a caricare il JavaScript di Bootstrap Italia per i componenti non ancora sostituiti. Vedi [Il JavaScript di Bootstrap Italia](#il-javascript-di-bootstrap-italia).
+4. Sostituisci i componenti. Vedi [Cosa sostituire](#cosa-sostituire).
+5. Alla fine usa `styles.css` e togli Bootstrap Italia. Vedi [Completare la migrazione](#completare-la-migrazione).
 
 ## Il principio: stessa struttura della documentazione
 
@@ -44,7 +66,7 @@ import '@italia/dev-kit-italia/styles-for-migration.css';
 import '@italia/dev-kit-italia/elements.js';
 ```
 
-Il file `styles-for-migration.css` include **l'intero set di stili di Bootstrap Italia** oltre agli stili dei Web Components. In questo
+Il file `styles-for-migration.css` include **l'intero set di stili di Bootstrap Italia 3** oltre agli stili dei Web Components. In questo
 modo:
 
 - il markup esistente basato sulle classi di Bootstrap Italia continua a essere stilizzato correttamente;
@@ -62,7 +84,7 @@ modo:
 Il file `styles-for-migration.css` fornisce soltanto gli **stili**. I componenti di Bootstrap Italia non ancora migrati che hanno
 comportamenti interattivi (dropdown, collapse, modali, ecc.) continuano a dipendere dal **JavaScript di Bootstrap
 Italia**. Durante la migrazione, quindi, devi continuare a importare e inizializzare lo script di Bootstrap
-Italia, accanto agli `elements.js` di Dev Kit Italia:
+Italia, nella versione 3 come gli stili, accanto agli `elements.js` di Dev Kit Italia:
 
 ```javascript
 import '@italia/dev-kit-italia/fonts.css';
@@ -81,8 +103,246 @@ si riduce. Quando nessuna parte del progetto ne ha più bisogno, puoi rimuovere 
 
 <it-callout heading-level="h3">
   <span slot="title">Documentazione sul JavaScript di Bootstrap Italia</span>
-  <p>Per i dettagli sull'import e l'inizializzazione del JavaScript di Bootstrap Italia, fai riferimento alla [documentazione ufficiale di Bootstrap Italia](https://italia.github.io/bootstrap-italia/docs/come-iniziare/introduzione/).</p>
+  <p>Per i dettagli sull'import e l'inizializzazione del JavaScript di Bootstrap Italia, fai riferimento alla [documentazione ufficiale di Bootstrap Italia](https://bootstrap-italia-3.vercel.app/docs/come-iniziare/installazione/#javascript).</p>
 </it-callout>
+
+## Cosa sostituire
+
+Quasi tutti i componenti di Bootstrap Italia hanno un Web Component. Nella pagina di ognuno trovi attributi, slot ed esempi. Non basta cambiare il tag: anche il contenuto va scritto come indicato nella pagina.
+
+### Componenti con un Web Component
+
+<table>
+  <thead>
+    <tr>
+      <th>Bootstrap Italia</th>
+      <th>Dev Kit Italia</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>.accordion</code></td>
+      <td>[Accordion](/docs/componenti-accordion--documentazione): <code>&lt;it-accordion&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.alert</code></td>
+      <td>[Alert](/docs/componenti-alert--documentazione): <code>&lt;it-alert&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.avatar</code></td>
+      <td>[Avatar](/docs/componenti-avatar--documentazione): <code>&lt;it-avatar&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.go-back</code></td>
+      <td>[Back](/docs/componenti-back--documentazione): <code>&lt;it-back&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.back-to-top</code></td>
+      <td>[Back to top](/docs/componenti-back-to-top--documentazione): <code>&lt;it-back-to-top&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.bottom-nav</code></td>
+      <td>[Bottomnav](/docs/componenti-bottomnav--documentazione): <code>&lt;it-bottom-nav&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.breadcrumb</code></td>
+      <td>[Breadcrumbs](/docs/componenti-breadcrumbs--documentazione): <code>&lt;it-breadcrumbs&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.btn</code></td>
+      <td>[Button](/docs/componenti-button--documentazione): <code>&lt;it-button&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.callout</code></td>
+      <td>[Callout](/docs/componenti-callout--documentazione): <code>&lt;it-callout&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.it-card</code></td>
+      <td>[Card](/docs/componenti-card--documentazione): <code>&lt;it-card&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.it-carousel-wrapper</code></td>
+      <td>[Carousel](/docs/componenti-carousel--documentazione): <code>&lt;it-carousel&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.chip</code></td>
+      <td>[Chip](/docs/componenti-chip--documentazione): <code>&lt;it-chip&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.collapse</code></td>
+      <td>[Collapse](/docs/componenti-collapse--documentazione): <code>&lt;it-collapse&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.dimmer</code></td>
+      <td>[Dimmer](/docs/componenti-dimmer--documentazione): <code>&lt;it-dimmer&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.dropdown</code></td>
+      <td>[Dropdown](/docs/componenti-dropdown--documentazione): <code>&lt;it-dropdown&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.forward</code></td>
+      <td>[Forward](/docs/componenti-forward--documentazione): <code>&lt;it-forward&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.it-header-wrapper</code></td>
+      <td>[Header](/docs/componenti-header--documentazione): <code>&lt;it-header&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.it-hero-wrapper</code></td>
+      <td>[Hero](/docs/componenti-hero--documentazione): <code>&lt;it-hero&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.icon</code></td>
+      <td>[Icon](/docs/componenti-icon--documentazione): <code>&lt;it-icon&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.megamenu</code></td>
+      <td>[Megamenu](/docs/componenti-megamenu--documentazione): <code>&lt;it-megamenu&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.modal</code></td>
+      <td>[Modal](/docs/componenti-modal--documentazione): <code>&lt;it-modal&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.it-navscroll-wrapper</code></td>
+      <td>[Navscroll](/docs/componenti-navscroll--documentazione): <code>&lt;it-navscroll&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.notification</code></td>
+      <td>[Notification](/docs/componenti-notification--documentazione): <code>&lt;it-notification&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.pagination</code></td>
+      <td>[Pagination](/docs/componenti-pagination--documentazione): <code>&lt;it-pagination&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>data-bs-toggle="popover"</code></td>
+      <td>[Popover](/docs/componenti-popover--documentazione): <code>&lt;it-popover&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.progress</code>, <code>.progress-donut</code>, <code>.progress-spinner</code></td>
+      <td>[Progress](/docs/componenti-progress--documentazione): <code>&lt;it-progress&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.rating</code></td>
+      <td>[Rating](/docs/componenti-rating--documentazione): <code>&lt;it-rating&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.section</code></td>
+      <td>[Section](/docs/componenti-section--documentazione): <code>&lt;it-section&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.skiplinks</code></td>
+      <td>[Skiplinks](/docs/componenti-skiplinks--documentazione): <code>&lt;it-skiplinks&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.steppers</code></td>
+      <td>[Stepper](/docs/componenti-stepper--documentazione): <code>&lt;it-stepper&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>data-bs-toggle="sticky"</code></td>
+      <td>[Sticky](/docs/componenti-sticky--documentazione): <code>&lt;it-sticky&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.nav-tabs</code></td>
+      <td>[Tabs](/docs/componenti-tabs--documentazione): <code>&lt;it-tabs&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.thumb-nav</code></td>
+      <td>[Thumbnav](/docs/componenti-thumbnav--documentazione): <code>&lt;it-thumbnav&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.it-timeline-wrapper</code></td>
+      <td>[Timeline](/docs/componenti-timeline--documentazione): <code>&lt;it-timeline&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.toolbar</code></td>
+      <td>[Toolbar](/docs/componenti-toolbar--documentazione): <code>&lt;it-toolbar&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>data-bs-toggle="tooltip"</code></td>
+      <td>[Tooltip](/docs/componenti-tooltip--documentazione): <code>&lt;it-tooltip&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>data-bs-video</code></td>
+      <td>[Video player](/docs/componenti-video-player--documentazione): <code>&lt;it-video&gt;</code></td>
+    </tr>
+  </tbody>
+</table>
+
+I link con l'aspetto di un pulsante restano link: continua a usare `<a class="btn btn-primary">`.
+
+### Campi dei form con un Web Component
+
+<table>
+  <thead>
+    <tr>
+      <th>Bootstrap Italia</th>
+      <th>Dev Kit Italia</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>.form-control</code></td>
+      <td>[Input](/docs/componenti-form-input--documentazione): <code>&lt;it-input&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.form-control</code></td>
+      <td>[Datepicker](/docs/componenti-form-datepicker--documentazione): <code>&lt;it-input type="date"&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.form-control</code></td>
+      <td>[Timepicker](/docs/componenti-form-timepicker--documentazione): <code>&lt;it-input type="time"&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.input-number</code></td>
+      <td>[Number input](/docs/componenti-form-number-input--documentazione): <code>&lt;it-input type="number"&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.autocomplete-wrapper</code></td>
+      <td>[Autocomplete](/docs/componenti-form-autocomplete--documentazione): <code>&lt;it-autocomplete&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.form-check</code></td>
+      <td>[Checkbox](/docs/componenti-form-checkbox--documentazione): <code>&lt;it-checkbox&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.form-check</code></td>
+      <td>[Radio button](/docs/componenti-form-radio-button--documentazione): <code>&lt;it-radio-group&gt;</code>, <code>&lt;it-radio&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.select-wrapper</code></td>
+      <td>[Select](/docs/componenti-form-select--documentazione): <code>&lt;it-select&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.toggles</code></td>
+      <td>[Toggle](/docs/componenti-form-toggle--documentazione): <code>&lt;it-toggle&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.transfer</code></td>
+      <td>[Transfer](/docs/componenti-form-transfer--documentazione): <code>&lt;it-transfer&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>.upload</code>, <code>.upload-dragdrop</code>, <code>.upload-avatar</code></td>
+      <td>[Upload](/docs/componenti-form-upload--documentazione): <code>&lt;it-upload&gt;</code>, <code>&lt;it-upload-drag-drop&gt;</code>, <code>&lt;it-upload-avatar&gt;</code></td>
+    </tr>
+  </tbody>
+</table>
+
+### Componenti che restano a classi
+
+Questi componenti usano il markup e le classi di Bootstrap Italia anche in Dev Kit Italia, senza un Web Component:
+
+- [Affix](/docs/componenti-affix--documentazione)
+- [Badge](/docs/componenti-badge--documentazione)
+- [Footer](/docs/componenti-footer--documentazione)
+- [List](/docs/componenti-list--documentazione)
+- [Overlay](/docs/componenti-overlay--documentazione)
+- [Sidebar](/docs/componenti-sidebar--documentazione)
+- [Tables](/docs/componenti-tables--documentazione)
+
+Lo stesso vale per la griglia, la tipografia e le classi di utilità, descritte in [Organizzare gli spazi](/docs/organizzare-gli-spazi-introduzione--documentazione) e [Organizzare i contenuti](/docs/organizzare-i-contenuti-introduzione--documentazione).
 
 ## Procedere componente per componente
 
@@ -99,8 +359,8 @@ Bootstrap Italia.
 
 ## Completare la migrazione
 
-Quando tutto il markup è stato convertito ai Web Components e non dipendi più né dalle classi né dal JavaScript di
-Bootstrap Italia, puoi tornare a importare `styles.css` al posto di `styles-for-migration.css` e rimuovere l'import di
+Quando hai sostituito tutti i componenti che hanno un Web Component e non dipendi più dal JavaScript di
+Bootstrap Italia, puoi importare `styles.css` al posto di `styles-for-migration.css` e rimuovere l'import di
 `bootstrap-italia`, per alleggerire il bundle e ottimizzarlo per la produzione:
 
 ```javascript
@@ -108,3 +368,5 @@ import '@italia/dev-kit-italia/fonts.css';
 import '@italia/dev-kit-italia/styles.css';
 import '@italia/dev-kit-italia/elements.js';
 ```
+
+Il file `styles.css` contiene gli stili della griglia, delle utilità e dei [componenti che restano a classi](#componenti-che-restano-a-classi), ma non tutto Bootstrap Italia. Mancano, per esempio, quelli della cookiebar e delle liste di immagini, che non hanno un Web Component: se usi questi componenti, continua a caricare i loro stili da Bootstrap Italia.
