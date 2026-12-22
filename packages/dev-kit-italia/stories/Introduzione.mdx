@@ -18,7 +18,7 @@ import { Code } from 'storybook/internal/components';
 <it-callout variant="warning" heading-level="h2">
 <it-icon slot="icon" size="md" name="it-warning-circle"></it-icon>
 <span slot="title">In fase **beta**</span>
-<p>Questi componenti e i relativi pacchetti sono ancora in lavorazione. Ne sconsigliamo l'utilizzo in ambienti di produzione.</p>
+<p>Dev Kit Italia è ancora in lavorazione e alcuni componenti o API possono cambiare prima della versione stabile. Se il tuo progetto usa già Bootstrap Italia, consulta la guida [Migrare da Bootstrap Italia](/docs/migrare-da-bootstrap-italia--documentazione).</p>
 <p>[Partecipa allo sviluppo su GitHub](https://github.com/italia/dev-kit-italia)</p>
 </it-callout>
 
@@ -27,16 +27,38 @@ import { Code } from 'storybook/internal/components';
 
 Dev Kit Italia è una risorsa *open source* che offre **Web Components nativi HTML**, pronti all'uso, per sviluppare interfacce per i servizi digitali della Pubblica Amministrazione. 
 
-Questo kit si basa sul [Design system Italia](https://designers.italia.it/design-system/), [UI Kit Italia](https://github.com/italia/design-ui-kit) ed evolve le attuali librerie di sviluppo [Bootstrap Italia](https://italia.github.io/bootstrap-italia/), [Design React Kit](https://italia.github.io/design-react-kit/latest/?path=/docs/documentazione-welcome--documentazione) e [Design Angular Kit](https://italia.github.io/design-angular-kit) verso un sistema più flessibile, duraturo e indipendente.
-
-L'uso dei Web Components permette di:
-
-- usare gli stessi componenti in **qualsiasi ambiente** di sviluppo;
-- **ridurre** la manutenzione del codice e il **debito tecnico**;
-- garantire **accessibilità** (WCAG 2.2) e uniformità visiva;
-- facilitare la **personalizzazione** tramite design token integrati.
+Questo kit si basa sul [Design system .italia](https://designers.italia.it/design-system/), su [UI Kit Italia](https://github.com/italia/design-ui-kit) e su [Bootstrap Italia](https://italia.github.io/bootstrap-italia/) 3, che affianca. Raccoglie l'esperienza di [Design React Kit](https://italia.github.io/design-react-kit/latest/?path=/docs/documentazione-welcome--documentazione) e [Design Angular Kit](https://italia.github.io/design-angular-kit) in un sistema che non dipende da un framework.
 
 [Scopri di più sui Web Components (in inglese)](https://developer.mozilla.org/en-US/docs/Web/API/Web_components)
+
+## Dev Kit Italia e Bootstrap Italia
+
+Sono due risorse dello stesso design system, legate tra loro. **Bootstrap Italia 3** è la base: fornisce stili, variabili CSS, griglia e markup di riferimento dei componenti. **Dev Kit Italia** porta quella base dentro Web Components che gestiscono da soli struttura e comportamento.
+
+In pratica:
+
+- **Gli stili sono in larga parte gli stessi**: i componenti di Dev Kit Italia li prendono da Bootstrap Italia, insieme alle variabili CSS `--bsi-*`. Se cambi su `:root` una variabile globale, come `--bsi-color-background-primary`, cambia anche nei Web Components che la usano.
+- **Le parti comuni restano a classi**: griglia, tipografia, utilità e componenti come [Footer](/docs/componenti-footer--documentazione) e [Tables](/docs/componenti-tables--documentazione) sono quelli di Bootstrap Italia anche in un progetto Dev Kit Italia.
+
+### Cosa offre Dev Kit Italia
+
+- **Indipendente dal framework**: gli stessi componenti funzionano in HTML, React, Angular, Vue e Svelte, e usi i link e gli eventi del tuo framework.
+- **Meno markup da mantenere**: la struttura interna sta nel componente e si aggiorna insieme al pacchetto.
+- **Comportamento già incluso**: apertura e chiusura, tastiera e attributi ARIA sono gestiti dal componente, senza script da inizializzare.
+- **Una buona base per l'accessibilità**: i componenti sono sviluppati tenendo conto di WCAG 2.2 e WAI-ARIA. Contenuti, struttura della pagina e verifiche restano a te: leggi [Accessibilità](/docs/accessibilità--documentazione).
+- **Stili protetti**: il CSS della pagina non modifica per errore l'interno dei componenti. Per cambiarne l'aspetto leggi [Personalizzare i componenti](/docs/personalizzare-i-componenti--documentazione).
+
+### Cosa sapere prima di iniziare
+
+- **Serve JavaScript**: grazie all'[approccio HTML-first](/docs/specifiche-tecniche--documentazione#approccio-html-first) i contenuti che inserisci nei componenti, come testi e link, in genere si leggono anche senza. Pulsanti, campi dei form e altre parti interattive invece non funzionano.
+- **Ogni framework ha le sue condizioni**: per esempio, React va usato dalla versione 19 e Angular è provato dalla 20. Leggi la pagina del tuo: [React](/docs/framework-react--documentazione), [Angular](/docs/framework-angular--documentazione), [Vue](/docs/framework-vue--documentazione), [Svelte](/docs/framework-svelte--documentazione) o [Vanilla](/docs/framework-vanilla--documentazione).
+- **Il rendering lato server è parziale**: con un'importazione adatta il server invia i contenuti che inserisci nei componenti, il resto si completa nel browser. Leggi [SSR](/docs/framework-ssr--documentazione).
+- **Il pacchetto completo contiene tutti i componenti**: se ne usi pochi, puoi installare solo quelli che ti servono. Leggi [Come iniziare](#come-iniziare).
+
+### Quale scegliere
+
+- **Dev Kit Italia** se lavori con un framework JavaScript, se vuoi gli stessi componenti in progetti con tecnologie diverse o se preferisci non mantenere il markup.
+- **Bootstrap Italia** se vuoi il pieno controllo di HTML, CSS e Sass, se vuoi adattare a fondo i componenti o se pulsanti e form devono funzionare anche senza JavaScript.
 
 ## Come iniziare
 
