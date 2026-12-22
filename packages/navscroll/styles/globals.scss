@@ -47,7 +47,7 @@ it-navscroll {
 
   .theme-dark-mobile {
     it-button[slot='trigger']::part(button) {
-      color: var(--#{$prefix}navscroll-toggler-color); //$navscroll-dark-text-color;
+      color: var(--#{$prefix}navscroll-toggler-color);
     }
 
     it-modal,

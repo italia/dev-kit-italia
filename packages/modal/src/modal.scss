@@ -73,7 +73,7 @@ utilities.$utilities: (
 // Modal container
 .modal {
   position: fixed;
-  z-index: $zindex-modal;
+  z-index: var(--#{$prefix}modal-zindex);
   top: 0;
   left: 0;
   display: flex;
@@ -121,7 +121,7 @@ utilities.$utilities: (
 .modal.alert-modal .modal-dialog .modal-content .modal-header {
   align-items: center;
   justify-content: space-between;
-  gap: var(--it-spacing-2x);
+  gap: var(--#{$prefix}spacing-xxs);
 }
 
 .modal.it-dialog-scrollable .modal-dialog.modal-dialog-right {

@@ -110,12 +110,14 @@ it-card {
 
     &:first-child {
       border-top-width: 0;
-      @include border-top-radius(var(--#{$prefix}card-border-radius-inner));
+      border-top-left-radius: var(--#{$prefix}card-border-radius-inner);
+      border-top-right-radius: var(--#{$prefix}card-border-radius-inner);
     }
 
     &:last-child {
       border-bottom-width: 0;
-      @include border-bottom-radius(var(--#{$prefix}card-border-radius-inner));
+      border-bottom-left-radius: var(--#{$prefix}card-border-radius-inner);
+      border-bottom-right-radius: var(--#{$prefix}card-border-radius-inner);
     }
   }
 }

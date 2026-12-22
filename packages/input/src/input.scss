@@ -58,10 +58,10 @@ utilities.$utilities: (
       map.get(utilities.$utilities, 'background-color'),
       (
         'values': (
-          'muted': $color-background-muted,
-          'danger': $danger,
-          'warning': $warning,
-          'success': $success,
+          'muted': var(--#{$prefix}color-background-muted),
+          'danger': var(--#{$prefix}color-background-danger),
+          'warning': var(--#{$prefix}color-background-warning),
+          'success': var(--#{$prefix}color-background-success),
         ),
       )
     ),

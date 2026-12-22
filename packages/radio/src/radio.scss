@@ -55,16 +55,6 @@
   flex-direction: row-reverse;
 }
 
-:host([inline]) {
-  display: inline-block;
-  margin-right: 1rem;
-  margin-bottom: 0;
-}
-
-:host(:not([group])).form-check label {
-  margin-bottom: var(--#{$prefix}spacing-xxs);
-}
-
 // Visual radio button circle - using ::before and ::after like Bootstrap Italia
 #button {
   position: relative;
@@ -162,10 +152,6 @@
   &::before,
   &::after {
     border-color: var(--#{$prefix}color-feedback-error);
-  }
-
-  &[aria-checked='true']::after {
-    background-color: var(--#{$prefix}color-feedback-error);
   }
 }
 

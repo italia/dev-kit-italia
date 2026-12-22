@@ -1,10 +1,22 @@
 /// <reference types="mocha"/>
 
-import { fixture, html, expect, oneEvent } from '@open-wc/testing';
+import { fixture, html, expect, oneEvent, aTimeout } from '@open-wc/testing';
 import '@italia/button';
 import '@italia/dropdown';
 import '@italia/popover';
 import type { ItDropdown } from '@italia/dropdown';
+
+const getTrigger = (el: ItDropdown) => el.shadowRoot!.querySelector('it-button')!.shadowRoot!.querySelector('button')!;
+
+const getMenu = (el: ItDropdown) => el.shadowRoot!.querySelector('.dropdown-menu')!;
+
+// slotchange is async: wait for it, then for the dropdown and its trigger to render
+const settle = async (el: ItDropdown) => {
+  await aTimeout(0);
+  await el.updateComplete;
+  await (el.shadowRoot!.querySelector('it-button') as HTMLElement & { updateComplete: Promise<boolean> })
+    .updateComplete;
+};
 
 describe('<it-dropdown>', () => {
   describe('Accessibility', () => {
@@ -29,12 +41,104 @@ describe('<it-dropdown>', () => {
       await el.updateComplete;
 
       const button = el.shadowRoot!.querySelector('it-button')!.shadowRoot!.querySelector('button')!;
-      expect(button.getAttribute('aria-haspopup')).to.equal('true');
+      expect(button.getAttribute('aria-haspopup')).to.equal('false');
       expect(button.getAttribute('aria-expanded')).to.equal('false');
 
+      // a short list of links: no group, the list is enough
       const menu = el.shadowRoot!.querySelector('.dropdown-menu')!;
-      const buttonId = button.getAttribute('id')!;
-      expect(menu.getAttribute('aria-labelledby')).to.equal(buttonId);
+      expect(menu.hasAttribute('role')).to.be.false;
+      expect(menu.hasAttribute('aria-labelledby')).to.be.false;
+    });
+
+    it('keeps aria-haspopup false after being disabled and enabled again', async () => {
+      const el = await fixture<ItDropdown>(
+        html`<it-dropdown label="Test menu">
+          <it-dropdown-item href="#">Item 1</it-dropdown-item>
+        </it-dropdown>`,
+      );
+      await settle(el);
+      el.disabled = true;
+      await settle(el);
+      // it-popover drops aria-haspopup from a disabled trigger when it updates
+      el.alignment = 'top-start';
+      await settle(el);
+      el.disabled = false;
+      await settle(el);
+      el.alignment = 'bottom-start';
+      await settle(el);
+
+      expect(getTrigger(el).getAttribute('aria-haspopup')).to.equal('false');
+    });
+
+    it('makes the menu a group named by the trigger when the header slot is filled', async () => {
+      const el = await fixture<ItDropdown>(
+        html`<it-dropdown label="Test menu">
+          <h4 slot="header" class="link-list-heading dropdown-header">Intestazione</h4>
+          <it-dropdown-item href="#">Item 1</it-dropdown-item>
+        </it-dropdown>`,
+      );
+      await settle(el);
+
+      const menu = getMenu(el);
+      expect(menu.getAttribute('role')).to.equal('group');
+      expect(menu.getAttribute('aria-labelledby')).to.equal(getTrigger(el).getAttribute('id'));
+      expect(getTrigger(el).getAttribute('aria-haspopup')).to.equal('false');
+      await expect(el).to.be.accessible();
+    });
+
+    it('adds and removes the group when the header appears and disappears', async () => {
+      const el = await fixture<ItDropdown>(
+        html`<it-dropdown label="Test menu">
+          <it-dropdown-item href="#">Item 1</it-dropdown-item>
+        </it-dropdown>`,
+      );
+      await settle(el);
+      expect(getMenu(el).hasAttribute('role')).to.be.false;
+
+      const header = document.createElement('h4');
+      header.slot = 'header';
+      header.textContent = 'Intestazione';
+      el.prepend(header);
+      await settle(el);
+      expect(getMenu(el).getAttribute('role')).to.equal('group');
+      expect(getMenu(el).getAttribute('aria-labelledby')).to.equal(getTrigger(el).getAttribute('id'));
+
+      header.remove();
+      await settle(el);
+      expect(getMenu(el).hasAttribute('role')).to.be.false;
+      expect(getMenu(el).hasAttribute('aria-labelledby')).to.be.false;
+    });
+
+    it('makes the menu a group with it-menu-group and drops it without', async () => {
+      const el = await fixture<ItDropdown>(
+        html`<it-dropdown label="Test menu" it-menu-group>
+          <it-dropdown-item href="#">Item 1</it-dropdown-item>
+        </it-dropdown>`,
+      );
+      await settle(el);
+      expect(getMenu(el).getAttribute('role')).to.equal('group');
+      expect(getMenu(el).getAttribute('aria-labelledby')).to.equal(getTrigger(el).getAttribute('id'));
+
+      el.removeAttribute('it-menu-group');
+      await settle(el);
+      expect(getMenu(el).hasAttribute('role')).to.be.false;
+      expect(getMenu(el).hasAttribute('aria-labelledby')).to.be.false;
+    });
+
+    it('keeps the menu role, aria-haspopup and the name on the menu with it-role="menu"', async () => {
+      const el = await fixture<ItDropdown>(
+        html`<it-dropdown label="Modifica" it-role="menu">
+          <h4 slot="header" class="link-list-heading dropdown-header">Intestazione</h4>
+          <it-dropdown-item>Copia</it-dropdown-item>
+        </it-dropdown>`,
+      );
+      await settle(el);
+
+      expect(getTrigger(el).getAttribute('aria-haspopup')).to.equal('menu');
+      const menu = getMenu(el);
+      expect(menu.hasAttribute('role')).to.be.false;
+      expect(menu.getAttribute('aria-labelledby')).to.equal(getTrigger(el).getAttribute('id'));
+      expect(el.shadowRoot!.querySelector('ul.link-list')!.getAttribute('role')).to.equal('menu');
     });
 
     it('sets correct role attributes based on role property', async () => {
@@ -189,6 +293,37 @@ describe('<it-dropdown>', () => {
 
       const menu = el.shadowRoot!.querySelector('.dropdown-menu')!;
       expect(menu.classList.contains('full-width')).to.be.true;
+    });
+
+    it('does not set aria-orientation on the list role, also with full-width', async () => {
+      const el = await fixture<ItDropdown>(
+        html`<it-dropdown label="Apri menu" full-width>
+          <it-dropdown-item href="#">Azione 1</it-dropdown-item>
+          <it-dropdown-item href="#">Azione 2</it-dropdown-item>
+        </it-dropdown>`,
+      );
+      await settle(el);
+
+      const list = el.shadowRoot!.querySelector('ul')!;
+      expect(list.getAttribute('role')).to.equal('list');
+      expect(list.hasAttribute('aria-orientation')).to.be.false;
+      await expect(el).to.be.accessible();
+    });
+
+    it('sets aria-orientation horizontal on a menu only with full-width', async () => {
+      const el = await fixture<ItDropdown>(
+        html`<it-dropdown label="Modifica" it-role="menu">
+          <it-dropdown-item>Copia</it-dropdown-item>
+          <it-dropdown-item>Incolla</it-dropdown-item>
+        </it-dropdown>`,
+      );
+      await settle(el);
+      const list = el.shadowRoot!.querySelector('ul')!;
+      expect(list.hasAttribute('aria-orientation')).to.be.false;
+
+      el.fullWidth = true;
+      await settle(el);
+      expect(list.getAttribute('aria-orientation')).to.equal('horizontal');
     });
 
     it('applies show class when popover is open', async () => {

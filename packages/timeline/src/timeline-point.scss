@@ -24,8 +24,8 @@
   display: flex;
   flex-wrap: var(--it-timeline-point-content-flex-wrap, nowrap);
   align-items: center;
-  margin-bottom: var(--it-timeline-point-margin-bottom, $v-gap * 3);
-  font-family: $font-family-sans-serif;
+  margin-bottom: var(--it-timeline-point-margin-bottom, var(--#{$prefix}spacing-m));
+  font-family: var(--#{$prefix}font-sans);
   font-size: var(--#{$prefix}body-font-size);
   line-height: var(--#{$prefix}body-leading);
   list-style: none; // Safari strips list semantics on list-style:none; role="list" on the <ol>/<ul> restores them
@@ -37,7 +37,7 @@
     top: var(--it-timeline-point-stack-mobile-after-top, 0);
     left: $spacer * 2;
     width: 2px;
-    height: calc(100% + #{$v-gap * 3});
+    height: calc(100% + var(--#{$prefix}spacing-m));
     background-color: var(--point-color, var(--#{$prefix}color-text-primary));
     content: var(--it-timeline-point-stack-mobile-after-content, none);
   }
@@ -164,7 +164,7 @@
     top: 0;
     right: 0;
     width: 2px;
-    height: calc(100% + #{$v-gap * 3});
+    height: calc(100% + var(--#{$prefix}spacing-m));
     background-color: var(--point-color, var(--#{$prefix}color-text-primary));
     content: var(--it-timeline-point-after-content, '');
   }
@@ -216,7 +216,7 @@
 
     .point-content {
       flex: 1 1 100%;
-      margin-top: #{$v-gap * 2};
+      margin-top: var(--#{$prefix}spacing-s);
       margin-left: 0;
     }
   }

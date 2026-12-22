@@ -25,7 +25,7 @@ it-timeline-point {
     min-width: 53px;
     align-items: center;
     justify-content: center;
-    font-family: $font-family-sans-serif;
+    font-family: var(--#{$prefix}font-sans);
     font-size: 2.75rem;
     line-height: 1.1;
 
@@ -43,7 +43,7 @@ it-timeline-point {
 
   .point-top,
   .point-bottom {
-    font-family: $font-family-sans-serif;
+    font-family: var(--#{$prefix}font-sans);
     font-size: 1rem;
     text-transform: uppercase;
 
@@ -193,17 +193,18 @@ it-timeline[color='white']:not(:defined) {
   // Odd items (1st, 3rd… = left column: pin on the right side near center line
   it-timeline-element:nth-child(odd):not(:defined) {
     --it-timeline-now-label-base-displacement: 68px;
-    --it-timeline-now-label-left: calc(4px + #{$timeline-padding} / 2 + $timeline-pin-circle-size + $v-gap * 2);
+    --it-timeline-now-label-left: -26px;
     --it-timeline-now-label-right: calc(-1 * var(--it-timeline-now-label-base-displacement));
 
     --it-timeline-pin-left: auto;
     --it-timeline-pin-right: -22px;
     --it-timeline-pin-direction: row-reverse;
     --it-timeline-pin-icon-mr: 0;
-    --it-timeline-pin-icon-ml: #{$v-gap * 2};
+    --it-timeline-pin-icon-ml: var(--#{$prefix}spacing-s);
     --it-timeline-pin-arrow-left: auto;
     --it-timeline-pin-arrow-right: -4px;
-    --it-timeline-content-padding: #{$timeline-content-padding-reverse};
+    --it-timeline-content-padding: var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-xl) var(--#{$prefix}spacing-s)
+      var(--#{$prefix}spacing-s);
   }
 
   // Even items (2nd, 4th…) = right column: offset 50%, pin on the left near center line
@@ -216,11 +217,12 @@ it-timeline[color='white']:not(:defined) {
     --it-timeline-pin-left: -34px;
     --it-timeline-pin-right: auto;
     --it-timeline-pin-direction: row;
-    --it-timeline-pin-icon-mr: #{$v-gap * 2};
+    --it-timeline-pin-icon-mr: var(--#{$prefix}spacing-s);
     --it-timeline-pin-icon-ml: 0;
     --it-timeline-pin-arrow-left: -4px;
     --it-timeline-pin-arrow-right: auto;
-    --it-timeline-content-padding: #{$timeline-content-padding};
+    --it-timeline-content-padding: var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-s) var(--#{$prefix}spacing-s)
+      var(--#{$prefix}spacing-xl);
   }
 
   it-timeline-point:not(:defined) {

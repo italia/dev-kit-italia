@@ -119,7 +119,9 @@ export class ItProgress extends BaseComponent {
 
   private get _barColorClass() {
     if (!ItProgress._isBarColorVariant(this.color)) return '';
-    return this.color === 'default' ? '' : `bg-${this.color}`;
+    if (this.color === 'default') return '';
+    // In Bootstrap Italia `info` is an alias of secondary: use the main name.
+    return this.color === 'info' ? 'bg-secondary' : `bg-${this.color}`;
   }
 
   private get _displayLabel() {

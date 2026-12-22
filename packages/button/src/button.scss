@@ -42,5 +42,5 @@ button,
 
 //se viene rimossa la definizione rounded-icon-size in bs-italia per btn-xs, allora serve questa regola:
 // .btn-xs {
-//   --#{$prefix}rounded-icon-size: var(--it-icon-size-xs);
+//   --#{$prefix}rounded-icon-size: var(--#{$prefix}icon-size-xs);
 // }

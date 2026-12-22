@@ -1,6 +1,7 @@
 /// <reference types="mocha"/>
 
-import { fixture, expect, html } from '@open-wc/testing';
+import { fixture, expect, html, aTimeout } from '@open-wc/testing';
+import '@italia/button';
 import '@italia/dropdown';
 import '@italia/megamenu';
 import { ItMegamenu } from '../src/index.js';
@@ -58,6 +59,43 @@ describe('ItMegamenu', () => {
       );
       expect(el).to.exist;
     });
+  });
+
+  describe('aria-haspopup', () => {
+    const getTrigger = (el: ItMegamenu) =>
+      el.shadowRoot!.querySelector('it-button')!.shadowRoot!.querySelector('button')!;
+
+    // it-button renders after the megamenu: wait for both
+    const settle = async (el: ItMegamenu) => {
+      await aTimeout(0);
+      await el.updateComplete;
+      await (el.shadowRoot!.querySelector('it-button') as HTMLElement & { updateComplete: Promise<boolean> })
+        .updateComplete;
+    };
+
+    it('is false with the default list role, and the megamenu is accessible', async () => {
+      const el = await fixture<ItMegamenu>(
+        html`<it-megamenu label="Menu">
+          <it-dropdown-item href="#">Item 1</it-dropdown-item>
+          <it-dropdown-item href="#">Item 2</it-dropdown-item>
+        </it-megamenu>`,
+      );
+      await settle(el);
+      expect(getTrigger(el).getAttribute('aria-haspopup')).to.equal('false');
+      await expect(el).to.be.accessible();
+    });
+
+    for (const role of ['menu', 'listbox', 'tree'] as const) {
+      it(`follows the role with it-role="${role}"`, async () => {
+        const el = await fixture<ItMegamenu>(
+          html`<it-megamenu label="Menu" it-role=${role}>
+            <it-dropdown-item>Item 1</it-dropdown-item>
+          </it-megamenu>`,
+        );
+        await settle(el);
+        expect(getTrigger(el).getAttribute('aria-haspopup')).to.equal(role);
+      });
+    }
   });
 
   describe('Basic functionality', () => {
