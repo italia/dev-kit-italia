@@ -2,6 +2,567 @@
 
 This changelog contains all changes from all packages in the monorepo.
 
+## 1.0.0-beta.9
+
+### `accordion`
+
+### Patch Changes
+
+- [#635](https://github.com/italia/dev-kit-italia/pull/635) [`f9e28a4`](https://github.com/italia/dev-kit-italia/commit/f9e28a473e0708877c307cce3791207e81a93753) Thanks [@Fupete](https://github.com/Fupete)! - Carousel, timeline and transfer no longer read the Bootstrap Italia Sass variable `$v-gap`, which is removed there: margins, paddings and gaps read the `--bsi-spacing-*` token with the same value, sizes and positions carry their value. The accordion focus rule no longer reads `--bsi-accordion-btn-focus-box-shadow`, a property with no effect that Bootstrap Italia removes. No visual change.
+
+- Updated dependencies []:
+  - @italia/button@1.0.0-beta.9
+  - @italia/collapse@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
+### `alert`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `autocomplete`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
+### `avatar`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
+### `back`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `back-to-top`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `bottom-nav`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+  - @italia/sticky@1.0.0-beta.9
+
+### `breadcrumbs`
+
+### Patch Changes
+
+- [#625](https://github.com/italia/dev-kit-italia/pull/625) [`2c1e184`](https://github.com/italia/dev-kit-italia/commit/2c1e184974bb2dd731b9a1599ca983a3f9125612) Thanks [@Fupete](https://github.com/Fupete)! - Use `--bsi-breadcrumb-separator-spacing` for the separator spacing in the styles applied before the component is defined.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `button`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `callout`
+
+### Patch Changes
+
+- [`30c7777`](https://github.com/italia/dev-kit-italia/commit/30c77770df2ca26e7a8b042ba7748d2e09ee9d1b) Thanks [@Fupete](https://github.com/Fupete)! - The callout reads its default font family from `--bsi-font-serif` instead of the Bootstrap Italia `$font-family-serif` Sass variable, so it follows the font token when it is customised. The token has no Georgia, serif fallback: they are used only if Lora is not loaded.
+
+- [#637](https://github.com/italia/dev-kit-italia/pull/637) [`9f833ac`](https://github.com/italia/dev-kit-italia/commit/9f833ac5bf4272bf931c67c8c6605974617e1698) Thanks [@Fupete](https://github.com/Fupete)! - **Breaking:** renamed the custom property `--bsi-callout-text-size` to `--bsi-callout-text-font-size`, the name Bootstrap Italia uses. Defaults unchanged (`16px`, `18px` with `big-text`). Set it on `it-callout::part(callout)`: the paragraphs inherit it from there, where Bootstrap Italia declares its own default, so a value on the `it-callout` element alone no longer reaches them.
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`3f1f104`](https://github.com/italia/dev-kit-italia/commit/3f1f104d988b909bbb4990a6b999ffbf0455b4c8) Thanks [@Fupete](https://github.com/Fupete)! - The callout and its "approfondimento" block read the Bootstrap Italia tokens (`--bsi-spacing-*`, `--bsi-color-border-secondary`) instead of Design Tokens Italia variables read directly or names that do not exist (`--it-spacing-sm`). No visual change.
+
+- Updated dependencies []:
+  - @italia/collapse@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+
+### `card`
+
+### Patch Changes
+
+- [#624](https://github.com/italia/dev-kit-italia/pull/624) [`504e042`](https://github.com/italia/dev-kit-italia/commit/504e042a1c1ba57246dfbfeb79a2596c07f8e759) Thanks [@Fupete](https://github.com/Fupete)! - The rounded corners of the list group inside the card are written as plain properties, without the Bootstrap Italia border-radius mixins that are about to be removed. No visual change.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `carousel`
+
+### Patch Changes
+
+- [#635](https://github.com/italia/dev-kit-italia/pull/635) [`f9e28a4`](https://github.com/italia/dev-kit-italia/commit/f9e28a473e0708877c307cce3791207e81a93753) Thanks [@Fupete](https://github.com/Fupete)! - Carousel, timeline and transfer no longer read the Bootstrap Italia Sass variable `$v-gap`, which is removed there: margins, paddings and gaps read the `--bsi-spacing-*` token with the same value, sizes and positions carry their value. The accordion focus rule no longer reads `--bsi-accordion-btn-focus-box-shadow`, a property with no effect that Bootstrap Italia removes. No visual change.
+
+- [`39c913a`](https://github.com/italia/dev-kit-italia/commit/39c913ae6c8aee7d991989858ef8079af3922d5e) Thanks [@Fupete](https://github.com/Fupete)! - The carousel pagination dots read their size from `--bsi-carousel-pagination-dot-size` instead of the Bootstrap Italia `$crs-dots-dimension` Sass variable, so the size can be customised like in Bootstrap Italia. The default is `1rem` instead of `16px`: the same size unless the browser font size is changed.
+
+- [#617](https://github.com/italia/dev-kit-italia/pull/617) [`2665a37`](https://github.com/italia/dev-kit-italia/commit/2665a3762434b116d1beeb34fd4d0c3e9848f24f) Thanks [@Fupete](https://github.com/Fupete)! - Eight styles no longer read Bootstrap Italia Sass variables due to be removed or made private there (`$transfer-*`, `$card-shadow`, `$dropdown-menu-animation-speed`, `$gray-disabled`, `$neutral-2`): the transfer border and header icon now read `--bsi-color-border-subtle`, the others carry the value. No visual change.
+
+- Updated dependencies [[`504e042`](https://github.com/italia/dev-kit-italia/commit/504e042a1c1ba57246dfbfeb79a2596c07f8e759)]:
+  - @italia/card@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+
+### `checkbox`
+
+### Patch Changes
+
+- [#630](https://github.com/italia/dev-kit-italia/pull/630) [`fcdafb4`](https://github.com/italia/dev-kit-italia/commit/fcdafb459551006ccb17f7d7c72f00a90d93959a) Thanks [@Fupete](https://github.com/Fupete)! - Checkbox in a group: the invisible input no longer grows to the full width on focus, so it keeps the box of the control drawn on the right, where screen readers draw their focus outline (italia/bootstrap-italia#1723). The label still grows, so the visible focus ring is unchanged. `it-toggle` inherits the checkbox styles and gets the same fix.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+
+### `chip`
+
+### Patch Changes
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`fd4bae7`](https://github.com/italia/dev-kit-italia/commit/fd4bae71ad387a33b19c7a502153d9b29e1002d1) Thanks [@Fupete](https://github.com/Fupete)! - The placeholder shown before `it-chip` is defined reads the Bootstrap Italia tokens (`--bsi-spacing-*`, `--bsi-font-weight-solid`) instead of Design Tokens Italia variables directly. Same values.
+
+- Updated dependencies []:
+  - @italia/avatar@1.0.0-beta.9
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
+### `collapse`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `dev-kit-italia`
+
+### Patch Changes
+
+- [#635](https://github.com/italia/dev-kit-italia/pull/635) [`f9e28a4`](https://github.com/italia/dev-kit-italia/commit/f9e28a473e0708877c307cce3791207e81a93753) Thanks [@Fupete](https://github.com/Fupete)! - Carousel, timeline and transfer no longer read the Bootstrap Italia Sass variable `$v-gap`, which is removed there: margins, paddings and gaps read the `--bsi-spacing-*` token with the same value, sizes and positions carry their value. The accordion focus rule no longer reads `--bsi-accordion-btn-focus-box-shadow`, a property with no effect that Bootstrap Italia removes. No visual change.
+
+- [#612](https://github.com/italia/dev-kit-italia/pull/612) [`8082240`](https://github.com/italia/dev-kit-italia/commit/80822408ef3831ee2f3e487e4e35f3440fa40d27) Thanks [@Fupete](https://github.com/Fupete)! - Restore `styles-for-migration.css`, missing from the package since 1.0.0-beta.5: the full Bootstrap Italia stylesheet forwarded `components/card-old`, removed from Bootstrap Italia, and the Sass error did not stop the build. The build now fails on Sass errors.
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`9f67f25`](https://github.com/italia/dev-kit-italia/commit/9f67f25b59288ceecc51b56ecdb6185a4abe85f5) Thanks [@Fupete](https://github.com/Fupete)! - The `.go-back` link reads `--bsi-font-size-3` and `--bsi-spacing-xxs` instead of Design Tokens Italia variables directly. Same values.
+
+- [#636](https://github.com/italia/dev-kit-italia/pull/636) [`f14cb4b`](https://github.com/italia/dev-kit-italia/commit/f14cb4b6824e1b770123cfa8971ded1aa31d8c89) Thanks [@Fupete](https://github.com/Fupete)! - **Breaking:** the `modal-header-theme` attribute of `it-header` takes `primary` instead of `dark` for the mobile modal header on the primary color background (class `modal-header-theme-primary` instead of `modal-header-theme-dark`). `dark` is no longer accepted: replace `modal-header-theme="dark"` with `modal-header-theme="primary"`. `light` is unchanged.
+
+- [#617](https://github.com/italia/dev-kit-italia/pull/617) [`2665a37`](https://github.com/italia/dev-kit-italia/commit/2665a3762434b116d1beeb34fd4d0c3e9848f24f) Thanks [@Fupete](https://github.com/Fupete)! - Eight styles no longer read Bootstrap Italia Sass variables due to be removed or made private there (`$transfer-*`, `$card-shadow`, `$dropdown-menu-animation-speed`, `$gray-disabled`, `$neutral-2`): the transfer border and header icon now read `--bsi-color-border-subtle`, the others carry the value. No visual change.
+
+- Updated dependencies [[`2c1e184`](https://github.com/italia/dev-kit-italia/commit/2c1e184974bb2dd731b9a1599ca983a3f9125612), [`0e4e10b`](https://github.com/italia/dev-kit-italia/commit/0e4e10b6c01b3094aa209b199785ba75782473e6), [`f9e28a4`](https://github.com/italia/dev-kit-italia/commit/f9e28a473e0708877c307cce3791207e81a93753), [`30c7777`](https://github.com/italia/dev-kit-italia/commit/30c77770df2ca26e7a8b042ba7748d2e09ee9d1b), [`9f833ac`](https://github.com/italia/dev-kit-italia/commit/9f833ac5bf4272bf931c67c8c6605974617e1698), [`3f1f104`](https://github.com/italia/dev-kit-italia/commit/3f1f104d988b909bbb4990a6b999ffbf0455b4c8), [`504e042`](https://github.com/italia/dev-kit-italia/commit/504e042a1c1ba57246dfbfeb79a2596c07f8e759), [`39c913a`](https://github.com/italia/dev-kit-italia/commit/39c913ae6c8aee7d991989858ef8079af3922d5e), [`fcdafb4`](https://github.com/italia/dev-kit-italia/commit/fcdafb459551006ccb17f7d7c72f00a90d93959a), [`fd4bae7`](https://github.com/italia/dev-kit-italia/commit/fd4bae71ad387a33b19c7a502153d9b29e1002d1), [`83901f1`](https://github.com/italia/dev-kit-italia/commit/83901f1e7f35f2963e2a4927f1daf3fc9ffee0fe), [`f3bcd8c`](https://github.com/italia/dev-kit-italia/commit/f3bcd8c2a06bba4cd11d39fa619a6cda53286b36), [`7dd414c`](https://github.com/italia/dev-kit-italia/commit/7dd414c01d1135f4104305580edc65830c5e5c55), [`45ccbaa`](https://github.com/italia/dev-kit-italia/commit/45ccbaad7357b7dcc4ac9d6f2ea8a4d0233c7bad), [`471681f`](https://github.com/italia/dev-kit-italia/commit/471681f48bb3d68fd881235b8cdbaf6623e820c5), [`2a9a210`](https://github.com/italia/dev-kit-italia/commit/2a9a210a8606bfc284b38d011584f4f4d2aceeba), [`9b24e5d`](https://github.com/italia/dev-kit-italia/commit/9b24e5dbedfbef6c7836e89a2cf6b45553eec4ee), [`82e7eb2`](https://github.com/italia/dev-kit-italia/commit/82e7eb28ad5995e490fcf01898fabc833e3ef853), [`40b1aa2`](https://github.com/italia/dev-kit-italia/commit/40b1aa290488e0d593254dbd2b533d536646af81), [`f14cb4b`](https://github.com/italia/dev-kit-italia/commit/f14cb4b6824e1b770123cfa8971ded1aa31d8c89), [`30f5a40`](https://github.com/italia/dev-kit-italia/commit/30f5a40a36ec70495449f743f1e6b912a9ed2f12), [`db7800f`](https://github.com/italia/dev-kit-italia/commit/db7800f8d28ec57459619eaddf87bb95fe355ce9), [`8ee54ae`](https://github.com/italia/dev-kit-italia/commit/8ee54ae37245875e6b5c8e662840f3a7434546da), [`ded268f`](https://github.com/italia/dev-kit-italia/commit/ded268fb30bc3b20fab865f35899e1ca7c03f6d4), [`d59645a`](https://github.com/italia/dev-kit-italia/commit/d59645a5f6530cad72ae9034d323a14dafa52328), [`7ded731`](https://github.com/italia/dev-kit-italia/commit/7ded731684078b184dcab36365d381c504b16ac2), [`2665a37`](https://github.com/italia/dev-kit-italia/commit/2665a3762434b116d1beeb34fd4d0c3e9848f24f), [`c1ca5b4`](https://github.com/italia/dev-kit-italia/commit/c1ca5b4e3cb4f079db43916b52546072b0bd6e03), [`4c0da40`](https://github.com/italia/dev-kit-italia/commit/4c0da40c82263b23946a4687ea85334587682ea8), [`2f3df5d`](https://github.com/italia/dev-kit-italia/commit/2f3df5d0269fb73eae53a815ac481df7ec07d296), [`4b409f9`](https://github.com/italia/dev-kit-italia/commit/4b409f9e3746ce62f657453085dcbfb6dc84d928), [`e787ef1`](https://github.com/italia/dev-kit-italia/commit/e787ef17aa3d8dfcf75714b79f791f0b3e189729), [`284327f`](https://github.com/italia/dev-kit-italia/commit/284327fb15f368fadd5f88909885d4ad6cb378c5), [`721b6a5`](https://github.com/italia/dev-kit-italia/commit/721b6a5ec74ec2c4e8d1fe9125bd731d93bc716e), [`98ea1e7`](https://github.com/italia/dev-kit-italia/commit/98ea1e70a483ef47da09e6ac2db4089dc6aa8202), [`dcf42d4`](https://github.com/italia/dev-kit-italia/commit/dcf42d4bf78c773784ed53295aaf5ca5e1e682e5)]:
+  - @italia/breadcrumbs@1.0.0-beta.9
+  - @italia/dimmer@1.0.0-beta.9
+  - @italia/header@1.0.0-beta.9
+  - @italia/progress@1.0.0-beta.9
+  - @italia/accordion@1.0.0-beta.9
+  - @italia/carousel@1.0.0-beta.9
+  - @italia/timeline@1.0.0-beta.9
+  - @italia/transfer@1.0.0-beta.9
+  - @italia/callout@1.0.0-beta.9
+  - @italia/card@1.0.0-beta.9
+  - @italia/checkbox@1.0.0-beta.9
+  - @italia/chip@1.0.0-beta.9
+  - @italia/dropdown@1.0.0-beta.9
+  - @italia/popover@1.0.0-beta.9
+  - @italia/input@1.0.0-beta.9
+  - @italia/megamenu@1.0.0-beta.9
+  - @italia/modal@1.0.0-beta.9
+  - @italia/notification@1.0.0-beta.9
+  - @italia/pagination@1.0.0-beta.9
+  - @italia/radio@1.0.0-beta.9
+  - @italia/rating@1.0.0-beta.9
+  - @italia/tabs@1.0.0-beta.9
+  - @italia/toolbar@1.0.0-beta.9
+  - @italia/alert@1.0.0-beta.9
+  - @italia/autocomplete@1.0.0-beta.9
+  - @italia/avatar@1.0.0-beta.9
+  - @italia/back@1.0.0-beta.9
+  - @italia/back-to-top@1.0.0-beta.9
+  - @italia/bottom-nav@1.0.0-beta.9
+  - @italia/button@1.0.0-beta.9
+  - @italia/collapse@1.0.0-beta.9
+  - @italia/forward@1.0.0-beta.9
+  - @italia/hero@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+  - @italia/navscroll@1.0.0-beta.9
+  - @italia/section@1.0.0-beta.9
+  - @italia/select@1.0.0-beta.9
+  - @italia/skiplinks@1.0.0-beta.9
+  - @italia/stepper@1.0.0-beta.9
+  - @italia/sticky@1.0.0-beta.9
+  - @italia/toggle@1.0.0-beta.9
+  - @italia/thumbnav@1.0.0-beta.9
+  - @italia/tooltip@1.0.0-beta.9
+  - @italia/upload@1.0.0-beta.9
+  - @italia/video@1.0.0-beta.9
+
+### `dimmer`
+
+### Patch Changes
+
+- [#631](https://github.com/italia/dev-kit-italia/pull/631) [`0e4e10b`](https://github.com/italia/dev-kit-italia/commit/0e4e10b6c01b3094aa209b199785ba75782473e6) Thanks [@Fupete](https://github.com/Fupete)! - Ready for the Bootstrap Italia color utilities on the tokens (italia/bootstrap-italia#1651): the dimmer variants and the separator of the header modal navigation read the semantic tokens instead of the `--bsi-primary-rgb`, `--bsi-dark-rgb` and `--bsi-300` properties, which Bootstrap Italia removes; `it-progress` with `color="info"` renders the bar with `bg-secondary`, the main name of the `info` alias. No visual change.
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`83901f1`](https://github.com/italia/dev-kit-italia/commit/83901f1e7f35f2963e2a4927f1daf3fc9ffee0fe) Thanks [@Fupete](https://github.com/Fupete)! - The gap between the dimmer buttons reads `--bsi-spacing-xxs` instead of the Design Tokens Italia `--it-spacing-2x`. Same value (8px).
+
+- Updated dependencies []:
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
+### `dropdown`
+
+### Minor Changes
+
+- [#627](https://github.com/italia/dev-kit-italia/pull/627) [`7dd414c`](https://github.com/italia/dev-kit-italia/commit/7dd414c01d1135f4104305580edc65830c5e5c55) Thanks [@Fupete](https://github.com/Fupete)! - it-dropdown: with the default `it-role="list"` the trigger no longer announces a menu (`aria-haspopup` is `false` instead of `true`), as in Bootstrap Italia (italia/bootstrap-italia#2001): the attribute is kept for `it-role="menu"`, `listbox` and `tree`. The menu container is a `role="group"` named by the trigger only when the `header` slot has content, or when the new boolean attribute `it-menu-group` is set; a plain list of links has neither the role nor `aria-labelledby`, which ARIA does not allow on an element without a role. With the other roles the menu keeps `aria-labelledby` as before.
+
+### Patch Changes
+
+- [`f3bcd8c`](https://github.com/italia/dev-kit-italia/commit/f3bcd8c2a06bba4cd11d39fa619a6cda53286b36) Thanks [@Fupete](https://github.com/Fupete)! - Removed a Sass condition on the Bootstrap Italia `$dropdown-padding-y` variable that never produced CSS. No visual change.
+
+- [#629](https://github.com/italia/dev-kit-italia/pull/629) [`45ccbaa`](https://github.com/italia/dev-kit-italia/commit/45ccbaad7357b7dcc4ac9d6f2ea8a4d0233c7bad) Thanks [@Fupete](https://github.com/Fupete)! - Dropdown, `link` variant of the trigger: no padding, so its height is the text line, and the larger label size from `lg`, like `.btn-dropdown` in Bootstrap Italia and the link variant in UI Kit Italia (italia/bootstrap-italia#2026). The underline was already there.
+
+- [#629](https://github.com/italia/dev-kit-italia/pull/629) [`471681f`](https://github.com/italia/dev-kit-italia/commit/471681f48bb3d68fd881235b8cdbaf6623e820c5) Thanks [@Fupete](https://github.com/Fupete)! - Dropdown, side placements: the arrow points at the middle of the trigger again. With `right-start` and `left-start` the panel rises until the arrow sits 30px from its top edge, where Bootstrap Italia draws the notch of `.dropend` and `.dropstart`: 6px next to a button, 18px next to the one-line `link` trigger. Before, the arrow sat 10px below the middle of a button and further down next to the `link` trigger, because the popover still added a 10px shift that compensated an open animation no longer applied. The other placements keep the panel on the trigger's axis.
+
+- [#627](https://github.com/italia/dev-kit-italia/pull/627) [`82e7eb2`](https://github.com/italia/dev-kit-italia/commit/82e7eb28ad5995e490fcf01898fabc833e3ef853) Thanks [@Fupete](https://github.com/Fupete)! - With the default list role the megamenu trigger has `aria-haspopup="false"`, as in the dropdown, instead of announcing an application menu. The dropdown no longer sets `aria-orientation` on the `list` role with `full-width`, where it is not allowed; menu, listbox and tree keep `horizontal` with `full-width`.
+
+- [#617](https://github.com/italia/dev-kit-italia/pull/617) [`2665a37`](https://github.com/italia/dev-kit-italia/commit/2665a3762434b116d1beeb34fd4d0c3e9848f24f) Thanks [@Fupete](https://github.com/Fupete)! - Eight styles no longer read Bootstrap Italia Sass variables due to be removed or made private there (`$transfer-*`, `$card-shadow`, `$dropdown-menu-animation-speed`, `$gray-disabled`, `$neutral-2`): the transfer border and header icon now read `--bsi-color-border-subtle`, the others carry the value. No visual change.
+
+- Updated dependencies [[`471681f`](https://github.com/italia/dev-kit-italia/commit/471681f48bb3d68fd881235b8cdbaf6623e820c5)]:
+  - @italia/popover@1.0.0-beta.9
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
+### `forward`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `globals`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/i18n@1.0.0-beta.9
+
+### `header`
+
+### Patch Changes
+
+- [#631](https://github.com/italia/dev-kit-italia/pull/631) [`0e4e10b`](https://github.com/italia/dev-kit-italia/commit/0e4e10b6c01b3094aa209b199785ba75782473e6) Thanks [@Fupete](https://github.com/Fupete)! - Ready for the Bootstrap Italia color utilities on the tokens (italia/bootstrap-italia#1651): the dimmer variants and the separator of the header modal navigation read the semantic tokens instead of the `--bsi-primary-rgb`, `--bsi-dark-rgb` and `--bsi-300` properties, which Bootstrap Italia removes; `it-progress` with `color="info"` renders the bar with `bg-secondary`, the main name of the `info` alias. No visual change.
+
+- [#636](https://github.com/italia/dev-kit-italia/pull/636) [`f14cb4b`](https://github.com/italia/dev-kit-italia/commit/f14cb4b6824e1b770123cfa8971ded1aa31d8c89) Thanks [@Fupete](https://github.com/Fupete)! - **Breaking:** the `modal-header-theme` attribute of `it-header` takes `primary` instead of `dark` for the mobile modal header on the primary color background (class `modal-header-theme-primary` instead of `modal-header-theme-dark`). `dark` is no longer accepted: replace `modal-header-theme="dark"` with `modal-header-theme="primary"`. `light` is unchanged.
+
+- Updated dependencies [[`f3bcd8c`](https://github.com/italia/dev-kit-italia/commit/f3bcd8c2a06bba4cd11d39fa619a6cda53286b36), [`7dd414c`](https://github.com/italia/dev-kit-italia/commit/7dd414c01d1135f4104305580edc65830c5e5c55), [`45ccbaa`](https://github.com/italia/dev-kit-italia/commit/45ccbaad7357b7dcc4ac9d6f2ea8a4d0233c7bad), [`471681f`](https://github.com/italia/dev-kit-italia/commit/471681f48bb3d68fd881235b8cdbaf6623e820c5), [`82e7eb2`](https://github.com/italia/dev-kit-italia/commit/82e7eb28ad5995e490fcf01898fabc833e3ef853), [`40b1aa2`](https://github.com/italia/dev-kit-italia/commit/40b1aa290488e0d593254dbd2b533d536646af81), [`30f5a40`](https://github.com/italia/dev-kit-italia/commit/30f5a40a36ec70495449f743f1e6b912a9ed2f12), [`2665a37`](https://github.com/italia/dev-kit-italia/commit/2665a3762434b116d1beeb34fd4d0c3e9848f24f)]:
+  - @italia/dropdown@1.0.0-beta.9
+  - @italia/modal@1.0.0-beta.9
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
+### `hero`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `icon`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `input`
+
+### Patch Changes
+
+- [`2a9a210`](https://github.com/italia/dev-kit-italia/commit/2a9a210a8606bfc284b38d011584f4f4d2aceeba) Thanks [@Fupete](https://github.com/Fupete)! - The `bg-danger`, `bg-warning` and `bg-success` utilities of the password strength meter read `--bsi-color-background-danger`, `-warning` and `-success` instead of the Bootstrap Italia `$danger`, `$warning` and `$success` Sass variables. Same colors; Bootstrap Italia 3 removes `$warning`.
+
+- [`9b24e5d`](https://github.com/italia/dev-kit-italia/commit/9b24e5dbedfbef6c7836e89a2cf6b45553eec4ee) Thanks [@Fupete](https://github.com/Fupete)! - The `bg-muted` utility of the password strength meter reads `--bsi-color-background-muted` instead of the Bootstrap Italia `$color-background-muted` Sass variable. Same color.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
+### `megamenu`
+
+### Patch Changes
+
+- [#627](https://github.com/italia/dev-kit-italia/pull/627) [`82e7eb2`](https://github.com/italia/dev-kit-italia/commit/82e7eb28ad5995e490fcf01898fabc833e3ef853) Thanks [@Fupete](https://github.com/Fupete)! - With the default list role the megamenu trigger has `aria-haspopup="false"`, as in the dropdown, instead of announcing an application menu. The dropdown no longer sets `aria-orientation` on the `list` role with `full-width`, where it is not allowed; menu, listbox and tree keep `horizontal` with `full-width`.
+
+- Updated dependencies [[`f3bcd8c`](https://github.com/italia/dev-kit-italia/commit/f3bcd8c2a06bba4cd11d39fa619a6cda53286b36), [`7dd414c`](https://github.com/italia/dev-kit-italia/commit/7dd414c01d1135f4104305580edc65830c5e5c55), [`45ccbaa`](https://github.com/italia/dev-kit-italia/commit/45ccbaad7357b7dcc4ac9d6f2ea8a4d0233c7bad), [`471681f`](https://github.com/italia/dev-kit-italia/commit/471681f48bb3d68fd881235b8cdbaf6623e820c5), [`82e7eb2`](https://github.com/italia/dev-kit-italia/commit/82e7eb28ad5995e490fcf01898fabc833e3ef853), [`2665a37`](https://github.com/italia/dev-kit-italia/commit/2665a3762434b116d1beeb34fd4d0c3e9848f24f)]:
+  - @italia/dropdown@1.0.0-beta.9
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
+### `modal`
+
+### Patch Changes
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`40b1aa2`](https://github.com/italia/dev-kit-italia/commit/40b1aa290488e0d593254dbd2b533d536646af81) Thanks [@Fupete](https://github.com/Fupete)! - The header gap of the alert modal reads `--bsi-spacing-xxs` instead of the Design Tokens Italia `--it-spacing-2x`. Same value (8px).
+
+- [`30f5a40`](https://github.com/italia/dev-kit-italia/commit/30f5a40a36ec70495449f743f1e6b912a9ed2f12) Thanks [@Fupete](https://github.com/Fupete)! - The modal reads its z-index from `--bsi-modal-zindex` instead of the Bootstrap Italia `$zindex-modal` Sass variable, so it can be customised like in Bootstrap Italia. Same value (1055).
+
+- Updated dependencies []:
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
+### `navscroll`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies [[`40b1aa2`](https://github.com/italia/dev-kit-italia/commit/40b1aa290488e0d593254dbd2b533d536646af81), [`30f5a40`](https://github.com/italia/dev-kit-italia/commit/30f5a40a36ec70495449f743f1e6b912a9ed2f12)]:
+  - @italia/modal@1.0.0-beta.9
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
+### `notification`
+
+### Patch Changes
+
+- [`db7800f`](https://github.com/italia/dev-kit-italia/commit/db7800f8d28ec57459619eaddf87bb95fe355ce9) Thanks [@Fupete](https://github.com/Fupete)! - The close button icon of the notification reads `--bsi-icon-secondary` and, on hover, `--bsi-icon-primary` instead of the Bootstrap Italia `$icon-*` Sass variables, so it follows the icon tokens when they are customised.
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`8ee54ae`](https://github.com/italia/dev-kit-italia/commit/8ee54ae37245875e6b5c8e662840f3a7434546da) Thanks [@Fupete](https://github.com/Fupete)! - The notification z-index is written as `2` instead of reading `--bsi-notification-z-index`, which does not exist. No visual change.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+
+### `pagination`
+
+### Patch Changes
+
+- [`ded268f`](https://github.com/italia/dev-kit-italia/commit/ded268fb30bc3b20fab865f35899e1ca7c03f6d4) Thanks [@Fupete](https://github.com/Fupete)! - The pagination no longer reads the Bootstrap Italia `$pagination-*` Sass variables: the font size reads `--bsi-pagination-font-size` without the Sass fallback, the link transition is written in Dev Kit, and the rounded corners of the first and last item no longer depend on a Sass condition. No visual change.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `popover`
+
+### Patch Changes
+
+- [#629](https://github.com/italia/dev-kit-italia/pull/629) [`471681f`](https://github.com/italia/dev-kit-italia/commit/471681f48bb3d68fd881235b8cdbaf6623e820c5) Thanks [@Fupete](https://github.com/Fupete)! - Dropdown, side placements: the arrow points at the middle of the trigger again. With `right-start` and `left-start` the panel rises until the arrow sits 30px from its top edge, where Bootstrap Italia draws the notch of `.dropend` and `.dropstart`: 6px next to a button, 18px next to the one-line `link` trigger. Before, the arrow sat 10px below the middle of a button and further down next to the `link` trigger, because the popover still added a 10px shift that compensated an open animation no longer applied. The other placements keep the panel on the trigger's axis.
+
+- Updated dependencies []:
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+
+### `progress`
+
+### Patch Changes
+
+- [#631](https://github.com/italia/dev-kit-italia/pull/631) [`0e4e10b`](https://github.com/italia/dev-kit-italia/commit/0e4e10b6c01b3094aa209b199785ba75782473e6) Thanks [@Fupete](https://github.com/Fupete)! - Ready for the Bootstrap Italia color utilities on the tokens (italia/bootstrap-italia#1651): the dimmer variants and the separator of the header modal navigation read the semantic tokens instead of the `--bsi-primary-rgb`, `--bsi-dark-rgb` and `--bsi-300` properties, which Bootstrap Italia removes; `it-progress` with `color="info"` renders the bar with `bg-secondary`, the main name of the `info` alias. No visual change.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `radio`
+
+### Patch Changes
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`d59645a`](https://github.com/italia/dev-kit-italia/commit/d59645a5f6530cad72ae9034d323a14dafa52328) Thanks [@Fupete](https://github.com/Fupete)! - Removed three radio selectors that could never match. No visual change.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `rating`
+
+### Patch Changes
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`7ded731`](https://github.com/italia/dev-kit-italia/commit/7ded731684078b184dcab36365d381c504b16ac2) Thanks [@Fupete](https://github.com/Fupete)! - Removed a placeholder selector that could never match. No visual change.
+
+- Updated dependencies [[`d59645a`](https://github.com/italia/dev-kit-italia/commit/d59645a5f6530cad72ae9034d323a14dafa52328)]:
+  - @italia/radio@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
+### `section`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `select`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
+### `skiplinks`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `stepper`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
+### `sticky`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `tabs`
+
+### Patch Changes
+
+- [#637](https://github.com/italia/dev-kit-italia/pull/637) [`c1ca5b4`](https://github.com/italia/dev-kit-italia/commit/c1ca5b4e3cb4f079db43916b52546072b0bd6e03) Thanks [@Fupete](https://github.com/Fupete)! - The card variant of `it-tabs` now reads `--bsi-tab-border-width-cards` and `--bsi-tab-border-color-cards`, as Bootstrap Italia does: the border of the tabs and the line under the tab list follow them. The two properties were declared on `it-tab` but never read. Defaults unchanged (`1px`, `--bsi-color-border-subtle`); set them on `it-tabs::part(tablist)`.
+
+- [#637](https://github.com/italia/dev-kit-italia/pull/637) [`4c0da40`](https://github.com/italia/dev-kit-italia/commit/4c0da40c82263b23946a4687ea85334587682ea8) Thanks [@Fupete](https://github.com/Fupete)! - Restored the line under the tab list of the card variant of `it-tabs`, as in Bootstrap Italia: a Bootstrap Italia rule on `.nav-tabs.nav-tabs-cards` set its width to 0.
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`2f3df5d`](https://github.com/italia/dev-kit-italia/commit/2f3df5d0269fb73eae53a815ac481df7ec07d296) Thanks [@Fupete](https://github.com/Fupete)! - On mobile the tab icons read `--bsi-icon-size-s` (24px) instead of `--bsi-spacing-lg`, which does not exist. Same size with the default font size.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+
+### `thumbnav`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `timeline`
+
+### Patch Changes
+
+- [#635](https://github.com/italia/dev-kit-italia/pull/635) [`f9e28a4`](https://github.com/italia/dev-kit-italia/commit/f9e28a473e0708877c307cce3791207e81a93753) Thanks [@Fupete](https://github.com/Fupete)! - Carousel, timeline and transfer no longer read the Bootstrap Italia Sass variable `$v-gap`, which is removed there: margins, paddings and gaps read the `--bsi-spacing-*` token with the same value, sizes and positions carry their value. The accordion focus rule no longer reads `--bsi-accordion-btn-focus-box-shadow`, a property with no effect that Bootstrap Italia removes. No visual change.
+
+- [#617](https://github.com/italia/dev-kit-italia/pull/617) [`2665a37`](https://github.com/italia/dev-kit-italia/commit/2665a3762434b116d1beeb34fd4d0c3e9848f24f) Thanks [@Fupete](https://github.com/Fupete)! - Eight styles no longer read Bootstrap Italia Sass variables due to be removed or made private there (`$transfer-*`, `$card-shadow`, `$dropdown-menu-animation-speed`, `$gray-disabled`, `$neutral-2`): the transfer border and header icon now read `--bsi-color-border-subtle`, the others carry the value. No visual change.
+
+- [#623](https://github.com/italia/dev-kit-italia/pull/623) [`4b409f9`](https://github.com/italia/dev-kit-italia/commit/4b409f9e3746ce62f657453085dcbfb6dc84d928) Thanks [@Fupete](https://github.com/Fupete)! - The timeline content padding uses the same spacing tokens as Bootstrap Italia (`--bsi-spacing-s` and `--bsi-spacing-xl`): 16px instead of 18px on three sides, 40px unchanged.
+
+- [`e787ef1`](https://github.com/italia/dev-kit-italia/commit/e787ef17aa3d8dfcf75714b79f791f0b3e189729) Thanks [@Fupete](https://github.com/Fupete)! - The timeline points read the font family from `--bsi-font-sans` instead of the Bootstrap Italia `$font-family-sans-serif` Sass variable, so they follow the font token when it is customised. The token has no Geneva, Tahoma, sans-serif fallback: they are used only if Titillium Web is not loaded.
+
+- [`284327f`](https://github.com/italia/dev-kit-italia/commit/284327fb15f368fadd5f88909885d4ad6cb378c5) Thanks [@Fupete](https://github.com/Fupete)! - The timeline no longer reads the Bootstrap Italia `$timeline-*` Sass variables: the pin, line and padding values read the same tokens Bootstrap Italia uses (`--bsi-spacing-xs`, `--bsi-border-thick`, `--bsi-border-broad`, `--bsi-color-background-inverse`, `--bsi-color-background-primary-deep`) or carry the same value. No visual change.
+
+- [#632](https://github.com/italia/dev-kit-italia/pull/632) [`721b6a5`](https://github.com/italia/dev-kit-italia/commit/721b6a5ec74ec2c4e8d1fe9125bd731d93bc716e) Thanks [@Fupete](https://github.com/Fupete)! - On desktop the pin text of the timeline reads `--bsi-font-size-3` (16px) instead of the Bootstrap Italia `$font-size-base` Sass variable (1rem), as Bootstrap Italia does. Same size with the default browser font size; Bootstrap Italia 3 removes `$font-size-base`.
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`98ea1e7`](https://github.com/italia/dev-kit-italia/commit/98ea1e70a483ef47da09e6ac2db4089dc6aa8202) Thanks [@Fupete](https://github.com/Fupete)! - The timeline pin reads the inverse tokens (`--bsi-color-background-inverse`, `--bsi-color-text-inverse`, `--bsi-icon-inverse`) instead of `--bsi-color-white`, which does not exist. Same white, no visual change.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `toggle`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies [[`fcdafb4`](https://github.com/italia/dev-kit-italia/commit/fcdafb459551006ccb17f7d7c72f00a90d93959a)]:
+  - @italia/checkbox@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+
+### `toolbar`
+
+### Patch Changes
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`dcf42d4`](https://github.com/italia/dev-kit-italia/commit/dcf42d4bf78c773784ed53295aaf5ca5e1e682e5) Thanks [@Fupete](https://github.com/Fupete)! - Removed a commented-out caret block that referenced `--bsi-toolbar-dropdown-caret-color`, which does not exist. No change in the compiled CSS.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
+### `tooltip`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+
+### `transfer`
+
+### Patch Changes
+
+- [#635](https://github.com/italia/dev-kit-italia/pull/635) [`f9e28a4`](https://github.com/italia/dev-kit-italia/commit/f9e28a473e0708877c307cce3791207e81a93753) Thanks [@Fupete](https://github.com/Fupete)! - Carousel, timeline and transfer no longer read the Bootstrap Italia Sass variable `$v-gap`, which is removed there: margins, paddings and gaps read the `--bsi-spacing-*` token with the same value, sizes and positions carry their value. The accordion focus rule no longer reads `--bsi-accordion-btn-focus-box-shadow`, a property with no effect that Bootstrap Italia removes. No visual change.
+
+- [#617](https://github.com/italia/dev-kit-italia/pull/617) [`2665a37`](https://github.com/italia/dev-kit-italia/commit/2665a3762434b116d1beeb34fd4d0c3e9848f24f) Thanks [@Fupete](https://github.com/Fupete)! - Eight styles no longer read Bootstrap Italia Sass variables due to be removed or made private there (`$transfer-*`, `$card-shadow`, `$dropdown-menu-animation-speed`, `$gray-disabled`, `$neutral-2`): the transfer border and header icon now read `--bsi-color-border-subtle`, the others carry the value. No visual change.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
+### `upload`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies [[`0e4e10b`](https://github.com/italia/dev-kit-italia/commit/0e4e10b6c01b3094aa209b199785ba75782473e6)]:
+  - @italia/progress@1.0.0-beta.9
+  - @italia/avatar@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
+### `video`
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies [[`fcdafb4`](https://github.com/italia/dev-kit-italia/commit/fcdafb459551006ccb17f7d7c72f00a90d93959a)]:
+  - @italia/checkbox@1.0.0-beta.9
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### `accordion`

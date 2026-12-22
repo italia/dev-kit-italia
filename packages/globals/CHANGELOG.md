@@ -1,5 +1,13 @@
 # @italia/globals
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies []:
+  - @italia/i18n@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

@@ -1,5 +1,17 @@
 # @italia/chip
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`fd4bae7`](https://github.com/italia/dev-kit-italia/commit/fd4bae71ad387a33b19c7a502153d9b29e1002d1) Thanks [@Fupete](https://github.com/Fupete)! - The placeholder shown before `it-chip` is defined reads the Bootstrap Italia tokens (`--bsi-spacing-*`, `--bsi-font-weight-solid`) instead of Design Tokens Italia variables directly. Same values.
+
+- Updated dependencies []:
+  - @italia/avatar@1.0.0-beta.9
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

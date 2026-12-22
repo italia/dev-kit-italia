@@ -1,5 +1,17 @@
 # @italia/notification
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [`db7800f`](https://github.com/italia/dev-kit-italia/commit/db7800f8d28ec57459619eaddf87bb95fe355ce9) Thanks [@Fupete](https://github.com/Fupete)! - The close button icon of the notification reads `--bsi-icon-secondary` and, on hover, `--bsi-icon-primary` instead of the Bootstrap Italia `$icon-*` Sass variables, so it follows the icon tokens when they are customised.
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`8ee54ae`](https://github.com/italia/dev-kit-italia/commit/8ee54ae37245875e6b5c8e662840f3a7434546da) Thanks [@Fupete](https://github.com/Fupete)! - The notification z-index is written as `2` instead of reading `--bsi-notification-z-index`, which does not exist. No visual change.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

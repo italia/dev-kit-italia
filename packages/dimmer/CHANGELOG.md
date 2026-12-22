@@ -1,5 +1,18 @@
 # @italia/dimmer
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [#631](https://github.com/italia/dev-kit-italia/pull/631) [`0e4e10b`](https://github.com/italia/dev-kit-italia/commit/0e4e10b6c01b3094aa209b199785ba75782473e6) Thanks [@Fupete](https://github.com/Fupete)! - Ready for the Bootstrap Italia color utilities on the tokens (italia/bootstrap-italia#1651): the dimmer variants and the separator of the header modal navigation read the semantic tokens instead of the `--bsi-primary-rgb`, `--bsi-dark-rgb` and `--bsi-300` properties, which Bootstrap Italia removes; `it-progress` with `color="info"` renders the bar with `bg-secondary`, the main name of the `info` alias. No visual change.
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`83901f1`](https://github.com/italia/dev-kit-italia/commit/83901f1e7f35f2963e2a4927f1daf3fc9ffee0fe) Thanks [@Fupete](https://github.com/Fupete)! - The gap between the dimmer buttons reads `--bsi-spacing-xxs` instead of the Design Tokens Italia `--it-spacing-2x`. Same value (8px).
+
+- Updated dependencies []:
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

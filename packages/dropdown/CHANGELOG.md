@@ -1,5 +1,29 @@
 # @italia/dropdown
 
+## 1.0.0-beta.9
+
+### Minor Changes
+
+- [#627](https://github.com/italia/dev-kit-italia/pull/627) [`7dd414c`](https://github.com/italia/dev-kit-italia/commit/7dd414c01d1135f4104305580edc65830c5e5c55) Thanks [@Fupete](https://github.com/Fupete)! - it-dropdown: with the default `it-role="list"` the trigger no longer announces a menu (`aria-haspopup` is `false` instead of `true`), as in Bootstrap Italia (italia/bootstrap-italia#2001): the attribute is kept for `it-role="menu"`, `listbox` and `tree`. The menu container is a `role="group"` named by the trigger only when the `header` slot has content, or when the new boolean attribute `it-menu-group` is set; a plain list of links has neither the role nor `aria-labelledby`, which ARIA does not allow on an element without a role. With the other roles the menu keeps `aria-labelledby` as before.
+
+### Patch Changes
+
+- [`f3bcd8c`](https://github.com/italia/dev-kit-italia/commit/f3bcd8c2a06bba4cd11d39fa619a6cda53286b36) Thanks [@Fupete](https://github.com/Fupete)! - Removed a Sass condition on the Bootstrap Italia `$dropdown-padding-y` variable that never produced CSS. No visual change.
+
+- [#629](https://github.com/italia/dev-kit-italia/pull/629) [`45ccbaa`](https://github.com/italia/dev-kit-italia/commit/45ccbaad7357b7dcc4ac9d6f2ea8a4d0233c7bad) Thanks [@Fupete](https://github.com/Fupete)! - Dropdown, `link` variant of the trigger: no padding, so its height is the text line, and the larger label size from `lg`, like `.btn-dropdown` in Bootstrap Italia and the link variant in UI Kit Italia (italia/bootstrap-italia#2026). The underline was already there.
+
+- [#629](https://github.com/italia/dev-kit-italia/pull/629) [`471681f`](https://github.com/italia/dev-kit-italia/commit/471681f48bb3d68fd881235b8cdbaf6623e820c5) Thanks [@Fupete](https://github.com/Fupete)! - Dropdown, side placements: the arrow points at the middle of the trigger again. With `right-start` and `left-start` the panel rises until the arrow sits 30px from its top edge, where Bootstrap Italia draws the notch of `.dropend` and `.dropstart`: 6px next to a button, 18px next to the one-line `link` trigger. Before, the arrow sat 10px below the middle of a button and further down next to the `link` trigger, because the popover still added a 10px shift that compensated an open animation no longer applied. The other placements keep the panel on the trigger's axis.
+
+- [#627](https://github.com/italia/dev-kit-italia/pull/627) [`82e7eb2`](https://github.com/italia/dev-kit-italia/commit/82e7eb28ad5995e490fcf01898fabc833e3ef853) Thanks [@Fupete](https://github.com/Fupete)! - With the default list role the megamenu trigger has `aria-haspopup="false"`, as in the dropdown, instead of announcing an application menu. The dropdown no longer sets `aria-orientation` on the `list` role with `full-width`, where it is not allowed; menu, listbox and tree keep `horizontal` with `full-width`.
+
+- [#617](https://github.com/italia/dev-kit-italia/pull/617) [`2665a37`](https://github.com/italia/dev-kit-italia/commit/2665a3762434b116d1beeb34fd4d0c3e9848f24f) Thanks [@Fupete](https://github.com/Fupete)! - Eight styles no longer read Bootstrap Italia Sass variables due to be removed or made private there (`$transfer-*`, `$card-shadow`, `$dropdown-menu-animation-speed`, `$gray-disabled`, `$neutral-2`): the transfer border and header icon now read `--bsi-color-border-subtle`, the others carry the value. No visual change.
+
+- Updated dependencies [[`471681f`](https://github.com/italia/dev-kit-italia/commit/471681f48bb3d68fd881235b8cdbaf6623e820c5)]:
+  - @italia/popover@1.0.0-beta.9
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

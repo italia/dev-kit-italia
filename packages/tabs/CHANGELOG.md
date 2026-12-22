@@ -1,5 +1,19 @@
 # @italia/tabs
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [#637](https://github.com/italia/dev-kit-italia/pull/637) [`c1ca5b4`](https://github.com/italia/dev-kit-italia/commit/c1ca5b4e3cb4f079db43916b52546072b0bd6e03) Thanks [@Fupete](https://github.com/Fupete)! - The card variant of `it-tabs` now reads `--bsi-tab-border-width-cards` and `--bsi-tab-border-color-cards`, as Bootstrap Italia does: the border of the tabs and the line under the tab list follow them. The two properties were declared on `it-tab` but never read. Defaults unchanged (`1px`, `--bsi-color-border-subtle`); set them on `it-tabs::part(tablist)`.
+
+- [#637](https://github.com/italia/dev-kit-italia/pull/637) [`4c0da40`](https://github.com/italia/dev-kit-italia/commit/4c0da40c82263b23946a4687ea85334587682ea8) Thanks [@Fupete](https://github.com/Fupete)! - Restored the line under the tab list of the card variant of `it-tabs`, as in Bootstrap Italia: a Bootstrap Italia rule on `.nav-tabs.nav-tabs-cards` set its width to 0.
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`2f3df5d`](https://github.com/italia/dev-kit-italia/commit/2f3df5d0269fb73eae53a815ac481df7ec07d296) Thanks [@Fupete](https://github.com/Fupete)! - On mobile the tab icons read `--bsi-icon-size-s` (24px) instead of `--bsi-spacing-lg`, which does not exist. Same size with the default font size.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

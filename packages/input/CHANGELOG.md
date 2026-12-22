@@ -1,5 +1,18 @@
 # @italia/input
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [`2a9a210`](https://github.com/italia/dev-kit-italia/commit/2a9a210a8606bfc284b38d011584f4f4d2aceeba) Thanks [@Fupete](https://github.com/Fupete)! - The `bg-danger`, `bg-warning` and `bg-success` utilities of the password strength meter read `--bsi-color-background-danger`, `-warning` and `-success` instead of the Bootstrap Italia `$danger`, `$warning` and `$success` Sass variables. Same colors; Bootstrap Italia 3 removes `$warning`.
+
+- [`9b24e5d`](https://github.com/italia/dev-kit-italia/commit/9b24e5dbedfbef6c7836e89a2cf6b45553eec4ee) Thanks [@Fupete](https://github.com/Fupete)! - The `bg-muted` utility of the password strength meter reads `--bsi-color-background-muted` instead of the Bootstrap Italia `$color-background-muted` Sass variable. Same color.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes
