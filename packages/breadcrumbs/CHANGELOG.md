@@ -1,5 +1,14 @@
 # @italia/breadcrumbs
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [#625](https://github.com/italia/dev-kit-italia/pull/625) [`2c1e184`](https://github.com/italia/dev-kit-italia/commit/2c1e184974bb2dd731b9a1599ca983a3f9125612) Thanks [@Fupete](https://github.com/Fupete)! - Use `--bsi-breadcrumb-separator-spacing` for the separator spacing in the styles applied before the component is defined.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

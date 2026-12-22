@@ -1,5 +1,16 @@
 # @italia/navscroll
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies [[`40b1aa2`](https://github.com/italia/dev-kit-italia/commit/40b1aa290488e0d593254dbd2b533d536646af81), [`30f5a40`](https://github.com/italia/dev-kit-italia/commit/30f5a40a36ec70495449f743f1e6b912a9ed2f12)]:
+  - @italia/modal@1.0.0-beta.9
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

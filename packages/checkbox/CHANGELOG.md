@@ -1,5 +1,15 @@
 # @italia/checkbox
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [#630](https://github.com/italia/dev-kit-italia/pull/630) [`fcdafb4`](https://github.com/italia/dev-kit-italia/commit/fcdafb459551006ccb17f7d7c72f00a90d93959a) Thanks [@Fupete](https://github.com/Fupete)! - Checkbox in a group: the invisible input no longer grows to the full width on focus, so it keeps the box of the control drawn on the right, where screen readers draw their focus outline (italia/bootstrap-italia#1723). The label still grows, so the visible focus ring is unchanged. `it-toggle` inherits the checkbox styles and gets the same fix.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

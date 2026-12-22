@@ -1,5 +1,67 @@
 # @italia/dev-kit-italia
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [#635](https://github.com/italia/dev-kit-italia/pull/635) [`f9e28a4`](https://github.com/italia/dev-kit-italia/commit/f9e28a473e0708877c307cce3791207e81a93753) Thanks [@Fupete](https://github.com/Fupete)! - Carousel, timeline and transfer no longer read the Bootstrap Italia Sass variable `$v-gap`, which is removed there: margins, paddings and gaps read the `--bsi-spacing-*` token with the same value, sizes and positions carry their value. The accordion focus rule no longer reads `--bsi-accordion-btn-focus-box-shadow`, a property with no effect that Bootstrap Italia removes. No visual change.
+
+- [#612](https://github.com/italia/dev-kit-italia/pull/612) [`8082240`](https://github.com/italia/dev-kit-italia/commit/80822408ef3831ee2f3e487e4e35f3440fa40d27) Thanks [@Fupete](https://github.com/Fupete)! - Restore `styles-for-migration.css`, missing from the package since 1.0.0-beta.5: the full Bootstrap Italia stylesheet forwarded `components/card-old`, removed from Bootstrap Italia, and the Sass error did not stop the build. The build now fails on Sass errors.
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`9f67f25`](https://github.com/italia/dev-kit-italia/commit/9f67f25b59288ceecc51b56ecdb6185a4abe85f5) Thanks [@Fupete](https://github.com/Fupete)! - The `.go-back` link reads `--bsi-font-size-3` and `--bsi-spacing-xxs` instead of Design Tokens Italia variables directly. Same values.
+
+- [#636](https://github.com/italia/dev-kit-italia/pull/636) [`f14cb4b`](https://github.com/italia/dev-kit-italia/commit/f14cb4b6824e1b770123cfa8971ded1aa31d8c89) Thanks [@Fupete](https://github.com/Fupete)! - **Breaking:** the `modal-header-theme` attribute of `it-header` takes `primary` instead of `dark` for the mobile modal header on the primary color background (class `modal-header-theme-primary` instead of `modal-header-theme-dark`). `dark` is no longer accepted: replace `modal-header-theme="dark"` with `modal-header-theme="primary"`. `light` is unchanged.
+
+- [#617](https://github.com/italia/dev-kit-italia/pull/617) [`2665a37`](https://github.com/italia/dev-kit-italia/commit/2665a3762434b116d1beeb34fd4d0c3e9848f24f) Thanks [@Fupete](https://github.com/Fupete)! - Eight styles no longer read Bootstrap Italia Sass variables due to be removed or made private there (`$transfer-*`, `$card-shadow`, `$dropdown-menu-animation-speed`, `$gray-disabled`, `$neutral-2`): the transfer border and header icon now read `--bsi-color-border-subtle`, the others carry the value. No visual change.
+
+- Updated dependencies [[`2c1e184`](https://github.com/italia/dev-kit-italia/commit/2c1e184974bb2dd731b9a1599ca983a3f9125612), [`0e4e10b`](https://github.com/italia/dev-kit-italia/commit/0e4e10b6c01b3094aa209b199785ba75782473e6), [`f9e28a4`](https://github.com/italia/dev-kit-italia/commit/f9e28a473e0708877c307cce3791207e81a93753), [`30c7777`](https://github.com/italia/dev-kit-italia/commit/30c77770df2ca26e7a8b042ba7748d2e09ee9d1b), [`9f833ac`](https://github.com/italia/dev-kit-italia/commit/9f833ac5bf4272bf931c67c8c6605974617e1698), [`3f1f104`](https://github.com/italia/dev-kit-italia/commit/3f1f104d988b909bbb4990a6b999ffbf0455b4c8), [`504e042`](https://github.com/italia/dev-kit-italia/commit/504e042a1c1ba57246dfbfeb79a2596c07f8e759), [`39c913a`](https://github.com/italia/dev-kit-italia/commit/39c913ae6c8aee7d991989858ef8079af3922d5e), [`fcdafb4`](https://github.com/italia/dev-kit-italia/commit/fcdafb459551006ccb17f7d7c72f00a90d93959a), [`fd4bae7`](https://github.com/italia/dev-kit-italia/commit/fd4bae71ad387a33b19c7a502153d9b29e1002d1), [`83901f1`](https://github.com/italia/dev-kit-italia/commit/83901f1e7f35f2963e2a4927f1daf3fc9ffee0fe), [`f3bcd8c`](https://github.com/italia/dev-kit-italia/commit/f3bcd8c2a06bba4cd11d39fa619a6cda53286b36), [`7dd414c`](https://github.com/italia/dev-kit-italia/commit/7dd414c01d1135f4104305580edc65830c5e5c55), [`45ccbaa`](https://github.com/italia/dev-kit-italia/commit/45ccbaad7357b7dcc4ac9d6f2ea8a4d0233c7bad), [`471681f`](https://github.com/italia/dev-kit-italia/commit/471681f48bb3d68fd881235b8cdbaf6623e820c5), [`2a9a210`](https://github.com/italia/dev-kit-italia/commit/2a9a210a8606bfc284b38d011584f4f4d2aceeba), [`9b24e5d`](https://github.com/italia/dev-kit-italia/commit/9b24e5dbedfbef6c7836e89a2cf6b45553eec4ee), [`82e7eb2`](https://github.com/italia/dev-kit-italia/commit/82e7eb28ad5995e490fcf01898fabc833e3ef853), [`40b1aa2`](https://github.com/italia/dev-kit-italia/commit/40b1aa290488e0d593254dbd2b533d536646af81), [`f14cb4b`](https://github.com/italia/dev-kit-italia/commit/f14cb4b6824e1b770123cfa8971ded1aa31d8c89), [`30f5a40`](https://github.com/italia/dev-kit-italia/commit/30f5a40a36ec70495449f743f1e6b912a9ed2f12), [`db7800f`](https://github.com/italia/dev-kit-italia/commit/db7800f8d28ec57459619eaddf87bb95fe355ce9), [`8ee54ae`](https://github.com/italia/dev-kit-italia/commit/8ee54ae37245875e6b5c8e662840f3a7434546da), [`ded268f`](https://github.com/italia/dev-kit-italia/commit/ded268fb30bc3b20fab865f35899e1ca7c03f6d4), [`d59645a`](https://github.com/italia/dev-kit-italia/commit/d59645a5f6530cad72ae9034d323a14dafa52328), [`7ded731`](https://github.com/italia/dev-kit-italia/commit/7ded731684078b184dcab36365d381c504b16ac2), [`2665a37`](https://github.com/italia/dev-kit-italia/commit/2665a3762434b116d1beeb34fd4d0c3e9848f24f), [`c1ca5b4`](https://github.com/italia/dev-kit-italia/commit/c1ca5b4e3cb4f079db43916b52546072b0bd6e03), [`4c0da40`](https://github.com/italia/dev-kit-italia/commit/4c0da40c82263b23946a4687ea85334587682ea8), [`2f3df5d`](https://github.com/italia/dev-kit-italia/commit/2f3df5d0269fb73eae53a815ac481df7ec07d296), [`4b409f9`](https://github.com/italia/dev-kit-italia/commit/4b409f9e3746ce62f657453085dcbfb6dc84d928), [`e787ef1`](https://github.com/italia/dev-kit-italia/commit/e787ef17aa3d8dfcf75714b79f791f0b3e189729), [`284327f`](https://github.com/italia/dev-kit-italia/commit/284327fb15f368fadd5f88909885d4ad6cb378c5), [`721b6a5`](https://github.com/italia/dev-kit-italia/commit/721b6a5ec74ec2c4e8d1fe9125bd731d93bc716e), [`98ea1e7`](https://github.com/italia/dev-kit-italia/commit/98ea1e70a483ef47da09e6ac2db4089dc6aa8202), [`dcf42d4`](https://github.com/italia/dev-kit-italia/commit/dcf42d4bf78c773784ed53295aaf5ca5e1e682e5)]:
+  - @italia/breadcrumbs@1.0.0-beta.9
+  - @italia/dimmer@1.0.0-beta.9
+  - @italia/header@1.0.0-beta.9
+  - @italia/progress@1.0.0-beta.9
+  - @italia/accordion@1.0.0-beta.9
+  - @italia/carousel@1.0.0-beta.9
+  - @italia/timeline@1.0.0-beta.9
+  - @italia/transfer@1.0.0-beta.9
+  - @italia/callout@1.0.0-beta.9
+  - @italia/card@1.0.0-beta.9
+  - @italia/checkbox@1.0.0-beta.9
+  - @italia/chip@1.0.0-beta.9
+  - @italia/dropdown@1.0.0-beta.9
+  - @italia/popover@1.0.0-beta.9
+  - @italia/input@1.0.0-beta.9
+  - @italia/megamenu@1.0.0-beta.9
+  - @italia/modal@1.0.0-beta.9
+  - @italia/notification@1.0.0-beta.9
+  - @italia/pagination@1.0.0-beta.9
+  - @italia/radio@1.0.0-beta.9
+  - @italia/rating@1.0.0-beta.9
+  - @italia/tabs@1.0.0-beta.9
+  - @italia/toolbar@1.0.0-beta.9
+  - @italia/alert@1.0.0-beta.9
+  - @italia/autocomplete@1.0.0-beta.9
+  - @italia/avatar@1.0.0-beta.9
+  - @italia/back@1.0.0-beta.9
+  - @italia/back-to-top@1.0.0-beta.9
+  - @italia/bottom-nav@1.0.0-beta.9
+  - @italia/button@1.0.0-beta.9
+  - @italia/collapse@1.0.0-beta.9
+  - @italia/forward@1.0.0-beta.9
+  - @italia/hero@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+  - @italia/navscroll@1.0.0-beta.9
+  - @italia/section@1.0.0-beta.9
+  - @italia/select@1.0.0-beta.9
+  - @italia/skiplinks@1.0.0-beta.9
+  - @italia/stepper@1.0.0-beta.9
+  - @italia/sticky@1.0.0-beta.9
+  - @italia/toggle@1.0.0-beta.9
+  - @italia/thumbnav@1.0.0-beta.9
+  - @italia/tooltip@1.0.0-beta.9
+  - @italia/upload@1.0.0-beta.9
+  - @italia/video@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

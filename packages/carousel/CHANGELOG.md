@@ -1,5 +1,20 @@
 # @italia/carousel
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [#635](https://github.com/italia/dev-kit-italia/pull/635) [`f9e28a4`](https://github.com/italia/dev-kit-italia/commit/f9e28a473e0708877c307cce3791207e81a93753) Thanks [@Fupete](https://github.com/Fupete)! - Carousel, timeline and transfer no longer read the Bootstrap Italia Sass variable `$v-gap`, which is removed there: margins, paddings and gaps read the `--bsi-spacing-*` token with the same value, sizes and positions carry their value. The accordion focus rule no longer reads `--bsi-accordion-btn-focus-box-shadow`, a property with no effect that Bootstrap Italia removes. No visual change.
+
+- [`39c913a`](https://github.com/italia/dev-kit-italia/commit/39c913ae6c8aee7d991989858ef8079af3922d5e) Thanks [@Fupete](https://github.com/Fupete)! - The carousel pagination dots read their size from `--bsi-carousel-pagination-dot-size` instead of the Bootstrap Italia `$crs-dots-dimension` Sass variable, so the size can be customised like in Bootstrap Italia. The default is `1rem` instead of `16px`: the same size unless the browser font size is changed.
+
+- [#617](https://github.com/italia/dev-kit-italia/pull/617) [`2665a37`](https://github.com/italia/dev-kit-italia/commit/2665a3762434b116d1beeb34fd4d0c3e9848f24f) Thanks [@Fupete](https://github.com/Fupete)! - Eight styles no longer read Bootstrap Italia Sass variables due to be removed or made private there (`$transfer-*`, `$card-shadow`, `$dropdown-menu-animation-speed`, `$gray-disabled`, `$neutral-2`): the transfer border and header icon now read `--bsi-color-border-subtle`, the others carry the value. No visual change.
+
+- Updated dependencies [[`504e042`](https://github.com/italia/dev-kit-italia/commit/504e042a1c1ba57246dfbfeb79a2596c07f8e759)]:
+  - @italia/card@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

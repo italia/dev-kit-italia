@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [`ded268f`](https://github.com/italia/dev-kit-italia/commit/ded268fb30bc3b20fab865f35899e1ca7c03f6d4) Thanks [@Fupete](https://github.com/Fupete)! - The pagination no longer reads the Bootstrap Italia `$pagination-*` Sass variables: the font size reads `--bsi-pagination-font-size` without the Sass fallback, the link transition is written in Dev Kit, and the rounded corners of the first and last item no longer depend on a Sass condition. No visual change.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

@@ -1,5 +1,17 @@
 # @italia/video
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- Aggiornamento della versione
+- Updated dependencies [[`fcdafb4`](https://github.com/italia/dev-kit-italia/commit/fcdafb459551006ccb17f7d7c72f00a90d93959a)]:
+  - @italia/checkbox@1.0.0-beta.9
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/i18n@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

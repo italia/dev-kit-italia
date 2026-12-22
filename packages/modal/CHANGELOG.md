@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`40b1aa2`](https://github.com/italia/dev-kit-italia/commit/40b1aa290488e0d593254dbd2b533d536646af81) Thanks [@Fupete](https://github.com/Fupete)! - The header gap of the alert modal reads `--bsi-spacing-xxs` instead of the Design Tokens Italia `--it-spacing-2x`. Same value (8px).
+
+- [`30f5a40`](https://github.com/italia/dev-kit-italia/commit/30f5a40a36ec70495449f743f1e6b912a9ed2f12) Thanks [@Fupete](https://github.com/Fupete)! - The modal reads its z-index from `--bsi-modal-zindex` instead of the Bootstrap Italia `$zindex-modal` Sass variable, so it can be customised like in Bootstrap Italia. Same value (1055).
+
+- Updated dependencies []:
+  - @italia/button@1.0.0-beta.9
+  - @italia/globals@1.0.0-beta.9
+  - @italia/icon@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes

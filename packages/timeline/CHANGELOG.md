@@ -1,5 +1,26 @@
 # @italia/timeline
 
+## 1.0.0-beta.9
+
+### Patch Changes
+
+- [#635](https://github.com/italia/dev-kit-italia/pull/635) [`f9e28a4`](https://github.com/italia/dev-kit-italia/commit/f9e28a473e0708877c307cce3791207e81a93753) Thanks [@Fupete](https://github.com/Fupete)! - Carousel, timeline and transfer no longer read the Bootstrap Italia Sass variable `$v-gap`, which is removed there: margins, paddings and gaps read the `--bsi-spacing-*` token with the same value, sizes and positions carry their value. The accordion focus rule no longer reads `--bsi-accordion-btn-focus-box-shadow`, a property with no effect that Bootstrap Italia removes. No visual change.
+
+- [#617](https://github.com/italia/dev-kit-italia/pull/617) [`2665a37`](https://github.com/italia/dev-kit-italia/commit/2665a3762434b116d1beeb34fd4d0c3e9848f24f) Thanks [@Fupete](https://github.com/Fupete)! - Eight styles no longer read Bootstrap Italia Sass variables due to be removed or made private there (`$transfer-*`, `$card-shadow`, `$dropdown-menu-animation-speed`, `$gray-disabled`, `$neutral-2`): the transfer border and header icon now read `--bsi-color-border-subtle`, the others carry the value. No visual change.
+
+- [#623](https://github.com/italia/dev-kit-italia/pull/623) [`4b409f9`](https://github.com/italia/dev-kit-italia/commit/4b409f9e3746ce62f657453085dcbfb6dc84d928) Thanks [@Fupete](https://github.com/Fupete)! - The timeline content padding uses the same spacing tokens as Bootstrap Italia (`--bsi-spacing-s` and `--bsi-spacing-xl`): 16px instead of 18px on three sides, 40px unchanged.
+
+- [`e787ef1`](https://github.com/italia/dev-kit-italia/commit/e787ef17aa3d8dfcf75714b79f791f0b3e189729) Thanks [@Fupete](https://github.com/Fupete)! - The timeline points read the font family from `--bsi-font-sans` instead of the Bootstrap Italia `$font-family-sans-serif` Sass variable, so they follow the font token when it is customised. The token has no Geneva, Tahoma, sans-serif fallback: they are used only if Titillium Web is not loaded.
+
+- [`284327f`](https://github.com/italia/dev-kit-italia/commit/284327fb15f368fadd5f88909885d4ad6cb378c5) Thanks [@Fupete](https://github.com/Fupete)! - The timeline no longer reads the Bootstrap Italia `$timeline-*` Sass variables: the pin, line and padding values read the same tokens Bootstrap Italia uses (`--bsi-spacing-xs`, `--bsi-border-thick`, `--bsi-border-broad`, `--bsi-color-background-inverse`, `--bsi-color-background-primary-deep`) or carry the same value. No visual change.
+
+- [#632](https://github.com/italia/dev-kit-italia/pull/632) [`721b6a5`](https://github.com/italia/dev-kit-italia/commit/721b6a5ec74ec2c4e8d1fe9125bd731d93bc716e) Thanks [@Fupete](https://github.com/Fupete)! - On desktop the pin text of the timeline reads `--bsi-font-size-3` (16px) instead of the Bootstrap Italia `$font-size-base` Sass variable (1rem), as Bootstrap Italia does. Same size with the default browser font size; Bootstrap Italia 3 removes `$font-size-base`.
+
+- [#626](https://github.com/italia/dev-kit-italia/pull/626) [`98ea1e7`](https://github.com/italia/dev-kit-italia/commit/98ea1e70a483ef47da09e6ac2db4089dc6aa8202) Thanks [@Fupete](https://github.com/Fupete)! - The timeline pin reads the inverse tokens (`--bsi-color-background-inverse`, `--bsi-color-text-inverse`, `--bsi-icon-inverse`) instead of `--bsi-color-white`, which does not exist. Same white, no visual change.
+
+- Updated dependencies []:
+  - @italia/globals@1.0.0-beta.9
+
 ## 1.0.0-beta.8
 
 ### Patch Changes
