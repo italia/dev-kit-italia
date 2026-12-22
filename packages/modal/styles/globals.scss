@@ -5,12 +5,6 @@
 @use 'bootstrap-italia/src/scss/base/config' as *;
 @use 'bootstrap-italia/src/scss/base/variables' as *;
 
-// Body scroll lock when modal is open
-body.modal-open {
-  overflow: hidden;
-  padding-right: var(--modal-scrollbar-width, 0);
-}
-
 it-modal:not(:defined) :not([slot='trigger']) {
   display: none;
 }

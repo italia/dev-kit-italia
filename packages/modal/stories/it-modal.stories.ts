@@ -305,7 +305,7 @@ export const ConLinkList: Story = {
 export const Popconfirm: Story = {
   render: () => html`
     <div class="d-flex gap-3">
-      <it-modal variant="popconfirm">
+      <it-modal variant="popconfirm" it-aria-label="Modale popconfirm">
         <it-button variant="primary" slot="trigger">Popconfirm basico</it-button>
         <p slot="content">Breve messaggio di conferma inserito nella modale</p>
         <it-button slot="footer" variant="primary" size="xs" @click="${closeModal}">Azione 1</it-button>
