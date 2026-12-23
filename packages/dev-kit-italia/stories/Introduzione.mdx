@@ -37,7 +37,7 @@ Sono due risorse dello stesso design system, legate tra loro. **Bootstrap Italia
 
 In pratica:
 
-- **Gli stili sono in larga parte gli stessi**: i componenti di Dev Kit Italia li prendono da Bootstrap Italia, insieme alle variabili CSS `--bsi-*`. Se cambi su `:root` una variabile globale, come `--bsi-color-background-primary`, cambia anche nei Web Components che la usano.
+- **Gli stili partono da Bootstrap Italia**: i componenti di Dev Kit Italia usano i suoi stili e le sue variabili CSS `--bsi-*`, con gli adattamenti richiesti dallo Shadow DOM. Le variabili globali, come `--bsi-color-background-primary`, in genere si cambiano su `:root`. Quelle di un singolo componente possono richiedere `::part()`: leggi [Personalizzare i componenti](/docs/personalizzare-i-componenti--documentazione).
 - **Le parti comuni restano a classi**: griglia, tipografia, utilità e componenti come [Footer](/docs/componenti-footer--documentazione) e [Tables](/docs/componenti-tables--documentazione) sono quelli di Bootstrap Italia anche in un progetto Dev Kit Italia.
 
 ### Cosa offre Dev Kit Italia
