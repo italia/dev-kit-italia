@@ -185,15 +185,16 @@ export class FormControlController implements ReactiveController {
     // Remove this host from the form's collection
     formCollection.delete(this.host);
 
+    // These listeners belong to this host only, so they go away with it even if the form has other controls
+    this.form.removeEventListener('formdata', this.handleFormData);
+    this.form.removeEventListener('submit', this.handleFormSubmit);
+    this.form.removeEventListener('reset', this.handleFormReset);
+
     // Check to make sure there's no other form controls in the collection. If we do this
     // without checking if any other controls are still in the collection, then we will wipe out the
     // validity checks for all other elements.
     // see: https://github.com/shoelace-style/shoelace/issues/1703
     if (formCollection.size <= 0) {
-      this.form.removeEventListener('formdata', this.handleFormData);
-      this.form.removeEventListener('submit', this.handleFormSubmit);
-      this.form.removeEventListener('reset', this.handleFormReset);
-
       // Remove the overload and restore the original method
       if (reportValidityOverloads.has(this.form)) {
         this.form.reportValidity = reportValidityOverloads.get(this.form)!;

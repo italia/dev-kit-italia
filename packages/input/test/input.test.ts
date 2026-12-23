@@ -110,4 +110,67 @@ describe('<it-input>', () => {
     // 6. Verifica che il nuovo valore sia stato registrato
     expect(formData.get('username')).to.equal('newValue');
   });
+
+  // Un campo rimosso non deve più influire sulla form che lo conteneva
+  it('should not block the form submit after a required field is removed', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form>
+        <it-input name="kept" value="ok"><span slot="label">Kept</span></it-input>
+        <it-input name="removed" required><span slot="label">Removed</span></it-input>
+      </form>
+    `);
+
+    let blocked: boolean | undefined;
+    form.addEventListener('submit', (event) => {
+      blocked = event.defaultPrevented;
+      event.preventDefault(); // evita la navigazione durante il test
+    });
+
+    form.requestSubmit();
+    expect(blocked).to.equal(true);
+
+    form.querySelector('it-input[name="removed"]')!.remove();
+    form.requestSubmit();
+    expect(blocked).to.equal(false);
+  });
+
+  it('should submit its value only with the new form after being moved', async () => {
+    const container = await fixture<HTMLDivElement>(html`
+      <div>
+        <form id="first">
+          <it-input name="kept" value="ok"><span slot="label">Kept</span></it-input>
+          <it-input name="moved" value="ciao"><span slot="label">Moved</span></it-input>
+        </form>
+        <form id="second"></form>
+      </div>
+    `);
+    const first = container.querySelector<HTMLFormElement>('#first')!;
+    const second = container.querySelector<HTMLFormElement>('#second')!;
+    const moved = first.querySelector<ItInput>('it-input[name="moved"]')!;
+
+    second.append(moved);
+    await moved.updateComplete;
+
+    expect(new FormData(first).has('moved')).to.equal(false);
+    expect(new FormData(second).getAll('moved')).to.deep.equal(['ciao']);
+  });
+
+  it('should still validate a required field that is removed and added back', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form>
+        <it-input name="kept" value="ok"><span slot="label">Kept</span></it-input>
+        <it-input name="again" required><span slot="label">Again</span></it-input>
+      </form>
+    `);
+    const field = form.querySelector<ItInput>('it-input[name="again"]')!;
+
+    field.remove();
+    form.append(field);
+    await field.updateComplete;
+
+    const submit = new Event('submit', { cancelable: true });
+    form.dispatchEvent(submit);
+
+    expect(submit.defaultPrevented).to.equal(true);
+  });
 });
