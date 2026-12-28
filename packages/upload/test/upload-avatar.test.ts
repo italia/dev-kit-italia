@@ -212,6 +212,35 @@ describe('<it-upload-avatar>', () => {
     expect(el.disabled).to.be.true;
   });
 
+  it('sends the selected file with the form', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form>
+        <it-upload-avatar name="avatar" src="https://example.com/photo.jpg"></it-upload-avatar>
+      </form>
+    `);
+    const el = form.querySelector('it-upload-avatar')! as ItUploadAvatar;
+
+    const file = new File(['data'], 'photo.jpg', { type: 'image/jpeg' });
+    (el as any)._handleFileChange({ target: { files: [file] } } as unknown as Event);
+    await el.updateComplete;
+
+    const entries = new FormData(form).getAll('avatar');
+    expect(entries).to.have.length(1);
+    expect(entries[0]).to.be.instanceOf(File);
+    expect((entries[0] as File).name).to.equal('photo.jpg');
+  });
+
+  it('sends nothing when no new file has been selected', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form>
+        <it-upload-avatar name="empty"></it-upload-avatar>
+        <it-upload-avatar name="prefilled" src="https://example.com/photo.jpg"></it-upload-avatar>
+      </form>
+    `);
+
+    expect([...new FormData(form).keys()]).to.deep.equal([]);
+  });
+
   // ── overlayLabel ─────────────────────────────────────────────────────────────
 
   it('renders default i18n overlay label in the label element', async () => {

@@ -375,6 +375,22 @@ describe('<it-upload-drag-drop>', () => {
     expect(el.getForm()).to.equal(container.querySelector('form'));
   });
 
+  it('sends the dropped file with the form', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form><it-upload-drag-drop name="documento"></it-upload-drag-drop></form>
+    `);
+    const el = form.querySelector('it-upload-drag-drop')! as ItUploadDragDrop;
+    expect(new FormData(form).has('documento')).to.be.false;
+
+    el.shadowRoot!.querySelector('.upload-dragdrop')!.dispatchEvent(dragEvent('drop', [mkFile('modulo.pdf')]));
+    await el.updateComplete;
+
+    const entries = new FormData(form).getAll('documento');
+    expect(entries).to.have.length(1);
+    expect(entries[0]).to.be.instanceOf(File);
+    expect((entries[0] as File).name).to.equal('modulo.pdf');
+  });
+
   it('checkValidity() returns false when required and no file', async () => {
     const el = await fixture<ItUploadDragDrop>(html`<it-upload-drag-drop required></it-upload-drag-drop>`);
     await el.updateComplete;

@@ -251,12 +251,15 @@ export class FormControlController implements ReactiveController {
           // non settare valori in formData, perchè ogni singola checkbox setta il suo valore
           break;
         case 'it-upload':
-          // value is File[] — append each File object directly (not as string)
-          if (Array.isArray(value)) {
-            (value as File[]).forEach((file) => {
+        case 'it-upload-avatar':
+        case 'it-upload-drag-drop':
+          // value is File[] (it-upload) or a single File: append each File object directly (not as string).
+          // Anything else is not a file to send, e.g. null or the pre-filled `src` of it-upload-avatar.
+          [value].flat().forEach((file) => {
+            if (file instanceof File) {
               event.formData.append(name, file);
-            });
-          }
+            }
+          });
           break;
         default:
           if (Array.isArray(value)) {
