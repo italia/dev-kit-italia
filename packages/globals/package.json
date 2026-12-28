@@ -43,7 +43,8 @@
     "@italia/i18n": "workspace:^",
     "@floating-ui/dom": "^1.7.1",
     "clsx": "^2.1.1",
-    "lit": "catalog:"
+    "lit": "catalog:",
+    "tslib": "^2.6.3"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "^0.10.3",
@@ -53,7 +54,6 @@
     "@types/mocha": "catalog:",
     "@web/test-runner": "catalog:",
     "rimraf": "^6.0.1",
-    "tslib": "^2.6.3",
     "typescript": "catalog:"
   },
   "customElements": "custom-elements.json"
