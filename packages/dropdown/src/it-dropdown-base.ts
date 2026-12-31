@@ -342,7 +342,7 @@ export class ItDropdownBase extends BaseComponent {
             'full-width': this.fullWidth,
           })}"
           role=${ifDefined(this._menuIsGroup ? 'group' : undefined)}
-          aria-labelledby=${ifDefined(this.itRole !== 'list' || this._menuIsGroup ? this._buttonId : undefined)}
+          aria-labelledby=${ifDefined(this._menuIsGroup ? this._buttonId : undefined)}
         >
           <div class="link-list-wrapper">
             <slot name="header" @slotchange=${this._onHeaderSlotChange}></slot>
@@ -350,6 +350,7 @@ export class ItDropdownBase extends BaseComponent {
               id=${this._menuId}
               class="link-list"
               role=${this.itRole}
+              aria-labelledby=${ifDefined(this.itRole !== 'list' ? this._buttonId : undefined)}
               @keydown=${{ handleEvent: this._onKeyDown, capture: true }}
               aria-orientation=${ifDefined(this._listOrientation)}
             >
