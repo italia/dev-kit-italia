@@ -115,6 +115,16 @@ export class ItUploadDragDrop extends FormControl {
     this._currentFile = null;
   }
 
+  override willUpdate(changedProperties: Map<string | number | symbol, unknown>) {
+    super.willUpdate?.(changedProperties);
+    // A file chosen (or removed) after a blocked submit must refresh the error left on the input, as in the avatar
+    if (this.hasUpdated && !this.customValidation && changedProperties.has('_currentFile')) {
+      const message = this.required && !this._currentFile ? this.$t('validityRequired') : '';
+      this.inputElement?.setCustomValidity(message);
+      this.validationMessage = message;
+    }
+  }
+
   private _extractFileType(fileName: string): string {
     const ext = fileName.split('.').pop();
     return ext ? ext.toUpperCase() : '';
