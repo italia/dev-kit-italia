@@ -1,6 +1,6 @@
 import { html, PropertyValues } from 'lit';
 import { customElement, property, queryAssignedElements } from 'lit/decorators.js';
-import { FormControl, FormControlController, RovingTabindexController } from '@italia/globals';
+import { FormControl, type FormControlControllerOptions, RovingTabindexController } from '@italia/globals';
 import type { ItRadio } from '@italia/radio';
 import styles from './radio-group.scss';
 
@@ -75,14 +75,17 @@ export class ItRadioGroup extends FormControl {
   /**
    * Form control integration
    */
-  private _formController = new FormControlController(this as any, {
-    value: () => this.value,
-    // disabled: () => this.disabled,
-    setValue: (control: FormControl, value: unknown) => {
-      const radioGroup = control as ItRadioGroup;
-      radioGroup.value = value as string;
-    },
-  });
+  protected override formControlOptions(): Partial<FormControlControllerOptions> {
+    return {
+      value: () => this.value,
+      // disabled: () => this.disabled,
+      setValue: (control: FormControl, value: unknown) => {
+        const radioGroup = control as ItRadioGroup;
+        radioGroup.value = value as string;
+      },
+      assumeInteractionOn: ['it-input'],
+    };
+  }
 
   /**
    * Override: Custom validity check for radio group

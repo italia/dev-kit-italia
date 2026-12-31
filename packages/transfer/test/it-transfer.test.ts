@@ -407,7 +407,16 @@ describe('<it-transfer> form integration', () => {
     await elementUpdated(el);
 
     const fd = new FormData(form);
+    expect(fd.getAll('selections')).to.have.length(1);
     const val = fd.get('selections') as string;
     expect(JSON.parse(val)).to.deep.equal(['x']);
+
+    // A form reset restores the initial lists
+    (el as any)._targetItems = [];
+    (el as any)._syncValue();
+    expect(new FormData(form).get('selections')).to.equal('[]');
+    form.reset();
+    await elementUpdated(el);
+    expect(new FormData(form).get('selections')).to.equal('["x"]');
   });
 });

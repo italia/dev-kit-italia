@@ -167,4 +167,18 @@ describe('<it-rating>', () => {
       expect(icon0?.getAttribute('color')).to.equal('primary', 'Star 1 should be primary');
     });
   });
+
+  it('should submit its value once', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form>
+        <it-rating name="voto" value="3">
+          <it-rating-item value="1"><span slot="label">1</span></it-rating-item>
+          <it-rating-item value="2"><span slot="label">2</span></it-rating-item>
+          <it-rating-item value="3"><span slot="label">3</span></it-rating-item>
+        </it-rating>
+      </form>
+    `);
+    await form.querySelector('it-rating')!.updateComplete;
+    expect(new FormData(form).getAll('voto')).to.deep.equal(['3']);
+  });
 });

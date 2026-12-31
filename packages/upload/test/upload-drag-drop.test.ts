@@ -484,4 +484,47 @@ describe('<it-upload-drag-drop>', () => {
     const input = el.shadowRoot!.querySelector('input.upload-dragdrop-input');
     expect(input!.hasAttribute('aria-required')).to.be.false;
   });
+
+  // ── Form submission (#647) ────────────────────────────────────────────────────
+
+  it('submits the chosen file once, and nothing when empty', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form><it-upload-drag-drop name="doc"></it-upload-drag-drop></form>
+    `);
+    expect(new FormData(form).getAll('doc')).to.deep.equal([]);
+
+    const el = form.querySelector('it-upload-drag-drop')!;
+    (el as any)._currentFile = mkFile();
+    await el.updateComplete;
+
+    const entries = new FormData(form).getAll('doc');
+    expect(entries).to.have.length(1);
+    expect(entries[0]).to.be.instanceOf(File);
+  });
+
+  it('lets the form go once a file is chosen after a blocked submit', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form><it-upload-drag-drop name="doc" required></it-upload-drag-drop></form>
+    `);
+    const el = form.querySelector('it-upload-drag-drop')!;
+    let blocked: boolean | undefined;
+    form.addEventListener('submit', (event) => {
+      blocked = event.defaultPrevented;
+      event.preventDefault();
+    });
+
+    form.requestSubmit();
+    await el.updateComplete;
+    expect(blocked).to.equal(true);
+
+    const files = new DataTransfer();
+    files.items.add(mkFile('report.pdf'));
+    el.inputElement.files = files.files;
+    el.inputElement.dispatchEvent(new Event('change'));
+    await el.updateComplete;
+    expect(el.validationMessage).to.equal('');
+
+    form.requestSubmit();
+    expect(blocked).to.equal(false);
+  });
 });

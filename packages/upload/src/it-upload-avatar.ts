@@ -1,4 +1,4 @@
-import { FormControl, FormControlController } from '@italia/globals';
+import { FormControl, type FormControlControllerOptions } from '@italia/globals';
 import { registerTranslation } from '@italia/i18n';
 import { html, nothing } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
@@ -20,12 +20,15 @@ export class ItUploadAvatar extends FormControl {
     delegatesFocus: true,
   };
 
-  // Override the base FormControlController.
-  // Value is the selected File, or falls back to the current src (pre-filled image satisfies required).
-  protected override readonly formControlController: FormControlController = new FormControlController(this, {
-    value: (el) => (el as ItUploadAvatar)._currentFile ?? ((el as ItUploadAvatar)._currentSrc || null),
-    assumeInteractionOn: ['it-change'],
-  });
+  // Value is the selected File, or falls back to the current src (pre-filled image satisfies required, but only a File
+  // is submitted).
+  // eslint-disable-next-line class-methods-use-this
+  protected override formControlOptions(): Partial<FormControlControllerOptions> {
+    return {
+      value: (el) => (el as ItUploadAvatar)._currentFile ?? ((el as ItUploadAvatar)._currentSrc || null),
+      assumeInteractionOn: ['it-change'],
+    };
+  }
 
   @query('.it-form__control')
   override inputElement!: HTMLInputElement;

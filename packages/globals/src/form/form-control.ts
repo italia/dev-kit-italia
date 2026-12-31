@@ -1,15 +1,25 @@
 import { property, query, state } from 'lit/decorators.js';
 import { registerTranslation } from '@italia/i18n';
 import { BaseLocalizedComponent } from '../base-component/base-component.js';
-import { FormControlController } from './form-controller.js';
+import { FormControlController, type FormControlControllerOptions } from './form-controller.js';
 import it from './locales/it.js';
 
 registerTranslation(it);
 
 export class FormControl extends BaseLocalizedComponent {
-  protected readonly formControlController = new FormControlController(this, {
+  protected readonly formControlController: FormControlController = new FormControlController(this, {
     assumeInteractionOn: ['it-input', 'it-blur', 'it-change'],
+    ...this.formControlOptions(),
   });
+
+  /**
+   * Options for the form controller. Override this instead of creating another controller: every controller
+   * listens to the form, so a second one submits the value twice.
+   */
+  // eslint-disable-next-line class-methods-use-this
+  protected formControlOptions(): Partial<FormControlControllerOptions> {
+    return {};
+  }
 
   // TODO: verificare se serve davvero con il fatto che usiamo form-controller
   // static formAssociated = true;

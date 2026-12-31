@@ -649,7 +649,7 @@ export const UploadConAvatar: Story = {
 
   // Recupera il file selezionato dall'utente per effettuare l'upload
   avatarStandard.addEventListener('it-change', (event) => {
-    const newAvatarFile = event.detail.files[0];
+    const newAvatarFile = event.detail.file;
     console.log('Nuovo avatar selezionato:', newAvatarFile);
   });
 </script>

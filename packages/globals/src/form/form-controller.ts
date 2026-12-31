@@ -258,6 +258,13 @@ export class FormControlController implements ReactiveController {
             });
           }
           break;
+        case 'it-upload-avatar':
+        case 'it-upload-drag-drop':
+          // value is the chosen File, null or (avatar only) the URL of the pre-filled image: only a File is submitted
+          if (value instanceof File) {
+            event.formData.append(name, value);
+          }
+          break;
         default:
           if (Array.isArray(value)) {
             (value as unknown[]).forEach((val) => {
