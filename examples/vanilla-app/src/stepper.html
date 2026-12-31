@@ -275,6 +275,9 @@
       if (stepper && notification) {
         const form = stepper.querySelector('form');
         if (form) {
+          // Invio in un campo invia il form: qui i dati si inviano solo alla conferma.
+          form.addEventListener('submit', (event) => event.preventDefault());
+
           const isFirstStepInvalid = (step) => step === 0 && !form.checkValidity();
 
           const handleFormChange = () => {

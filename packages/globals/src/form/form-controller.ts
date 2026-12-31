@@ -466,6 +466,40 @@ export class FormControlController implements ReactiveController {
     this.doAction('reset', submitter);
   }
 
+  /**
+   * Submits the form as a native text field does when Enter is pressed: through the form's submit button if there is
+   * one (nothing happens when it is disabled), otherwise only if this is the form's only text field.
+   */
+  implicitSubmit() {
+    // Not this.form: it can still be the old form after the control is moved out of it
+    const form = this.options.form(this.host);
+    if (!form) return;
+
+    // form.elements leaves out the image buttons
+    const imageButtons = Array.from(form.querySelectorAll<HTMLInputElement>('input[type="image"]'));
+    const elements = Array.from(form.elements) as HTMLInputElement[];
+    const button = [...elements, ...imageButtons].find(
+      (el) =>
+        (['button', 'it-button'].includes(el.localName) && el.type === 'submit') ||
+        (el.localName === 'input' && ['submit', 'image'].includes(el.type)),
+    );
+
+    if (button) {
+      if (button.disabled || button.matches(':disabled')) return;
+      // it-button submits when its inner button is clicked
+      (button.shadowRoot?.querySelector('button') ?? button).click();
+      return;
+    }
+
+    const notText = ['hidden', 'checkbox', 'radio', 'file', 'button', 'reset', 'range', 'color'];
+    const nativeFields = elements.filter((el) => el.localName === 'input' && !notText.includes(el.type));
+    // Looked up in the page and not in formCollections: every package bundles its own copy of it
+    const kitFields = Array.from(
+      (form.getRootNode() as ParentNode).querySelectorAll<FormControl>('it-input, it-autocomplete'),
+    ).filter((el) => this.options.form(el) === form && (el as any).type !== 'textarea');
+    if (nativeFields.length + kitFields.length <= 1) form.requestSubmit();
+  }
+
   /** Submits the form, triggering validation and form data injection. */
   submit(submitter?: HTMLInputElement | any) {
     // Calling form.submit() bypasses the submit event and constraint validation. To prevent this, we can inject a

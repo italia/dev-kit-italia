@@ -161,6 +161,17 @@ export class ItInput extends FormControl {
     super._handleInput(e);
   }
 
+  // On keypress, like a native field: it does not fire if the page cancels keydown, and the page can cancel it too
+  private _handleKeypress(e: KeyboardEvent) {
+    if (e.key !== 'Enter' || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    // Enter that confirms text being composed (e.g. Japanese); Safari only tells it with keyCode 229
+    if (e.isComposing || e.keyCode === 229) return;
+    // Wait a tick: listeners outside the component run after this one and may cancel the event
+    setTimeout(() => {
+      if (!e.defaultPrevented) this.formControlController.implicitSubmit();
+    });
+  }
+
   private _togglePasswordVisibility() {
     this._passwordVisible = !this._passwordVisible;
     if (this.inputElement) {
@@ -391,6 +402,7 @@ export class ItInput extends FormControl {
           ${setAttributes(this._ariaAttributes)}
           aria-describedby=${ifDefined(ariaDescribedBy || undefined)}
           aria-invalid=${ifDefined(invalid ? 'true' : undefined)}
+          @keypress=${this._handleKeypress}
           @input="${this._handleInput}"
           @blur=${this._handleBlur}
           @focus=${this._handleFocus}

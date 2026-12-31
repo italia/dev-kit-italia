@@ -116,7 +116,7 @@ Per un esempio completo, [approfondisci come funziona la validazione di un form 
 
 ## Validazione di un form nello step
 
-Se uno step contiene un form, puoi impedire il passaggio allo step successivo finché l'utente non ha completato tutti i campi obbligatori nel formato richiesto. Puoi farlo con due approcci, anche usandoli insieme.
+Se uno step contiene un form, puoi impedire il passaggio allo step successivo finché l'utente non ha completato tutti i campi obbligatori nel formato richiesto. Puoi farlo con due approcci, anche usandoli insieme. Premere Invio in un campo invia il form: se i dati devono essere inviati solo alla conferma, annulla l'evento `submit`.
 
 La validazione non blocca mai il pulsante *Indietro*: l'utente può sempre tornare allo step precedente.
 
@@ -142,6 +142,8 @@ Per mantenere lo stato del pulsante sincronizzato con la validità del form, asc
 ```js
 const stepper = document.querySelector('it-stepper');
 const form = stepper.querySelector('form');
+// Invio in un campo invia il form: qui i dati si inviano solo alla conferma.
+form.addEventListener('submit', (e) => e.preventDefault());
 
 // Il form è nel primo passo: solo lì l'avanzamento va bloccato.
 const nonValido = (step) => step === 0 && !form.checkValidity();
@@ -171,6 +173,8 @@ Per mostrare i messaggi di errore, verifica la validità del form con `checkVali
 ```js
 const stepper = document.querySelector('it-stepper');
 const form = stepper.querySelector('form');
+// Invio in un campo invia il form: qui i dati si inviano solo alla conferma.
+form.addEventListener('submit', (e) => e.preventDefault());
 
 stepper.addEventListener('it-stepper-change', (e) => {
   // Solo in avanti, e solo dal passo che contiene il form.
