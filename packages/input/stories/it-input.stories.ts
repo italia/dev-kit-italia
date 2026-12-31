@@ -296,6 +296,7 @@ export const EsempioInterattivo: Story = {
     ${renderComponent({
       ...params,
       type: 'email',
+      autocomplete: 'email',
       label: 'Campo email',
       name: 'email',
       id: 'exampleInputEmail',
@@ -310,6 +311,7 @@ export const EsempioInterattivo: Story = {
     ${renderComponent({
       ...params,
       type: 'tel',
+      autocomplete: 'tel',
       label: 'Campo telefonico',
       name: 'telefono',
       id: 'exampleInputTel',

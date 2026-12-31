@@ -13,7 +13,7 @@ export default function KitDemo() {
         Cliccami
       </it-button>
 
-      <it-input id="nome" type="text" name="nome">
+      <it-input id="nome" type="text" autocomplete="given-name" name="nome">
         <span slot="label">Nome</span>
       </it-input>
     </section>

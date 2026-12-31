@@ -13,9 +13,9 @@ registerTranslation(it);
   <h1>Input</h1>
 
   <it-input id="exampleInputText" type="text" name="testo"><span slot="label">Campo di testo</span></it-input>
-  <it-input id="exampleInputEmail" type="email" name="email"><span slot="label">Campo email</span></it-input>
+  <it-input id="exampleInputEmail" type="email" autocomplete="email" name="email"><span slot="label">Campo email</span></it-input>
   <it-input id="exampleInputNumber" type="number" name="number"><span slot="label">Campo numerico</span></it-input>
-  <it-input id="exampleInputTel" type="tel" name="telefono"><span slot="label">Campo telefonico</span></it-input>
+  <it-input id="exampleInputTel" type="tel" autocomplete="tel" name="telefono"><span slot="label">Campo telefonico</span></it-input>
   <it-input id="exampleInputTime" type="time" name="orario"><span slot="label">Campo orario</span></it-input>
   <it-input id="exampleInputDate" type="date" name="data"><span slot="label">Campo data</span></it-input>
   <it-input
@@ -43,6 +43,7 @@ registerTranslation(it);
   <it-input
     id="field-password-example"
     type="password"
+    autocomplete="new-password"
     name="field-password-example"
     support-text="Inserisci almeno 8 caratteri e alcuni caratteri speciali."
     minlength="8"
@@ -50,6 +51,7 @@ registerTranslation(it);
   <it-input
     id="field-password-strength-example"
     type="password"
+    autocomplete="new-password"
     name="field-password-strength-example"
     support-text="Inserisci almeno 8 caratteri e alcuni caratteri speciali."
     strength-meter

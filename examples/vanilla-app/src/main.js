@@ -255,6 +255,7 @@ if (appFooter) {
                 <it-input
                   slotted
                   type="text"
+                  autocomplete="email"
                   id="newsletter-email"
                   size="sm"
                   placeholder="Inserisci la tua email"

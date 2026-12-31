@@ -177,6 +177,7 @@ export default function Footer() {
                 <div className="form-group d-flex gap-1">
                   <it-input
                     type="text"
+                    autocomplete="email"
                     id="newsletter-email"
                     size="sm"
                     placeholder="Inserisci la tua email"

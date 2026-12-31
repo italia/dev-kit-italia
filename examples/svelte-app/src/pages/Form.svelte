@@ -34,15 +34,15 @@
 <h1>Form</h1>
 
 <form id="form" on:submit={handleSubmit}>
-  <it-input id="nome-basic" name="nome"><span slot="label">Nome</span></it-input>
-  <it-input id="cognome-basic" name="cognome"><span slot="label">Cognome</span></it-input>
-  <it-input id="email-basic" name="email" type="email" support-text="Inserisci la tua email" required>
+  <it-input id="nome-basic" name="nome" autocomplete="given-name"><span slot="label">Nome</span></it-input>
+  <it-input id="cognome-basic" name="cognome" autocomplete="family-name"><span slot="label">Cognome</span></it-input>
+  <it-input id="email-basic" name="email" type="email" autocomplete="email" support-text="Inserisci la tua email" required>
     <span slot="label">E-mail</span>
   </it-input>
   <it-input id="figli-basic" name="figli" type="number" support-text="Numero di figli" required min="0" max="10">
     <span slot="label">Numero di figli</span>
   </it-input>
-  <it-input id="telefono" name="telefono-basic" type="tel">
+  <it-input id="telefono" name="telefono-basic" type="tel" autocomplete="tel">
     <it-icon name="it-telephone" slot="prepend" size="sm"></it-icon>
     <span slot="label">Telefono</span>
   </it-input>
@@ -137,6 +137,7 @@
   <it-input
     id="field-password-example"
     type="password"
+    autocomplete="new-password"
     name="field-password-example"
     minlength="8"
     support-text="Inserisci almeno 8 caratteri e alcuni caratteri speciali."
@@ -147,6 +148,7 @@
   <it-input
     id="field-password-strength-example"
     type="password"
+    autocomplete="new-password"
     name="field-password-strength-example"
     minlength="8"
     support-text="Inserisci almeno 8 caratteri e alcuni caratteri speciali."
