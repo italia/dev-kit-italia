@@ -4,6 +4,11 @@ import { fixture, html, expect, elementUpdated } from '@open-wc/testing';
 import { type ItToggle } from '@italia/toggle';
 
 describe('<it-toggle>', () => {
+  it('should copy a value set as a property to the attribute', async () => {
+    const el = await fixture(html`<it-toggle .value=${'a'}><span slot="label">A</span></it-toggle>`);
+    expect(el.getAttribute('value')).to.equal('a');
+  });
+
   it('renders correctly with default props', async () => {
     const el: ItToggle = await fixture(html`<it-toggle><span slot="label">Accetto i termini</span></it-toggle>`);
     expect(el).shadowDom.to.exist;

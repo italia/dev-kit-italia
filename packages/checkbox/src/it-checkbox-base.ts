@@ -31,6 +31,10 @@ export class ItCheckboxBase extends FormControl {
   @property({ type: Boolean, reflect: true })
   checked = false;
 
+  /** The value submitted when the checkbox is checked. It is a fixed identifier, not typed text, so it stays in the HTML. */
+  @property({ reflect: true })
+  value = '';
+
   /** Draws checkboxes inline, side by side. */
   @property({ type: Boolean, reflect: true })
   inline = false;

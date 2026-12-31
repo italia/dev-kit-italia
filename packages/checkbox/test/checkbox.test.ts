@@ -4,6 +4,11 @@ import { fixture, html, expect, elementUpdated } from '@open-wc/testing';
 import { type ItCheckbox } from '@italia/checkbox';
 
 describe('<it-checkbox>', () => {
+  it('should copy a value set as a property to the attribute', async () => {
+    const el = await fixture(html`<it-checkbox .value=${'a'}><span slot="label">A</span></it-checkbox>`);
+    expect(el.getAttribute('value')).to.equal('a');
+  });
+
   it('renders correctly with default props', async () => {
     const el: ItCheckbox = await fixture(html`<it-checkbox><span slot="label">Accetto i termini</span></it-checkbox>`);
     expect(el).shadowDom.to.exist;
