@@ -21,6 +21,7 @@ export class ItCheckboxBase extends FormControl {
         const checkbox = control as ItCheckboxBase;
         checkbox.checked = Boolean(value);
       },
+      getInitial: (control: FormControl) => (control as ItCheckboxBase).checked,
     };
   }
 

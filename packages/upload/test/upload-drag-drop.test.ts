@@ -500,6 +500,10 @@ describe('<it-upload-drag-drop>', () => {
     const entries = new FormData(form).getAll('doc');
     expect(entries).to.have.length(1);
     expect(entries[0]).to.be.instanceOf(File);
+
+    form.reset();
+    await el.updateComplete;
+    expect(new FormData(form).has('doc')).to.equal(false);
   });
 
   it('lets the form go once a file is chosen after a blocked submit', async () => {

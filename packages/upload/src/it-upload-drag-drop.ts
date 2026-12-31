@@ -30,6 +30,10 @@ export class ItUploadDragDrop extends FormControl {
   protected override formControlOptions(): Partial<FormControlControllerOptions> {
     return {
       value: (el) => (el as ItUploadDragDrop)._currentFile,
+      // Only used on form reset
+      setValue: (el) => {
+        (el as ItUploadDragDrop).reset();
+      },
       assumeInteractionOn: ['it-change'],
     };
   }

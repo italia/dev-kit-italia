@@ -353,6 +353,10 @@ describe('<it-upload>', () => {
     const entries = fd.getAll('docs');
     expect(entries).to.have.length(1);
     expect((entries[0] as File).name).to.equal('submitted.pdf');
+
+    form.reset();
+    await el.updateComplete;
+    expect(new FormData(form).has('docs')).to.equal(false);
   });
 
   it('appends multiple files to FormData', async () => {

@@ -1047,6 +1047,7 @@ describe('ItAutocomplete', () => {
       await el.updateComplete;
 
       expect(el.value).to.equal('');
+      expect(input.value).to.equal('');
     });
   });
 

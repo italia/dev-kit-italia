@@ -181,4 +181,20 @@ describe('<it-rating>', () => {
     await form.querySelector('it-rating')!.updateComplete;
     expect(new FormData(form).getAll('voto')).to.deep.equal(['3']);
   });
+
+  it('should go back to its initial state on form reset', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form>
+        <it-rating name="voto" value="3">${createRatingItems('voto')}</it-rating>
+      </form>
+    `);
+    const el = form.querySelector('it-rating')!;
+    await el.updateComplete;
+    el.querySelectorAll<ItRatingItem>('it-rating-item')[0].click();
+    await el.updateComplete;
+    expect(new FormData(form).getAll('voto')).to.deep.equal(['1']);
+    form.reset();
+    await el.updateComplete;
+    expect(new FormData(form).getAll('voto')).to.deep.equal(['3']);
+  });
 });

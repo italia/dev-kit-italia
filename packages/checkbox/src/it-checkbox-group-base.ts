@@ -42,6 +42,11 @@ export class ItCheckboxGroupBase extends FormControl {
       // La validità è gestita da noi con checkValidity di gruppo
       checkValidity: (control: FormControl) => (control as ItCheckboxGroupBase).checkValidity(),
       reportValidity: (control: FormControl) => (control as ItCheckboxGroupBase).reportValidity(),
+      // Le checkbox selezionate all'inizio, anche se lo sono con il loro attributo checked e non con il value del gruppo
+      getInitial: (control: FormControl) => {
+        const selected = (control as ItCheckboxGroupBase).checkboxes.filter((cb) => cb.checked);
+        return selected.length ? JSON.stringify(selected.map((cb) => cb.value || 'true')) : control.value;
+      },
       // Ascoltiamo l'input su tutti i cambi di stato delle checkbox
       assumeInteractionOn: ['it-change'],
     };

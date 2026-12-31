@@ -25,6 +25,11 @@ export class ItUpload extends FormControl {
   protected override formControlOptions(): Partial<FormControlControllerOptions> {
     return {
       value: (el) => (el as ItUpload)._files.map((f) => f._raw),
+      // Only used on form reset
+      setValue: (el) => {
+        // eslint-disable-next-line no-param-reassign
+        (el as ItUpload)._files = [];
+      },
       assumeInteractionOn: ['it-change'],
     };
   }

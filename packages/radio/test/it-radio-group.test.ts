@@ -675,4 +675,22 @@ describe('<it-radio-group>', () => {
     await form.querySelector('it-radio-group')!.updateComplete;
     expect(new FormData(form).getAll('test')).to.deep.equal(['2']);
   });
+
+  it('should go back to its initial state on form reset', async () => {
+    const form = await fixture<HTMLFormElement>(
+      html`<form>
+        <it-radio-group name="r"
+          ><it-radio value="1"><span slot="label">1</span></it-radio
+          ><it-radio value="2" checked><span slot="label">2</span></it-radio></it-radio-group
+        >
+      </form>`,
+    );
+    const el = form.querySelector('it-radio-group')!;
+    await el.updateComplete;
+    el.value = '1';
+    await el.updateComplete;
+    form.reset();
+    await el.updateComplete;
+    expect(new FormData(form).getAll('r')).to.deep.equal(['2']);
+  });
 });
