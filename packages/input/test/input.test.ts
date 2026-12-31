@@ -52,6 +52,23 @@ describe('<it-input>', () => {
     expect(autocompleteOf('own')).to.equal('email');
   });
 
+  // Un limite di -1 non è HTML valido e impedisce a Safari di compilare le credenziali salvate
+  it('should write minlength and maxlength only when set', async () => {
+    const limitsOf = async (content: ReturnType<typeof html>) => {
+      const el = await fixture<ItInput>(content);
+      const field = el.shadowRoot!.querySelector('input, textarea')!;
+      return [field.getAttribute('minlength'), field.getAttribute('maxlength')];
+    };
+    const label = html`<span slot="label">Test</span>`;
+    expect(await limitsOf(html`<it-input name="a">${label}</it-input>`)).to.deep.equal([null, null]);
+    expect(await limitsOf(html`<it-input name="a" type="textarea">${label}</it-input>`)).to.deep.equal([null, null]);
+    expect(await limitsOf(html`<it-input name="a" type="password">${label}</it-input>`)).to.deep.equal(['8', null]);
+    expect(await limitsOf(html`<it-input name="a" minlength="2" maxlength="5">${label}</it-input>`)).to.deep.equal([
+      '2',
+      '5',
+    ]);
+  });
+
   // Validazione (required)
   it('should mark the input as invalid if required and empty', async () => {
     const el = await fixture<ItInput>(
