@@ -19,6 +19,26 @@ describe('<it-input>', () => {
     expect(el.shadowRoot?.querySelector('input')?.value).to.equal('ciao');
   });
 
+  // Lo scopo del campo si può dichiarare (#646, WCAG 1.3.5)
+  it('should pass autocomplete to the inner input and textarea', async () => {
+    const el = await fixture<ItInput>(
+      html`<it-input type="email" autocomplete="email" name="test"><span slot="label">Test</span></it-input>`,
+    );
+    expect(el.shadowRoot!.querySelector('input')!.getAttribute('autocomplete')).to.equal('email');
+
+    const area = await fixture<ItInput>(
+      html`<it-input type="textarea" autocomplete="street-address" name="test"
+        ><span slot="label">Test</span></it-input
+      >`,
+    );
+    expect(area.shadowRoot!.querySelector('textarea')!.getAttribute('autocomplete')).to.equal('street-address');
+  });
+
+  it('should set autocomplete to off when not set', async () => {
+    const el = await fixture<ItInput>(html`<it-input name="test"><span slot="label">Test</span></it-input>`);
+    expect(el.shadowRoot!.querySelector('input')!.getAttribute('autocomplete')).to.equal('off');
+  });
+
   // Validazione (required)
   it('should mark the input as invalid if required and empty', async () => {
     const el = await fixture<ItInput>(

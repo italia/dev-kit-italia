@@ -40,6 +40,13 @@ export class ItInput extends FormControl {
   @property()
   size?: Sizes;
 
+  /**
+   * Purpose of the field, passed to the inner control: it lets browsers and assistive technologies recognise it
+   * (e.g. `email`, `current-password`). Takes the same values as the native attribute.
+   */
+  @property({ type: String })
+  autocomplete?: string;
+
   /** If you want number-input to be adaptive in width */
   @property({ type: Boolean })
   adaptive = false;
@@ -367,6 +374,7 @@ export class ItInput extends FormControl {
           ?required=${this.required}
           minlength=${ifDefined(this.minlength)}
           maxlength=${ifDefined(this.maxlength)}
+          autocomplete=${ifDefined((this.autocomplete || undefined) as AutoFill | undefined)}
           pattern=${ifDefined(this.pattern)}
           ?formNoValidate=${this.customValidation}
           .value="${live(this.value)}"
@@ -402,7 +410,7 @@ export class ItInput extends FormControl {
           min=${ifDefined(this.min)}
           max=${ifDefined(this.max)}
           step=${ifDefined(this.step as number)}
-          autocomplete="off"
+          autocomplete=${this.autocomplete || 'off'}
           pattern=${ifDefined(this.pattern)}
           ?formNoValidate=${this.customValidation}
           .value="${live(this.value)}"
