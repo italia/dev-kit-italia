@@ -77,4 +77,17 @@ describe('<it-toggle>', () => {
 
     console.warn = originalWarn;
   });
+
+  it('should keep its value after a form reset', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form>
+        <it-toggle name="scelta" value="a"><span slot="label">A</span></it-toggle>
+      </form>
+    `);
+    const el = form.querySelector('it-toggle')!;
+    form.reset();
+    el.checked = true;
+    await el.updateComplete;
+    expect(new FormData(form).getAll('scelta')).to.deep.equal(['a']);
+  });
 });

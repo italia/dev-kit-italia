@@ -1,4 +1,4 @@
-import { setAttributes, FormControl, FormControlController } from '@italia/globals';
+import { setAttributes, FormControl, type FormControlControllerOptions } from '@italia/globals';
 
 // import { registerTranslation } from '@italia/i18n';
 import { html } from 'lit';
@@ -12,14 +12,17 @@ import styles from './checkbox.scss';
 export class ItCheckboxBase extends FormControl {
   static styles = styles;
 
-  protected readonly formControlController: FormControlController = new FormControlController(this, {
-    value: (control: FormControl) =>
-      (control as ItCheckboxBase).checked ? (control as ItCheckboxBase).value || 'true' : undefined,
-    setValue: (control: FormControl, value: unknown) => {
-      const checkbox = control as ItCheckboxBase;
-      checkbox.checked = Boolean(value);
-    },
-  });
+  // eslint-disable-next-line class-methods-use-this
+  protected override formControlOptions(): Partial<FormControlControllerOptions> {
+    return {
+      value: (control: FormControl) =>
+        (control as ItCheckboxBase).checked ? (control as ItCheckboxBase).value || 'true' : undefined,
+      setValue: (control: FormControl, value: unknown) => {
+        const checkbox = control as ItCheckboxBase;
+        checkbox.checked = Boolean(value);
+      },
+    };
+  }
 
   /**
    * The type of input. Works the same as a native `<input>` element, but only a subset of types are supported. Defaults

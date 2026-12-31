@@ -1,4 +1,4 @@
-import { FormControl, FormControlController } from '@italia/globals';
+import { FormControl, type FormControlControllerOptions } from '@italia/globals';
 import { html, PropertyValues } from 'lit';
 import { property, queryAssignedElements, state } from 'lit/decorators.js';
 import { when } from 'lit/directives/when.js';
@@ -31,20 +31,21 @@ export class ItCheckboxGroupBase extends FormControl {
   private _label!: HTMLElement[];
 
   // Override del controller per usare le funzioni di validazione di gruppo
-  protected override readonly formControlController: FormControlController = new FormControlController(this, {
-    // Il valore è un array dei valori delle checkbox selezionate
-    value: (control: FormControl) =>
-      (control as ItCheckboxGroupBase).checkboxes.filter((cb) => cb.checked).map((cb) => cb.value || 'true'),
-    // Il name è quello del gruppo
-    name: (control: FormControl) => (control as ItCheckboxGroupBase).name,
-    // La validità è gestita da noi con checkValidity di gruppo
-    checkValidity: (control: FormControl) => (control as ItCheckboxGroupBase).checkValidity(),
-    reportValidity: (control: FormControl) => (control as ItCheckboxGroupBase).reportValidity(),
-    // Non implementiamo setValue qui, gestito dalle singole checkbox
-    setValue: () => {},
-    // Ascoltiamo l'input su tutti i cambi di stato delle checkbox
-    assumeInteractionOn: ['it-change'],
-  });
+  // eslint-disable-next-line class-methods-use-this
+  protected override formControlOptions(): Partial<FormControlControllerOptions> {
+    return {
+      // Il valore è un array dei valori delle checkbox selezionate
+      value: (control: FormControl) =>
+        (control as ItCheckboxGroupBase).checkboxes.filter((cb) => cb.checked).map((cb) => cb.value || 'true'),
+      // Il name è quello del gruppo
+      name: (control: FormControl) => (control as ItCheckboxGroupBase).name,
+      // La validità è gestita da noi con checkValidity di gruppo
+      checkValidity: (control: FormControl) => (control as ItCheckboxGroupBase).checkValidity(),
+      reportValidity: (control: FormControl) => (control as ItCheckboxGroupBase).reportValidity(),
+      // Ascoltiamo l'input su tutti i cambi di stato delle checkbox
+      assumeInteractionOn: ['it-change'],
+    };
+  }
 
   // Questo state servirà per forzare il re-render del messaggio di errore
   @state()

@@ -147,4 +147,27 @@ describe('<it-checkbox-group> integration with FormData', () => {
     const values = fd.getAll('fruits');
     expect(values).to.have.members(['apple', 'banana']);
   });
+
+  it('should be empty after a form reset and stay so when it syncs its checkboxes again', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form>
+        <it-checkbox-group name="fruits" required>
+          <it-checkbox value="apple"><span slot="label">Apple</span></it-checkbox>
+          <it-checkbox value="banana"><span slot="label">Banana</span></it-checkbox>
+        </it-checkbox-group>
+      </form>
+    `);
+    const el = form.querySelector('it-checkbox-group')!;
+    el.checkboxes[0].click();
+    await elementUpdated(el);
+    expect(new FormData(form).getAll('fruits')).to.deep.equal(['apple']);
+
+    form.reset();
+    await elementUpdated(el);
+    expect(el.validity.valid).to.equal(false);
+
+    el.inline = true;
+    await elementUpdated(el);
+    expect(new FormData(form).has('fruits')).to.equal(false);
+  });
 });
