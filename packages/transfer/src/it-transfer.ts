@@ -1,6 +1,6 @@
 /* eslint-disable lit-a11y/anchor-is-valid */
 /* eslint-disable lit-a11y/no-aria-slot */
-import { FormControl, FormControlController, dispatchCancelable } from '@italia/globals';
+import { FormControl, type FormControlControllerOptions, dispatchCancelable } from '@italia/globals';
 import { registerTranslation } from '@italia/i18n';
 import { html } from 'lit';
 import { customElement, property, queryAssignedElements, state } from 'lit/decorators.js';
@@ -27,17 +27,18 @@ registerTranslation(it);
 export class ItTransfer extends FormControl {
   static styles = styles;
 
-  protected override readonly formControlController: FormControlController = new FormControlController(this, {
-    value: (control) => (control as ItTransfer).value,
-    name: (control) => (control as ItTransfer).name,
-    checkValidity: (control) => (control as ItTransfer).checkValidity(),
-    reportValidity: (control) => (control as ItTransfer).reportValidity(),
-    setValue: (control, val) => {
-      const t = control as ItTransfer;
-      t._setFromFormValue(val as string);
-    },
-    assumeInteractionOn: ['it-change'],
-  });
+  // eslint-disable-next-line class-methods-use-this
+  protected override formControlOptions(): Partial<FormControlControllerOptions> {
+    return {
+      value: (control) => (control as ItTransfer).value,
+      name: (control) => (control as ItTransfer).name,
+      checkValidity: (control) => (control as ItTransfer).checkValidity(),
+      reportValidity: (control) => (control as ItTransfer).reportValidity(),
+      // Only used on form reset
+      setValue: (control) => (control as ItTransfer).reset(),
+      assumeInteractionOn: ['it-change'],
+    };
+  }
 
   /** Override i18n label for the source (left) list header. */
   @property({ type: String, attribute: 'source-label' })
@@ -121,21 +122,6 @@ export class ItTransfer extends FormControl {
     }
     if (this.customValidation) {
       this.validationMessage = this.validationText ?? '';
-    }
-  }
-
-  private _setFromFormValue(val: string) {
-    if (!val) return;
-    try {
-      const targetValues: string[] = JSON.parse(val);
-      const all = [...this._sourceItems, ...this._targetItems];
-      this._targetItems = all.filter((i) => targetValues.includes(i.value));
-      this._sourceItems = all.filter((i) => !targetValues.includes(i.value));
-      this._sourceChecked = new Set();
-      this._targetChecked = new Set();
-      this._syncValue();
-    } catch {
-      // ignore malformed values
     }
   }
 
