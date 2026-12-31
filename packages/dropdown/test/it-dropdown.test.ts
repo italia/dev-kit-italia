@@ -137,8 +137,23 @@ describe('<it-dropdown>', () => {
       expect(getTrigger(el).getAttribute('aria-haspopup')).to.equal('menu');
       const menu = getMenu(el);
       expect(menu.hasAttribute('role')).to.be.false;
-      expect(menu.getAttribute('aria-labelledby')).to.equal(getTrigger(el).getAttribute('id'));
-      expect(el.shadowRoot!.querySelector('ul.link-list')!.getAttribute('role')).to.equal('menu');
+      expect(menu.hasAttribute('aria-labelledby')).to.be.false;
+      const list = el.shadowRoot!.querySelector('ul.link-list')!;
+      expect(list.getAttribute('role')).to.equal('menu');
+      expect(list.getAttribute('aria-labelledby')).to.equal(getTrigger(el).getAttribute('id'));
+    });
+
+    it('does not name the list of links', async () => {
+      const el = await fixture<ItDropdown>(
+        html`<it-dropdown label="Servizi" it-menu-group>
+          <it-dropdown-item href="#">Anagrafe</it-dropdown-item>
+        </it-dropdown>`,
+      );
+      await settle(el);
+
+      const list = el.shadowRoot!.querySelector('ul.link-list')!;
+      expect(list.getAttribute('role')).to.equal('list');
+      expect(list.hasAttribute('aria-labelledby')).to.be.false;
     });
 
     it('sets correct role attributes based on role property', async () => {
