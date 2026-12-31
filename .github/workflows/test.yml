@@ -24,6 +24,9 @@ jobs:
       - name: Test
         run: pnpm test
 
+      - name: Check that the published packages can be imported
+        run: pnpm check:packages
+
       - name: Upload coverage
         uses: codecov/codecov-action@v4
         with:
