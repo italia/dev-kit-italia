@@ -34,9 +34,22 @@ describe('<it-input>', () => {
     expect(area.shadowRoot!.querySelector('textarea')!.getAttribute('autocomplete')).to.equal('street-address');
   });
 
-  it('should set autocomplete to off when not set', async () => {
+  it('should leave autocomplete to the browser when not set', async () => {
     const el = await fixture<ItInput>(html`<it-input name="test"><span slot="label">Test</span></it-input>`);
-    expect(el.shadowRoot!.querySelector('input')!.getAttribute('autocomplete')).to.equal('off');
+    expect(el.shadowRoot!.querySelector('input')!.hasAttribute('autocomplete')).to.equal(false);
+  });
+
+  it('should follow autocomplete="off" on the form when not set', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form autocomplete="off">
+        <it-input name="inherits"><span slot="label">Test</span></it-input>
+        <it-input name="own" autocomplete="email"><span slot="label">Test</span></it-input>
+      </form>
+    `);
+    const autocompleteOf = (name: string) =>
+      form.querySelector(`[name="${name}"]`)!.shadowRoot!.querySelector('input')!.getAttribute('autocomplete');
+    expect(autocompleteOf('inherits')).to.equal('off');
+    expect(autocompleteOf('own')).to.equal('email');
   });
 
   // Validazione (required)

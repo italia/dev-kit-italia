@@ -43,7 +43,7 @@ Per fornire istruzioni o indicazioni che rimangono visibili durante la compilazi
 
 ## Compilazione automatica
 
-Per i campi che chiedono dati personali (nome, email, telefono, password), imposta `autocomplete` con il valore che descrive lo scopo del campo, ad esempio `name`, `email`, `tel`, `current-password` o `new-password` ([elenco completo dei valori](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill)). Il browser e le tecnologie assistive riconoscono così il campo e possono proporre i dati salvati; è necessario per soddisfare il criterio WCAG 1.3.5 (Identificare lo scopo degli input). Se l'attributo non è presente, la compilazione automatica è disattivata (`autocomplete="off"`), tranne con `type="textarea"`, dove decide il browser.
+Per i campi che chiedono dati personali (nome, email, telefono, password), imposta `autocomplete` con il valore che descrive lo scopo del campo, ad esempio `name`, `email`, `tel`, `current-password` o `new-password` ([elenco completo dei valori](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill)). Il browser e le tecnologie assistive riconoscono così il campo e possono proporre i dati salvati; è necessario per soddisfare il criterio WCAG 1.3.5 (Identificare lo scopo degli input). Se l'attributo non è presente, decide il browser; per disattivare la compilazione automatica usa `autocomplete="off"`.
 
 <Canvas of={Stories.Autocompletamento} />
 
