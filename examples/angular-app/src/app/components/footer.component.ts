@@ -137,6 +137,7 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
                   <it-input
                     slotted
                     type="text"
+                    autocomplete="email"
                     id="newsletter-email"
                     size="sm"
                     placeholder="Inserisci la tua email"

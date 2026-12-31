@@ -3,6 +3,11 @@ import { ItAutocomplete, AutocompleteOption } from '../src/it-autocomplete.js';
 import '@italia/autocomplete';
 
 describe('ItAutocomplete', () => {
+  it('keeps the browser suggestions off, they would cover the list', async () => {
+    const el = await fixture(html`<it-autocomplete name="test"><span slot="label">Test</span></it-autocomplete>`);
+    expect(el.shadowRoot!.querySelector('input')!.getAttribute('autocomplete')).to.equal('off');
+  });
+
   it('renders with default properties', async () => {
     const el = await fixture<ItAutocomplete>(html`
       <it-autocomplete>

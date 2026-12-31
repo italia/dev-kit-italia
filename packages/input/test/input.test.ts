@@ -19,6 +19,56 @@ describe('<it-input>', () => {
     expect(el.shadowRoot?.querySelector('input')?.value).to.equal('ciao');
   });
 
+  // Lo scopo del campo si può dichiarare (#646, WCAG 1.3.5)
+  it('should pass autocomplete to the inner input and textarea', async () => {
+    const el = await fixture<ItInput>(
+      html`<it-input type="email" autocomplete="email" name="test"><span slot="label">Test</span></it-input>`,
+    );
+    expect(el.shadowRoot!.querySelector('input')!.getAttribute('autocomplete')).to.equal('email');
+
+    const area = await fixture<ItInput>(
+      html`<it-input type="textarea" autocomplete="street-address" name="test"
+        ><span slot="label">Test</span></it-input
+      >`,
+    );
+    expect(area.shadowRoot!.querySelector('textarea')!.getAttribute('autocomplete')).to.equal('street-address');
+  });
+
+  it('should leave autocomplete to the browser when not set', async () => {
+    const el = await fixture<ItInput>(html`<it-input name="test"><span slot="label">Test</span></it-input>`);
+    expect(el.shadowRoot!.querySelector('input')!.hasAttribute('autocomplete')).to.equal(false);
+  });
+
+  it('should follow autocomplete="off" on the form when not set', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form autocomplete="off">
+        <it-input name="inherits"><span slot="label">Test</span></it-input>
+        <it-input name="own" autocomplete="email"><span slot="label">Test</span></it-input>
+      </form>
+    `);
+    const autocompleteOf = (name: string) =>
+      form.querySelector(`[name="${name}"]`)!.shadowRoot!.querySelector('input')!.getAttribute('autocomplete');
+    expect(autocompleteOf('inherits')).to.equal('off');
+    expect(autocompleteOf('own')).to.equal('email');
+  });
+
+  // Un limite di -1 non è HTML valido e impedisce a Safari di compilare le credenziali salvate
+  it('should write minlength and maxlength only when set', async () => {
+    const limitsOf = async (content: ReturnType<typeof html>) => {
+      const el = await fixture<ItInput>(content);
+      const field = el.shadowRoot!.querySelector('input, textarea')!;
+      return [field.getAttribute('minlength'), field.getAttribute('maxlength')];
+    };
+    const label = html`<span slot="label">Test</span>`;
+    expect(await limitsOf(html`<it-input name="a">${label}</it-input>`)).to.deep.equal([null, null]);
+    expect(await limitsOf(html`<it-input name="a" type="textarea">${label}</it-input>`)).to.deep.equal([null, null]);
+    expect(await limitsOf(html`<it-input name="a" type="password">${label}</it-input>`)).to.deep.equal(['8', null]);
+    expect(await limitsOf(html`<it-input name="a" minlength="2" maxlength="5">${label}</it-input>`)).to.deep.equal([
+      '2',
+      '5',
+    ]);
+  });
+
   // Validazione (required)
   it('should mark the input as invalid if required and empty', async () => {
     const el = await fixture<ItInput>(

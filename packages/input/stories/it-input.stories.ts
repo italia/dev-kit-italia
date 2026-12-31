@@ -29,6 +29,7 @@ interface InputProps {
   readonly: boolean;
   plaintext: boolean;
   placeholder: string;
+  autocomplete: string;
   supportText: string;
   labelHidden: boolean;
   size: Sizes;
@@ -59,6 +60,7 @@ const renderComponent = (params: any) =>
     ?readonly="${params.readonly}"
     ?plaintext="${params.plaintext}"
     placeholder="${ifDefined(params.placeholder || undefined)}"
+    autocomplete="${ifDefined(params.autocomplete || undefined)}"
     support-text="${ifDefined(params.supportText || undefined)}"
     ?label-hidden="${params.labelHidden}"
     size="${ifDefined(params.size || undefined)}"
@@ -98,6 +100,7 @@ const meta = {
     readonly: false,
     plaintext: false,
     placeholder: '',
+    autocomplete: '',
     supportText: '',
     labelHidden: false,
     size: undefined,
@@ -203,6 +206,11 @@ const meta = {
       control: 'text',
       description: 'Testo segnaposto',
     },
+    autocomplete: {
+      control: 'text',
+      description:
+        'Scopo del campo, passato al campo interno: permette al browser di proporre i dati salvati (ad esempio `email` o `current-password`).',
+    },
     supportText: {
       name: 'support-text',
       control: 'text',
@@ -288,6 +296,7 @@ export const EsempioInterattivo: Story = {
     ${renderComponent({
       ...params,
       type: 'email',
+      autocomplete: 'email',
       label: 'Campo email',
       name: 'email',
       id: 'exampleInputEmail',
@@ -302,6 +311,7 @@ export const EsempioInterattivo: Story = {
     ${renderComponent({
       ...params,
       type: 'tel',
+      autocomplete: 'tel',
       label: 'Campo telefonico',
       name: 'telefono',
       id: 'exampleInputTel',
@@ -503,6 +513,7 @@ export const Password: Story = {
   args: {
     type: 'password',
     label: 'Campo password',
+    autocomplete: 'new-password',
     supportText: 'Inserisci almeno 8 caratteri e alcuni caratteri speciali.',
     minlength: 8,
   },
@@ -618,6 +629,38 @@ document.querySelector('it-input#event-input-example').addEventListener('it-inpu
     </script>
     ${renderComponent({
       ...params,
+    })}
+  `,
+};
+
+export const Autocompletamento: Story = {
+  ...meta,
+  name: 'Compilazione automatica',
+  tags: ['!dev'],
+  render: (params) => html`
+    ${renderComponent({
+      ...params,
+      type: 'text',
+      label: 'Nome',
+      name: 'name',
+      id: 'autocomplete-name',
+      autocomplete: 'name',
+    })}
+    ${renderComponent({
+      ...params,
+      type: 'email',
+      label: 'Email',
+      name: 'email',
+      id: 'autocomplete-email',
+      autocomplete: 'email',
+    })}
+    ${renderComponent({
+      ...params,
+      type: 'tel',
+      label: 'Telefono',
+      name: 'tel',
+      id: 'autocomplete-tel',
+      autocomplete: 'tel',
     })}
   `,
 };

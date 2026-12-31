@@ -17,7 +17,7 @@
   <span slot="label">Campo di testo</span>
 </it-input>
 
-<it-input id="exampleInputEmail" type="email" name="email">
+<it-input id="exampleInputEmail" type="email" autocomplete="email" name="email">
   <span slot="label">Campo email</span>
 </it-input>
 
@@ -43,7 +43,7 @@
   <span slot="label">Campo numerico adattivo</span>
 </it-input>
 
-<it-input id="exampleInputTel" type="tel" name="telefono">
+<it-input id="exampleInputTel" type="tel" autocomplete="tel" name="telefono">
   <span slot="label">Campo telefonico</span>
 </it-input>
 
@@ -83,6 +83,7 @@
 <it-input
   id="field-password-example"
   type="password"
+  autocomplete="new-password"
   name="field-password-example"
   support-text="Inserisci almeno 8 caratteri e alcuni caratteri speciali."
   minlength="8"
@@ -93,6 +94,7 @@
 <it-input
   id="field-password-strength-example"
   type="password"
+  autocomplete="new-password"
   name="field-password-strength-example"
   support-text="Inserisci almeno 8 caratteri e alcuni caratteri speciali."
   strength-meter={true}

@@ -40,6 +40,13 @@ export class ItInput extends FormControl {
   @property()
   size?: Sizes;
 
+  /**
+   * Purpose of the field, passed to the inner control: it lets browsers and assistive technologies recognise it
+   * (e.g. `email`, `current-password`). Takes the same values as the native attribute.
+   */
+  @property({ type: String })
+  autocomplete?: string;
+
   /** If you want number-input to be adaptive in width */
   @property({ type: Boolean })
   adaptive = false;
@@ -329,6 +336,18 @@ export class ItInput extends FormControl {
     return nothing;
   }
 
+  // -1 means no limit: written in the HTML it is not valid, and Safari no longer fills in a saved login
+  // eslint-disable-next-line class-methods-use-this
+  private _limit(length?: number): number | undefined {
+    return length !== undefined && length >= 0 ? length : undefined;
+  }
+
+  // A native field takes autocomplete="off" from its form: the inner one, in the shadow DOM, cannot see it
+  private get _autocomplete(): AutoFill | undefined {
+    const formIsOff = this.getForm()?.getAttribute('autocomplete')?.toLowerCase() === 'off';
+    return (this.autocomplete || (formIsOff ? 'off' : undefined)) as AutoFill | undefined;
+  }
+
   private _renderInput(supportTextId: string, invalid: boolean, validityMessage: string, showValidation: boolean) {
     const ariaDescribedBy = this.composeClass(
       this.supportText?.length > 0 ? supportTextId : '',
@@ -365,8 +384,9 @@ export class ItInput extends FormControl {
           ?disabled=${this.disabled}
           ?readonly=${this.readonly}
           ?required=${this.required}
-          minlength=${ifDefined(this.minlength)}
-          maxlength=${ifDefined(this.maxlength)}
+          minlength=${ifDefined(this._limit(this.minlength))}
+          maxlength=${ifDefined(this._limit(this.maxlength))}
+          autocomplete=${ifDefined(this._autocomplete)}
           pattern=${ifDefined(this.pattern)}
           ?formNoValidate=${this.customValidation}
           .value="${live(this.value)}"
@@ -397,12 +417,12 @@ export class ItInput extends FormControl {
           ?disabled=${this.disabled}
           ?readonly=${this.readonly}
           ?required=${this.required}
-          minlength=${ifDefined(this.minlength)}
-          maxlength=${ifDefined(this.maxlength)}
+          minlength=${ifDefined(this._limit(this.minlength))}
+          maxlength=${ifDefined(this._limit(this.maxlength))}
           min=${ifDefined(this.min)}
           max=${ifDefined(this.max)}
           step=${ifDefined(this.step as number)}
-          autocomplete="off"
+          autocomplete=${ifDefined(this._autocomplete)}
           pattern=${ifDefined(this.pattern)}
           ?formNoValidate=${this.customValidation}
           .value="${live(this.value)}"

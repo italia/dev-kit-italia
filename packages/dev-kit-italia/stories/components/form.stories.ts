@@ -26,34 +26,34 @@ export const DimensionamentoColonne: Story = {
   render: () =>
     html`<form>
       <div class="row">
-        <it-input class="col-md-6" id="nome">
+        <it-input class="col-md-6" id="nome" autocomplete="given-name">
           <span slot="label">Nome</span>
         </it-input>
-        <it-input class="col-md-6" id="cognome">
+        <it-input class="col-md-6" id="cognome" autocomplete="family-name">
           <span slot="label">Cognome</span>
         </it-input>
       </div>
       <div class="row">
-        <it-input class="col" id="indirizzo">
+        <it-input class="col" id="indirizzo" autocomplete="address-line1">
           <span slot="label">Indirizzo</span>
         </it-input>
       </div>
       <div class="row">
-        <it-input class="col-md-6" id="comune">
+        <it-input class="col-md-6" id="comune" autocomplete="address-level2">
           <span slot="label">Comune</span>
         </it-input>
-        <it-input class="col-md" id="provincia">
+        <it-input class="col-md" id="provincia" autocomplete="address-level1">
           <span slot="label">Provincia</span>
         </it-input>
-        <it-input class="col-md" id="cap">
+        <it-input class="col-md" id="cap" autocomplete="postal-code">
           <span slot="label">CAP</span>
         </it-input>
       </div>
       <div class="row">
-        <it-input class="col-md-6" id="email" type="email">
+        <it-input class="col-md-6" id="email" type="email" autocomplete="email">
           <span slot="label">E-mail</span>
         </it-input>
-        <it-input class="col-md-6" id="password" type="password">
+        <it-input class="col-md-6" id="password" type="password" autocomplete="new-password">
           <span slot="label">Password</span>
         </it-input>
       </div>
@@ -72,10 +72,16 @@ export const Autodimensionamento: Story = {
   render: () =>
     html` <form>
       <div class="row">
-        <it-input class="col-md-6 col-lg-auto" id="nome" label-hidden placeholder="Nome e cognome">
+        <it-input class="col-md-6 col-lg-auto" id="nome" autocomplete="name" label-hidden placeholder="Nome e cognome">
           <span slot="label">Nome e cognome</span>
         </it-input>
-        <it-input class="col-md-6 col-lg-auto" id="username" label-hidden placeholder="Username">
+        <it-input
+          class="col-md-6 col-lg-auto"
+          id="username"
+          autocomplete="username"
+          label-hidden
+          placeholder="Username"
+        >
           <span slot="label">Username</span><span slot="icon">@</span>
         </it-input>
         <div class="col-6 col-md-3 col-lg-auto">
@@ -101,11 +107,12 @@ export const Validazione: Story = {
   render: () =>
     html` <form action="/prova">
       <div class="row">
-        <it-input class="col-md-6" id="email" type="email" placeholder="Validazione predefinita">
+        <it-input class="col-md-6" id="email" type="email" autocomplete="email" placeholder="Validazione predefinita">
           <span slot="label">E-mail</span>
         </it-input>
         <it-input
           class="col-md-6"
+          autocomplete="username"
           id="username"
           custom-validation
           validity-message="Username obbligatorio"
@@ -194,13 +201,20 @@ export const EsempioJustValidate: Story = {
       </script>
 
       <form id="form-validation-example">
-        <it-input id="nome" name="nome">
+        <it-input id="nome" name="nome" autocomplete="given-name">
           <span slot="label">Nome</span>
         </it-input>
-        <it-input id="cognome" name="cognome">
+        <it-input id="cognome" name="cognome" autocomplete="family-name">
           <span slot="label">Cognome</span>
         </it-input>
-        <it-input id="email" name="email" type="email" support-text="Inserisci la tua email" custom-validation>
+        <it-input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          support-text="Inserisci la tua email"
+          custom-validation
+        >
           <span slot="label">E-mail</span>
         </it-input>
         <it-input

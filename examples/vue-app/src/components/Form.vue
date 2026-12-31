@@ -38,16 +38,16 @@ const handleSubmit = (e) => {
     <it-input id="nome" name="nome">
       <span slot="label">Nome</span>
     </it-input>
-    <it-input id="cognome" name="cognome">
+    <it-input id="cognome" name="cognome" autocomplete="family-name">
       <span slot="label">Cognome</span>
     </it-input>
-    <it-input id="email" name="email" type="email" support-text="Inserisci la tua email">
+    <it-input id="email" name="email" type="email" autocomplete="email" support-text="Inserisci la tua email">
       <span slot="label">E-mail</span>
     </it-input>
     <it-input id="figli" name="figli" type="number" support-text="Numero di figli" required min="0" max="10">
       <span slot="label">Numero di figli</span>
     </it-input>
-    <it-input id="telefono" name="telefono" type="tel">
+    <it-input id="telefono" name="telefono" type="tel" autocomplete="tel">
       <it-icon name="it-telephone" slot="prepend" size="sm"></it-icon>
       <span slot="label">Telefono</span>
     </it-input>
@@ -142,6 +142,7 @@ const handleSubmit = (e) => {
     <it-input
       id="field-password-example"
       type="password"
+      autocomplete="new-password"
       name="field-password-example"
       minlength="8"
       support-text="Inserisci almeno 8 caratteri e alcuni caratteri speciali." required>
@@ -150,6 +151,7 @@ const handleSubmit = (e) => {
     <it-input
       id="field-password-strength-example"
       type="password"
+      autocomplete="new-password"
       name="field-password-strength-example"
       minlength="8"
       support-text="Inserisci almeno 8 caratteri e alcuni caratteri speciali."
