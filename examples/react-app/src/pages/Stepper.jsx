@@ -79,7 +79,7 @@ const StepperFormValidation = () => {
         <it-stepper-step icon="it-pencil">
           <span slot="label">Dati personali</span>
           <div className="p-5 border bg-light">
-            <form>
+            <form onSubmit={(e) => e.preventDefault()}>
               <it-input required name="nome" placeholder="Inserisci il nome">
                 <span slot="label">Nome</span>
               </it-input>

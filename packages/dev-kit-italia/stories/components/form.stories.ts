@@ -177,19 +177,14 @@ export const EsempioJustValidate: Story = {
             });
           });
 
-          formEl.addEventListener('submit', (e) => {
-            e.preventDefault();
-            if (validate.isValid) {
-              console.log('Form valido!');
-              // gestire qui il submit della form
-              // fetch('/submit', { method: 'POST', body: ... })
-            }
+          // onSuccess parte a validazione finita, solo se tutti i campi sono validi.
+          // Non leggere validate.isValid in un listener di submit: contiene ancora l'esito della validazione precedente.
+          validate.onSuccess((event) => {
+            event?.preventDefault();
+            console.log('Form valido!');
+            // gestire qui il submit della form
+            // fetch('/submit', { method: 'POST', body: new FormData(formEl) })
           });
-          // oppure
-          // validate.onSuccess(( event ) => {
-          //  submit della form
-          //   event.currentTarget.submit();
-          // });
         });
       </script>
 

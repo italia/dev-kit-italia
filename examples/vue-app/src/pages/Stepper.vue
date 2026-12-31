@@ -155,7 +155,7 @@ onUnmounted(() => {
         <it-stepper-step icon="it-pencil">
           <span slot="label">Dati personali</span>
           <div class="p-5 border bg-light">
-            <form>
+            <form @submit.prevent>
               <it-input required name="nome" placeholder="Inserisci il nome">
                 <span slot="label">Nome</span>
               </it-input>

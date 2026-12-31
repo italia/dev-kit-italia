@@ -50,6 +50,11 @@ export interface FormControlControllerOptions {
   /** A function that sets the form control's value */
   setValue: (input: FormControl, value: unknown) => void;
   /**
+   * A function that reads the state to restore when the form is reset. It runs once, after the first render, and its
+   * result is passed to `setValue()` on reset. Without it, a reset calls `setValue()` with an empty string.
+   */
+  getInitial?: (input: FormControl) => unknown;
+  /**
    * An array of event names to listen to. When all events in the list are emitted, the control will receive validity
    * states such as user-valid and user-invalid.user interacted validity states. */
   assumeInteractionOn: string[];
@@ -64,6 +69,10 @@ export class FormControlController implements ReactiveController {
   options: FormControlControllerOptions;
 
   submittedOnce: boolean = false;
+
+  private initial: unknown = '';
+
+  private initialRead = false;
 
   constructor(host: ReactiveControllerHost & FormControl, options?: Partial<FormControlControllerOptions>) {
     (this.host = host).addController(this);
@@ -123,6 +132,14 @@ export class FormControlController implements ReactiveController {
   }
 
   hostUpdated() {
+    if (!this.initialRead) {
+      this.initialRead = true;
+      // Wait for the host's own firstUpdated(), which may still set the value, but not for the page's next change
+      queueMicrotask(() => {
+        this.initial = this.options.getInitial?.(this.host) ?? '';
+      });
+    }
+
     const form = this.options.form(this.host);
 
     // Detach if the form no longer exists
@@ -313,8 +330,14 @@ export class FormControlController implements ReactiveController {
   };
 
   private handleFormReset = () => {
-    this.options.setValue(this.host, '');
     this.submittedOnce = false;
+    this.options.setValue(this.host, this.initial);
+    // The error left from before the reset would block the next submit, even with a valid initial value
+    if (!this.host.customValidation && this.host.validationMessage) {
+      this.host.setCustomValidity('');
+      // aria-invalid is read from the inner field while rendering, so once more now that it holds the restored value
+      this.host.updateComplete.then(() => this.host.requestUpdate());
+    }
     this.setUserInteracted(this.host, false);
     interactions.set(this.host, []);
   };
@@ -441,6 +464,40 @@ export class FormControlController implements ReactiveController {
   /** Resets the form, restoring all the control to their default value */
   reset(submitter?: HTMLInputElement | any) {
     this.doAction('reset', submitter);
+  }
+
+  /**
+   * Submits the form as a native text field does when Enter is pressed: through the form's submit button if there is
+   * one (nothing happens when it is disabled), otherwise only if this is the form's only text field.
+   */
+  implicitSubmit() {
+    // Not this.form: it can still be the old form after the control is moved out of it
+    const form = this.options.form(this.host);
+    if (!form) return;
+
+    // form.elements leaves out the image buttons
+    const imageButtons = Array.from(form.querySelectorAll<HTMLInputElement>('input[type="image"]'));
+    const elements = Array.from(form.elements) as HTMLInputElement[];
+    const button = [...elements, ...imageButtons].find(
+      (el) =>
+        (['button', 'it-button'].includes(el.localName) && el.type === 'submit') ||
+        (el.localName === 'input' && ['submit', 'image'].includes(el.type)),
+    );
+
+    if (button) {
+      if (button.disabled || button.matches(':disabled')) return;
+      // it-button submits when its inner button is clicked
+      (button.shadowRoot?.querySelector('button') ?? button).click();
+      return;
+    }
+
+    const notText = ['hidden', 'checkbox', 'radio', 'file', 'button', 'reset', 'range', 'color'];
+    const nativeFields = elements.filter((el) => el.localName === 'input' && !notText.includes(el.type));
+    // Looked up in the page and not in formCollections: every package bundles its own copy of it
+    const kitFields = Array.from(
+      (form.getRootNode() as ParentNode).querySelectorAll<FormControl>('it-input, it-autocomplete'),
+    ).filter((el) => this.options.form(el) === form && (el as any).type !== 'textarea');
+    if (nativeFields.length + kitFields.length <= 1) form.requestSubmit();
   }
 
   /** Submits the form, triggering validation and form data injection. */

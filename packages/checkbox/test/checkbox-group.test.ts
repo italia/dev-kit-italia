@@ -147,4 +147,57 @@ describe('<it-checkbox-group> integration with FormData', () => {
     const values = fd.getAll('fruits');
     expect(values).to.have.members(['apple', 'banana']);
   });
+
+  it('should be empty after a form reset and stay so when it syncs its checkboxes again', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form>
+        <it-checkbox-group name="fruits" required>
+          <it-checkbox value="apple"><span slot="label">Apple</span></it-checkbox>
+          <it-checkbox value="banana"><span slot="label">Banana</span></it-checkbox>
+        </it-checkbox-group>
+      </form>
+    `);
+    const el = form.querySelector('it-checkbox-group')!;
+    el.checkboxes[0].click();
+    await elementUpdated(el);
+    expect(new FormData(form).getAll('fruits')).to.deep.equal(['apple']);
+
+    form.reset();
+    await elementUpdated(el);
+    expect(el.validity.valid).to.equal(false);
+
+    el.inline = true;
+    await elementUpdated(el);
+    expect(new FormData(form).has('fruits')).to.equal(false);
+  });
+
+  it('should go back to its initial value on form reset', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form>
+        <it-checkbox-group name="preset" value='["a"]'>
+          <it-checkbox value="a"><span slot="label">A</span></it-checkbox>
+          <it-checkbox value="b"><span slot="label">B</span></it-checkbox>
+        </it-checkbox-group>
+        <it-checkbox-group name="checked">
+          <it-checkbox value="a" checked><span slot="label">A</span></it-checkbox>
+          <it-checkbox value="b"><span slot="label">B</span></it-checkbox>
+        </it-checkbox-group>
+      </form>
+    `);
+    const groups = Array.from(form.querySelectorAll('it-checkbox-group'));
+    const settle = async () => {
+      await Promise.all(groups.map((group) => elementUpdated(group)));
+      await Promise.all(groups.flatMap((group) => group.checkboxes.map((box) => elementUpdated(box))));
+    };
+    await settle();
+    groups.forEach((group) => group.checkboxes.forEach((box) => box.click()));
+    await settle();
+    expect(new FormData(form).getAll('preset')).to.deep.equal(['b']);
+    expect(new FormData(form).getAll('checked')).to.deep.equal(['b']);
+
+    form.reset();
+    await settle();
+    expect(new FormData(form).getAll('preset')).to.deep.equal(['a']);
+    expect(new FormData(form).getAll('checked')).to.deep.equal(['a']);
+  });
 });

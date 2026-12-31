@@ -339,4 +339,34 @@ describe('<it-upload-avatar>', () => {
     `);
     expect([...new FormData(form).keys()]).to.deep.equal([]);
   });
+
+  it('drops the chosen file and shows the initial image again on form reset', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form><it-upload-avatar name="foto" src="https://example.com/avatar.jpg"></it-upload-avatar></form>
+    `);
+    const el = form.querySelector('it-upload-avatar')!;
+    (el as any)._currentFile = new File(['x'], 'foto.png', { type: 'image/png' });
+    (el as any)._currentSrc = 'data:image/png;base64,eA==';
+    await el.updateComplete;
+    form.reset();
+    await el.updateComplete;
+    expect(new FormData(form).has('foto')).to.equal(false);
+    expect((el as any)._currentSrc).to.equal('https://example.com/avatar.jpg');
+  });
+
+  it('keeps the initial image when the form is reset while the preview is loading', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form><it-upload-avatar name="foto" src="https://example.com/avatar.jpg"></it-upload-avatar></form>
+    `);
+    const el = form.querySelector('it-upload-avatar')!;
+    const files = new DataTransfer();
+    files.items.add(new File(['x'], 'foto.png', { type: 'image/png' }));
+    el.inputElement.files = files.files;
+    el.inputElement.dispatchEvent(new Event('change'));
+    form.reset();
+    await new Promise((resolve) => {
+      setTimeout(resolve, 200);
+    });
+    expect((el as any)._currentSrc).to.equal('https://example.com/avatar.jpg');
+  });
 });

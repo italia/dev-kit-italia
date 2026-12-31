@@ -1666,6 +1666,9 @@ importers:
       '@italia/icon':
         specifier: workspace:^
         version: link:../icon
+      '@italia/button':
+        specifier: workspace:^
+        version: link:../button
       '@italia/test-config':
         specifier: workspace:^
         version: link:../test-config

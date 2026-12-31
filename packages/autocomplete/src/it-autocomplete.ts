@@ -1,4 +1,4 @@
-import { FormControl } from '@italia/globals';
+import { FormControl, type FormControlControllerOptions } from '@italia/globals';
 import { registerTranslation } from '@italia/i18n';
 import { html, nothing, PropertyValues } from 'lit';
 import { customElement, property, state, query, queryAssignedElements } from 'lit/decorators.js';
@@ -19,6 +19,20 @@ registerTranslation(en);
 @customElement('it-autocomplete')
 export class ItAutocomplete extends FormControl {
   static styles = styles;
+
+  // The text shown is separate from the value: a reset restores both
+  // eslint-disable-next-line class-methods-use-this
+  protected override formControlOptions(): Partial<FormControlControllerOptions> {
+    return {
+      getInitial: (el) => ({ value: el.value, text: (el as ItAutocomplete)._inputValue }),
+      setValue: (el, initial) => {
+        const { value = '', text = '' } = (initial || {}) as { value?: string; text?: string };
+        const autocomplete = el as ItAutocomplete;
+        autocomplete.value = value;
+        autocomplete._inputValue = text;
+      },
+    };
+  }
 
   @query('.autocomplete-listbox')
   private listbox?: HTMLElement;

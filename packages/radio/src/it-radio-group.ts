@@ -83,6 +83,7 @@ export class ItRadioGroup extends FormControl {
         const radioGroup = control as ItRadioGroup;
         radioGroup.value = value as string;
       },
+      getInitial: () => this.value,
       assumeInteractionOn: ['it-input'],
     };
   }

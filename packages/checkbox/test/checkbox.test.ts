@@ -77,4 +77,32 @@ describe('<it-checkbox>', () => {
 
     console.warn = originalWarn;
   });
+
+  it('should keep its value after a form reset', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form>
+        <it-checkbox name="scelta" value="a"><span slot="label">A</span></it-checkbox>
+      </form>
+    `);
+    const el = form.querySelector('it-checkbox')!;
+    form.reset();
+    el.checked = true;
+    await el.updateComplete;
+    expect(new FormData(form).getAll('scelta')).to.deep.equal(['a']);
+  });
+
+  it('should go back to its initial state on form reset', async () => {
+    const form = await fixture<HTMLFormElement>(
+      html`<form>
+        <it-checkbox name="c" value="a" checked><span slot="label">A</span></it-checkbox>
+      </form>`,
+    );
+    const el = form.querySelector('it-checkbox')!;
+    await el.updateComplete;
+    el.checked = false;
+    await el.updateComplete;
+    form.reset();
+    await el.updateComplete;
+    expect(new FormData(form).getAll('c')).to.deep.equal(['a']);
+  });
 });

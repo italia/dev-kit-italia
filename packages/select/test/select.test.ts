@@ -131,4 +131,49 @@ describe('<it-select>', () => {
     expect(el.value).to.equal('1');
     expect(el.shadowRoot?.querySelector('select')?.value).to.equal('1');
   });
+
+  it('should go back to its initial state on form reset', async () => {
+    const form = await fixture<HTMLFormElement>(
+      html`<form>
+        <it-select name="s" value="b"
+          ><span slot="label">S</span>
+          <option value="a">A</option>
+          <option value="b">B</option></it-select
+        >
+      </form>`,
+    );
+    const el = form.querySelector('it-select')!;
+    await el.updateComplete;
+    el.value = 'a';
+    await el.updateComplete;
+    form.reset();
+    await el.updateComplete;
+    expect(new FormData(form).getAll('s')).to.deep.equal(['b']);
+  });
+
+  it('should show the submitted option after a reset, even when the user has picked others', async () => {
+    const form = await fixture<HTMLFormElement>(
+      html`<form>
+        <it-select name="s" value="b"
+          ><span slot="label">S</span>
+          <option value="a">A</option>
+          <option value="b">B</option></it-select
+        >
+      </form>`,
+    );
+    const el = form.querySelector('it-select')!;
+    const select = el.shadowRoot!.querySelector('select')!;
+    const pick = async (value: string) => {
+      select.value = value;
+      select.dispatchEvent(new Event('change'));
+      await el.updateComplete;
+    };
+    await pick('a');
+    await pick('b');
+    await pick('a');
+    form.reset();
+    await el.updateComplete;
+    expect(select.value).to.equal('b');
+    expect(new FormData(form).getAll('s')).to.deep.equal(['b']);
+  });
 });

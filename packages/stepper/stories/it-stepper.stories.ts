@@ -261,7 +261,7 @@ const validationSteps = (extra: unknown = '') => html`
   <it-stepper-step icon="it-pencil">
     <span slot="label">Dati personali</span>
     <div class="p-5 border bg-light">
-      <form>
+      <form @submit=${(e: Event) => e.preventDefault()}>
         <it-input required name="nome" placeholder="Inserisci il nome">
           <span slot="label">Nome</span>
         </it-input>
@@ -362,6 +362,8 @@ ${validationSourceMarkup('validazione-esito')}
   const stepper = document.getElementById('validazione');
   const notification = document.getElementById('validazione-esito');
   const form = stepper.querySelector('form');
+  // Invio in un campo invia il form: qui i dati si inviano solo alla conferma.
+  form.addEventListener('submit', (e) => e.preventDefault());
 
   // Il form è nel primo passo: solo lì l'avanzamento va bloccato.
   const nonValido = (step) => step === 0 && !form.checkValidity();
@@ -435,6 +437,8 @@ ${validationSourceMarkup('validazione-evento-esito')}
   const stepper = document.getElementById('validazione-evento');
   const notification = document.getElementById('validazione-evento-esito');
   const form = stepper.querySelector('form');
+  // Invio in un campo invia il form: qui i dati si inviano solo alla conferma.
+  form.addEventListener('submit', (e) => e.preventDefault());
 
   stepper.addEventListener('it-stepper-change', (e) => {
     // Solo in avanti, e solo dal passo che contiene il form.

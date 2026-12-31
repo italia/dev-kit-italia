@@ -1,4 +1,4 @@
-import { setAttributes, FormControl } from '@italia/globals';
+import { setAttributes, FormControl, type FormControlControllerOptions } from '@italia/globals';
 import { html } from 'lit';
 import { customElement, property, queryAssignedElements } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
@@ -11,6 +11,11 @@ import styles from './select.scss';
 @customElement('it-select')
 export class ItSelect extends FormControl {
   static styles = styles;
+
+  // eslint-disable-next-line class-methods-use-this
+  protected override formControlOptions(): Partial<FormControlControllerOptions> {
+    return { getInitial: (el) => el.value };
+  }
 
   /** The input's size. */
   @property()
@@ -62,6 +67,15 @@ export class ItSelect extends FormControl {
 
   override updated(changedProperties: Map<string | number | symbol, unknown>) {
     super.updated?.(changedProperties);
+
+    // The selected attribute has no effect on options the user has already picked
+    if (changedProperties.has('value')) {
+      Array.from((this.inputElement as unknown as HTMLSelectElement).options).forEach((option) => {
+        const selected = option.value === '' && !this.value ? option.defaultSelected : this._isSelected(option.value);
+        // eslint-disable-next-line no-param-reassign
+        if (option.selected !== selected) option.selected = selected;
+      });
+    }
 
     // logger
     if (!this.label || this.label?.length === 0) {

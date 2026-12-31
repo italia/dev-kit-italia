@@ -26,6 +26,12 @@ export class ItUploadAvatar extends FormControl {
   protected override formControlOptions(): Partial<FormControlControllerOptions> {
     return {
       value: (el) => (el as ItUploadAvatar)._currentFile ?? ((el as ItUploadAvatar)._currentSrc || null),
+      // Only used on form reset
+      setValue: (el) => {
+        const avatar = el as ItUploadAvatar;
+        avatar._currentFile = null;
+        avatar._currentSrc = avatar.src;
+      },
       assumeInteractionOn: ['it-change'],
     };
   }
@@ -103,6 +109,8 @@ export class ItUploadAvatar extends FormControl {
 
     const reader = new FileReader();
     reader.onload = (event) => {
+      // The form was reset, or another file chosen, while this one was loading
+      if (this._currentFile !== file) return;
       this._currentSrc = event.target?.result as string;
       this.requestUpdate();
     };

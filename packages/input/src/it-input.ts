@@ -1,4 +1,4 @@
-import { setAttributes, FormControl } from '@italia/globals';
+import { setAttributes, FormControl, type FormControlControllerOptions } from '@italia/globals';
 import { registerTranslation } from '@italia/i18n';
 import { html, nothing } from 'lit';
 import { customElement, property, state, queryAssignedElements } from 'lit/decorators.js';
@@ -22,6 +22,12 @@ registerTranslation(it);
 @customElement('it-input')
 export class ItInput extends FormControl {
   static styles = styles;
+
+  // eslint-disable-next-line class-methods-use-this
+  protected override formControlOptions(): Partial<FormControlControllerOptions> {
+    // The attribute is the initial value, like in a native field, even if a script sets the property right away
+    return { getInitial: (el) => el.getAttribute('value') ?? el.value };
+  }
 
   @state()
   private _slotPrepend: HTMLSlotElement | null = null;
@@ -153,6 +159,17 @@ export class ItInput extends FormControl {
     }
 
     super._handleInput(e);
+  }
+
+  // On keypress, like a native field: it does not fire if the page cancels keydown, and the page can cancel it too
+  private _handleKeypress(e: KeyboardEvent) {
+    if (e.key !== 'Enter' || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    // Enter that confirms text being composed (e.g. Japanese); Safari only tells it with keyCode 229
+    if (e.isComposing || e.keyCode === 229) return;
+    // Wait a tick: listeners outside the component run after this one and may cancel the event
+    setTimeout(() => {
+      if (!e.defaultPrevented) this.formControlController.implicitSubmit();
+    });
   }
 
   private _togglePasswordVisibility() {
@@ -385,6 +402,7 @@ export class ItInput extends FormControl {
           ${setAttributes(this._ariaAttributes)}
           aria-describedby=${ifDefined(ariaDescribedBy || undefined)}
           aria-invalid=${ifDefined(invalid ? 'true' : undefined)}
+          @keypress=${this._handleKeypress}
           @input="${this._handleInput}"
           @blur=${this._handleBlur}
           @focus=${this._handleFocus}
