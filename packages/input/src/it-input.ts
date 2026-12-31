@@ -1,4 +1,4 @@
-import { setAttributes, FormControl } from '@italia/globals';
+import { setAttributes, FormControl, type FormControlControllerOptions } from '@italia/globals';
 import { registerTranslation } from '@italia/i18n';
 import { html, nothing } from 'lit';
 import { customElement, property, state, queryAssignedElements } from 'lit/decorators.js';
@@ -22,6 +22,12 @@ registerTranslation(it);
 @customElement('it-input')
 export class ItInput extends FormControl {
   static styles = styles;
+
+  // eslint-disable-next-line class-methods-use-this
+  protected override formControlOptions(): Partial<FormControlControllerOptions> {
+    // The attribute is the initial value, like in a native field, even if a script sets the property right away
+    return { getInitial: (el) => el.getAttribute('value') ?? el.value };
+  }
 
   @state()
   private _slotPrepend: HTMLSlotElement | null = null;

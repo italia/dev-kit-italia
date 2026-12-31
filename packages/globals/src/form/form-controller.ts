@@ -50,6 +50,11 @@ export interface FormControlControllerOptions {
   /** A function that sets the form control's value */
   setValue: (input: FormControl, value: unknown) => void;
   /**
+   * A function that reads the state to restore when the form is reset. It runs once, after the first render, and its
+   * result is passed to `setValue()` on reset. Without it, a reset calls `setValue()` with an empty string.
+   */
+  getInitial?: (input: FormControl) => unknown;
+  /**
    * An array of event names to listen to. When all events in the list are emitted, the control will receive validity
    * states such as user-valid and user-invalid.user interacted validity states. */
   assumeInteractionOn: string[];
@@ -64,6 +69,10 @@ export class FormControlController implements ReactiveController {
   options: FormControlControllerOptions;
 
   submittedOnce: boolean = false;
+
+  private initial: unknown = '';
+
+  private initialRead = false;
 
   constructor(host: ReactiveControllerHost & FormControl, options?: Partial<FormControlControllerOptions>) {
     (this.host = host).addController(this);
@@ -123,6 +132,14 @@ export class FormControlController implements ReactiveController {
   }
 
   hostUpdated() {
+    if (!this.initialRead) {
+      this.initialRead = true;
+      // Wait for the host's own firstUpdated(), which may still set the value, but not for the page's next change
+      queueMicrotask(() => {
+        this.initial = this.options.getInitial?.(this.host) ?? '';
+      });
+    }
+
     const form = this.options.form(this.host);
 
     // Detach if the form no longer exists
@@ -313,8 +330,14 @@ export class FormControlController implements ReactiveController {
   };
 
   private handleFormReset = () => {
-    this.options.setValue(this.host, '');
     this.submittedOnce = false;
+    this.options.setValue(this.host, this.initial);
+    // The error left from before the reset would block the next submit, even with a valid initial value
+    if (!this.host.customValidation && this.host.validationMessage) {
+      this.host.setCustomValidity('');
+      // aria-invalid is read from the inner field while rendering, so once more now that it holds the restored value
+      this.host.updateComplete.then(() => this.host.requestUpdate());
+    }
     this.setUserInteracted(this.host, false);
     interactions.set(this.host, []);
   };
