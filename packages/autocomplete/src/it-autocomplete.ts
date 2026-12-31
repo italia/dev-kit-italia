@@ -416,6 +416,7 @@ export class ItAutocomplete extends FormControl {
             minlength="${this.minLength}"
             ?formNoValidate="${true}"
             aria-invalid=${ifDefined(this.invalid ? 'true' : undefined)}
+            autocomplete="off"
             role="combobox"
             aria-autocomplete="list"
             aria-controls=${ifDefined(ariaControls)}
