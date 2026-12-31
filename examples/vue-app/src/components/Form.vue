@@ -34,8 +34,8 @@ const handleSubmit = (e) => {
 <template>
   <h1>Form</h1>
 
-  <form id="form" @submit="{ handleSubmit }" class="mb-4">
-    <it-input id="nome" name="nome">
+  <form id="form" @submit="handleSubmit" class="mb-4">
+    <it-input id="nome" name="nome" autocomplete="given-name">
       <span slot="label">Nome</span>
     </it-input>
     <it-input id="cognome" name="cognome">

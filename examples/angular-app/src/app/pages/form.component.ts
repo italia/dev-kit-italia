@@ -26,7 +26,8 @@ export class FormComponent {
     return obj;
   };
 
-  handleSubmit = (formElement: HTMLFormElement) => {
+  handleSubmit = (event: Event, formElement: HTMLFormElement) => {
+    event.preventDefault();
     const formData = new FormData(formElement);
     const data = this.formDataToObject(formData);
     console.log(data);
