@@ -7,7 +7,8 @@ export default {
   output: {
     dir: 'dist',
     sourcemap: true,
-    entryFileNames: 'src/[name].js'
+    entryFileNames: 'src/[name].js',
+    chunkFileNames: 'src/[name]-[hash].js',
   },
   plugins: [
     resolve(),
