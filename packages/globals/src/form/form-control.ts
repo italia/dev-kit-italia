@@ -27,8 +27,11 @@ export class FormControl extends BaseLocalizedComponent {
   @property({ type: String, reflect: true }) // from FormControl
   name = '';
 
-  /** The current value of the input, submitted as a name/value pair with form data. */
-  @property({ reflect: true })
+  /**
+   * The current value of the input, submitted as a name/value pair with form data.
+   * Not reflected: the attribute only gives the initial value, so what the user types never ends up in the HTML.
+   */
+  @property()
   value = '';
 
   /** If the input is disabled. */

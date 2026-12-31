@@ -4,6 +4,19 @@ import { expect, fixture, html } from '@open-wc/testing';
 import { type ItSelect } from '@italia/select';
 
 describe('<it-select>', () => {
+  it('should not copy the chosen value to the value attribute', async () => {
+    const el = await fixture<ItSelect>(html`
+      <it-select value="1">
+        <span slot="label">Options</span>
+        <option value="1">One</option>
+        <option value="2">Two</option>
+      </it-select>
+    `);
+    el.value = '2';
+    await el.updateComplete;
+    expect(el.getAttribute('value')).to.equal('1');
+  });
+
   // rendering base
   it('renders label and select', async () => {
     const el = await fixture<ItSelect>(html`
