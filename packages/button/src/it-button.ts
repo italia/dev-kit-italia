@@ -74,6 +74,15 @@ export class ItButton extends BaseComponent {
     }
   }
 
+  private _resetForm() {
+    if (!this.disabled) this.form?.reset();
+  }
+
+  private get _clickHandler() {
+    if (this.type === 'submit') return this.surfaceSubmitEvent;
+    return this.type === 'reset' ? this._resetForm : undefined;
+  }
+
   get form() {
     return this.internals ? this.internals.form : null;
   }
@@ -162,7 +171,7 @@ export class ItButton extends BaseComponent {
         part="${part}"
         type="${this.type}"
         class="${classes}"
-        @click="${this.type === 'submit' ? this.surfaceSubmitEvent : undefined}"
+        @click="${this._clickHandler}"
         .value="${ifDefined(this.value ? this.value : undefined)}"
         aria-disabled="${ifDefined(this.disabled ? this.disabled : undefined)}"
         ${setAttributes(this._ariaAttributes)}

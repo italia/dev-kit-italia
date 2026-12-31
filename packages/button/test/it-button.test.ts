@@ -149,5 +149,22 @@ describe('Button component', () => {
 
       expect(called).to.be.false;
     });
+
+    it('resets the form with type="reset", unless disabled', async () => {
+      const el = await fixture<HTMLFormElement>(html`
+        <form>
+          <input name="nome" value="iniziale" />
+          <it-button type="reset" disabled>Annulla</it-button>
+          <it-button type="reset">Annulla</it-button>
+        </form>
+      `);
+      const input = el.querySelector('input')!;
+      const [disabled, enabled] = Array.from(el.querySelectorAll('it-button'));
+      input.value = 'modificato';
+      disabled.shadowRoot!.querySelector('button')!.click();
+      expect(input.value).to.equal('modificato');
+      enabled.shadowRoot!.querySelector('button')!.click();
+      expect(input.value).to.equal('iniziale');
+    });
   });
 });
