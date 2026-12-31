@@ -1,5 +1,5 @@
 /* eslint-disable class-methods-use-this */
-import { FormControl, FormControlController, dispatchCancelable } from '@italia/globals';
+import { FormControl, type FormControlControllerOptions, dispatchCancelable } from '@italia/globals';
 import { registerTranslation } from '@italia/i18n';
 import { html, nothing } from 'lit';
 import { html as staticHtml, unsafeStatic } from 'lit/static-html.js';
@@ -26,11 +26,13 @@ const DRAG_DROP_ICON_SRC =
 export class ItUploadDragDrop extends FormControl {
   static styles = styles;
 
-  // Override the base FormControlController: value is the selected File.
-  protected override readonly formControlController: FormControlController = new FormControlController(this, {
-    value: (el) => (el as ItUploadDragDrop)._currentFile,
-    assumeInteractionOn: ['it-change'],
-  });
+  // Value is the selected File.
+  protected override formControlOptions(): Partial<FormControlControllerOptions> {
+    return {
+      value: (el) => (el as ItUploadDragDrop)._currentFile,
+      assumeInteractionOn: ['it-change'],
+    };
+  }
 
   @query('.it-form__control')
   override inputElement!: HTMLInputElement;

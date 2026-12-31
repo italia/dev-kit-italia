@@ -1,6 +1,6 @@
 /* eslint-disable lit-a11y/no-redundant-role */
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { FormControl, FormControlController } from '@italia/globals';
+import { FormControl, type FormControlControllerOptions } from '@italia/globals';
 import { registerTranslation } from '@italia/i18n';
 import { html, nothing } from 'lit';
 import { customElement, property, query, queryAssignedElements, state } from 'lit/decorators.js';
@@ -20,13 +20,14 @@ registerTranslation(en);
 export class ItUpload extends FormControl {
   static styles = styles;
 
-  // Override the base FormControlController to submit File[] instead of strings.
-  // The base class field is declared as `protected readonly` but re-declaring here
-  // shadows it cleanly via class field initialization order.
-  protected override readonly formControlController: FormControlController = new FormControlController(this, {
-    value: (el) => (el as ItUpload)._files.map((f) => f._raw),
-    assumeInteractionOn: ['it-change'],
-  });
+  // Submit File[] instead of strings.
+  // eslint-disable-next-line class-methods-use-this
+  protected override formControlOptions(): Partial<FormControlControllerOptions> {
+    return {
+      value: (el) => (el as ItUpload)._files.map((f) => f._raw),
+      assumeInteractionOn: ['it-change'],
+    };
+  }
 
   @query('.it-form__control')
   override inputElement!: HTMLInputElement;

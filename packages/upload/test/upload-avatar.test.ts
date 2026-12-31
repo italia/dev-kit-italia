@@ -313,4 +313,30 @@ describe('<it-upload-avatar>', () => {
     const input = el.shadowRoot!.querySelector('input[type="file"]')!;
     expect(input.hasAttribute('aria-required')).to.be.false;
   });
+
+  // ── Form submission (#647) ───────────────────────────────────────────────────
+
+  it('submits the chosen file once', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form><it-upload-avatar name="foto" src="https://example.com/avatar.jpg"></it-upload-avatar></form>
+    `);
+    const el = form.querySelector('it-upload-avatar')!;
+    const file = new File(['x'], 'foto.png', { type: 'image/png' });
+    (el as any)._currentFile = file;
+    await el.updateComplete;
+
+    const entries = new FormData(form).getAll('foto');
+    expect(entries).to.have.length(1);
+    expect((entries[0] as File).name).to.equal('foto.png');
+  });
+
+  it('submits nothing when no file is chosen, even with a pre-filled image', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form>
+        <it-upload-avatar name="vuoto"></it-upload-avatar>
+        <it-upload-avatar name="precompilato" src="https://example.com/avatar.jpg"></it-upload-avatar>
+      </form>
+    `);
+    expect([...new FormData(form).keys()]).to.deep.equal([]);
+  });
 });

@@ -484,4 +484,21 @@ describe('<it-upload-drag-drop>', () => {
     const input = el.shadowRoot!.querySelector('input.upload-dragdrop-input');
     expect(input!.hasAttribute('aria-required')).to.be.false;
   });
+
+  // ── Form submission (#647) ────────────────────────────────────────────────────
+
+  it('submits the chosen file once, and nothing when empty', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form><it-upload-drag-drop name="doc"></it-upload-drag-drop></form>
+    `);
+    expect(new FormData(form).getAll('doc')).to.deep.equal([]);
+
+    const el = form.querySelector('it-upload-drag-drop')!;
+    (el as any)._currentFile = mkFile();
+    await el.updateComplete;
+
+    const entries = new FormData(form).getAll('doc');
+    expect(entries).to.have.length(1);
+    expect(entries[0]).to.be.instanceOf(File);
+  });
 });
