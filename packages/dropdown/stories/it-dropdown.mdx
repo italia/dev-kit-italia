@@ -34,6 +34,11 @@ Modifica gli attributi nella tabella per personalizzare in tempo reale l'aspetto
 
 Per impostare il menu a tendina, inserisci uno o più `<it-dropdown-item>` all'interno di `<it-dropdown>` e specifica l'etichetta del menu tramite l'attributo `label`.
 
+L'etichetta è **obbligatoria**: è il nome accessibile del pulsante di apertura e del gruppo che contiene il menu, quando il gruppo è presente. Puoi fornirla in uno di questi modi:
+- attributo `label`, per un'etichetta di solo testo;
+- slot `label`, per un'etichetta con altri elementi HTML;
+- attributo `it-aria-label`, se il pulsante non mostra testo.
+
 Per personalizzare l'aspetto del pulsante di apertura, specifica una variante tramite l'attributo `variant`.
 
 ## Accessibilità

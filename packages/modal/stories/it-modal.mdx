@@ -34,7 +34,7 @@ Per creare una modale, usa il componente `<it-modal>` e inserisci al suo interno
 
 Il componente `<it-modal>` è composto dai seguenti slot:
 - `trigger` (**obbligatorio**), per definire il pulsante o l'elemento interattivo che apre la modale al clic;
-- `header`, per personalizzare l'intestazione della modale. Il contenuto di questo slot, come per l'attributo `modal-title`, verrà associato all'attributo `aria-labelledby` della modale;
+- `header`, per personalizzare l'intestazione della modale. Il contenuto di questo slot, come per l'attributo `modal-title`, verrà associato all'attributo `aria-labelledby` della modale. È **obbligatorio se non usi `modal-title` o `it-aria-label`**: senza nessuno dei tre la modale non ha un nome accessibile;
 - `header-icon`: per inserire un'icona accanto all'intestazione nell'header della modale, disponibile per la variante `alert`;
 - `description`: per inserire una descrizione aggiuntiva. Il contenuto di questo slot, come per l'attributo `modal-description`, verrà associato all'attributo `aria-describedby` della modale;
 - `content` (**obbligatorio**), per inserire il contenuto principale della modale;
@@ -42,7 +42,7 @@ Il componente `<it-modal>` è composto dai seguenti slot:
 
 Inserisci il trigger per l'apertura della modale nello slot `trigger`, come mostrato negli esempi con il componente `<it-button>`.
 
-Definisci il titolo della modale tramite lo slot `header` o l’attributo `modal-title`. Se non vuoi mostrare un titolo, fornisci un’etichetta accessibile tramite l’attributo it-aria-label.
+Definisci il titolo della modale tramite lo slot `header` o l’attributo `modal-title`. Se non vuoi mostrare un titolo, fornisci un’etichetta accessibile tramite l’attributo `it-aria-label`. Fornisci `it-aria-label` anche quando usi l’attributo `custom-header`: in questo caso il contenuto dello slot `header` non viene associato alla modale.
 
 Imposta manualmente nello slot `footer` eventuali azioni di conferma, cancellazione e chiusura della modale. Tutti gli esempi includono un’implementazione di base per la chiusura della modale al clic sui pulsanti, realizzata tramite event listener nello slot `footer`, come mostrato di seguito:
 
