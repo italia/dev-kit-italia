@@ -136,63 +136,155 @@ Aggiungere all'ignore list gli eventuali falsi positivi se documentati, ad esemp
 
 ## Slot obbligatori
 
-Quando uno slot che alimenta un elemento semantico non è popolato, il componente genera un nodo accessibile con nome vuoto nell'accessibility tree: un heading `""` o una label `""`. 
+Uno slot è obbligatorio quando il componente lo usa per dare un nome accessibile a un elemento semantico: un'intestazione, un campo, un pulsante, un gruppo o una finestra di dialogo. Se lo slot non è popolato, il componente genera comunque l'elemento, ma con il nome vuoto nell'accessibility tree, e i lettori di schermo non possono annunciare a cosa serve.
 
-Il kit segnala il problema nella console del browser con un messaggio (ad esempio, `[it-card] no title slot content found`). Questi avvisi di sviluppo vanno trattati come errori in CI.
+Per alcuni componenti il kit segnala il problema nella console del browser con un messaggio (ad esempio, `[it-card] it-card: no title slot content found`). Questi avvisi di sviluppo vanno trattati come errori in CI. Per gli altri non c'è un avviso: controlla che lo slot sia popolato con i tool automatici o nel tab Accessibility di Chrome DevTools.
 
-### Esempi con slot obbligatori non popolati
+### Slot obbligatori e conseguenze se non popolati
 
 <table>
   <thead>
     <tr>
       <th>Componente</th>
       <th>Slot obbligatorio</th>
-      <th>Elemento generato</th>
+      <th>Alternativa allo slot</th>
       <th>Conseguenza se vuoto</th>
+      <th>Avviso in console</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>&lt;it-card&gt;</code></td>
-      <td><code>title</code></td>
-      <td><code>&lt;h3&gt;</code></td>
-      <td>Heading con <code>Name: ""</code></td>
+      <td><code>&lt;it-accordion-item&gt;</code></td>
+      <td><code>heading</code></td>
+      <td>-</td>
+      <td>Intestazione e pulsante senza nome</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td><code>&lt;it-autocomplete&gt;</code></td>
+      <td><code>label</code></td>
+      <td>-</td>
+      <td>Campo senza nome</td>
+      <td>No</td>
     </tr>
     <tr>
       <td><code>&lt;it-callout&gt;</code></td>
       <td><code>title</code></td>
-      <td><code>&lt;h2&gt;</code> dentro <code>&lt;div&gt;</code></td>
-      <td><code>aria-labelledby</code> con riferimento rotto</td>
+      <td>-</td>
+      <td>Regione e intestazione senza nome (<code>aria-labelledby</code> punta a un titolo vuoto)</td>
+      <td>No</td>
     </tr>
     <tr>
-      <td><code>&lt;it-input&gt;</code></td>
+      <td><code>&lt;it-callout-more&gt;</code></td>
       <td><code>label</code></td>
-      <td><code>&lt;label&gt;</code></td>
-      <td>Label vuota</td>
+      <td>-</td>
+      <td>Pulsante senza nome</td>
+      <td>No</td>
     </tr>
     <tr>
-      <td><code>&lt;it-select&gt;</code></td>
-      <td><code>label</code></td>
-      <td><code>&lt;label&gt;</code></td>
-      <td>Label vuota</td>
+      <td><code>&lt;it-card&gt;</code></td>
+      <td><code>title</code></td>
+      <td>-</td>
+      <td>Intestazione senza nome</td>
+      <td>Sì</td>
+    </tr>
+    <tr>
+      <td><code>&lt;it-carousel&gt;</code></td>
+      <td><code>title</code></td>
+      <td>-</td>
+      <td>Regione senza nome</td>
+      <td>No</td>
     </tr>
     <tr>
       <td><code>&lt;it-checkbox&gt;</code></td>
       <td><code>label</code></td>
-      <td><code>&lt;label&gt;</code></td>
-      <td>Label vuota</td>
+      <td>-</td>
+      <td>Checkbox senza nome</td>
+      <td>Sì</td>
     </tr>
     <tr>
-      <td><code>&lt;it-radio&gt;</code></td>
+      <td><code>&lt;it-checkbox-group&gt;</code></td>
+      <td><code>legend</code></td>
+      <td>-</td>
+      <td>Gruppo senza nome</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td><code>&lt;it-collapse&gt;</code></td>
       <td><code>label</code></td>
-      <td>radio</td>
-      <td>Controllo senza nome accessibile</td>
+      <td>-</td>
+      <td>Pulsante predefinito senza nome</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td><code>&lt;it-dropdown&gt;</code></td>
+      <td><code>label</code></td>
+      <td>Attributo <code>label</code> o <code>it-aria-label</code></td>
+      <td>Pulsante di apertura senza nome</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td><code>&lt;it-input&gt;</code></td>
+      <td><code>label</code></td>
+      <td>-</td>
+      <td>Campo senza nome</td>
+      <td>Sì</td>
     </tr>
     <tr>
       <td><code>&lt;it-modal&gt;</code></td>
       <td><code>header</code></td>
-      <td><code>&lt;section&gt;</code></td>
-      <td>Section senza <code>aria-label</code> né <code>aria-labelledby</code></td>
+      <td>Attributo <code>modal-title</code> o <code>it-aria-label</code></td>
+      <td>Finestra di dialogo senza nome</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td><code>&lt;it-radio&gt;</code></td>
+      <td><code>label</code></td>
+      <td>-</td>
+      <td>Radio senza nome</td>
+      <td>Sì</td>
+    </tr>
+    <tr>
+      <td><code>&lt;it-radio-group&gt;</code></td>
+      <td><code>label</code></td>
+      <td>-</td>
+      <td>Gruppo senza nome</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td><code>&lt;it-rating&gt;</code></td>
+      <td><code>label</code></td>
+      <td>-</td>
+      <td>Gruppo senza nome</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td><code>&lt;it-rating-item&gt;</code></td>
+      <td><code>label</code></td>
+      <td>-</td>
+      <td>Radio senza nome</td>
+      <td>Sì</td>
+    </tr>
+    <tr>
+      <td><code>&lt;it-select&gt;</code></td>
+      <td><code>label</code></td>
+      <td>-</td>
+      <td>Select senza nome</td>
+      <td>Sì</td>
+    </tr>
+    <tr>
+      <td><code>&lt;it-toggle&gt;</code></td>
+      <td><code>label</code></td>
+      <td>-</td>
+      <td>Checkbox senza nome</td>
+      <td>Sì</td>
+    </tr>
+    <tr>
+      <td><code>&lt;it-toggle-group&gt;</code></td>
+      <td><code>legend</code></td>
+      <td>-</td>
+      <td>Gruppo senza nome</td>
+      <td>No</td>
     </tr>
   </tbody>
 </table>
@@ -269,7 +361,7 @@ Mobile:
 
 **In aggiunta al [workflow descritto nel fondamento](https://designers.italia.it/design-system/fondamenti/accessibilita/), per i web component:**
 
-1. **Console browser**: durante lo sviluppo, Dev Kit segnala gli slot vuoti obbligatori con warning specifici
+1. **Console browser**: durante lo sviluppo, Dev Kit segnala con warning specifici gli slot obbligatori vuoti dei [componenti che prevedono un avviso](#slot-obbligatori)
 2. **Tab Accessibility di Chrome DevTools**: selezionare l'elemento semantico nel shadow DOM del componente (es. `<h3>` dentro `<it-card>`). Verificare `Name`, `Role` e attributi ARIA
 
 
